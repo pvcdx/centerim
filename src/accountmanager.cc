@@ -97,7 +97,9 @@ void accountmanager::exec() {
 		    t.addleaff(n, 0, citem+9, _(" Server : %s "), tmp.c_str());
 
 		    if(capab.count(hookcapab::ssl))
-			t.addleaff(n, 0, citem+13, _(" Secured : %s "),
+			/* Jabber is encrypted either way */
+			t.addleaff(n, 0, citem+13, a.pname == jabber ?
+			    _(" TLS from the start (port 5223) : %s ") : _(" Secured : %s "),
 			    stryesno(a.additional["ssl"] == "1"));
 		}
 

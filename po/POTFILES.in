@@ -10,6 +10,7 @@ src/hooks/ljhook.cc
 src/hooks/msnhook.cc
 src/hooks/abstracthook.cc
 src/hooks/nethook.cc
+src/hooks/xmpplogin.cc
 src/hooks/matrixhook.cc
 src/hooks/mastodonhook.cc
 src/hooks/telegramhook.cc

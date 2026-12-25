@@ -4,7 +4,7 @@ libhooks_a_CPPFLAGS = -I$(top_srcdir)/src -I$(top_srcdir)/src/hooks -I$(top_srcd
 noinst_LIBRARIES = libhooks.a
 libhooks_a_SOURCES = abstracthook.cc rsshook.cc ljhook.cc jabberhook.cc irchook.cc \
 	gaduhook.cc icqhook.cc yahoohook.cc aimhook.cc msnhook.cc httpqueue.cc \
-	nethook.cc matrixhook.cc mastodonhook.cc telegramhook.cc signalhook.cc
+	nethook.cc xmpplogin.cc xmpptls.cc matrixhook.cc mastodonhook.cc telegramhook.cc signalhook.cc
 noinst_HEADERS = abstracthook.h rsshook.h ljhook.h jabberhook.h irchook.h \
 	gaduhook.h icqhook.h yahoohook.h aimhook.h msnhook.h httpqueue.h \
-	nethook.h matrixhook.h mastodonhook.h telegramhook.h signalhook.h
+	nethook.h xmpplogin.h xmpptls.h matrixhook.h mastodonhook.h telegramhook.h signalhook.h

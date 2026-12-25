@@ -1,3 +1,20 @@
+2026-12-26  4.24.0
+
+	Jabber: new connection and login code. STARTTLS, direct TLS, checking
+	of certificates, SCRAM-SHA-512/256/1 and PLAIN, resource binding, DNS
+	SRV records, IPv6. Nothing blocks the interface while connecting.
+	Servers without encryption are refused unless allowed. A certificate
+	that isn't trusted can be accepted by its fingerprint
+
+	Jabber: conferences are joined the way that current servers want it,
+	and new ones are unlocked. Readable error messages. Registration of
+	accounts works again
+
+	Fixed: Jabber delivery receipts from or for unknown people crashed the
+	program, anybody could put contacts on the Jabber contact list, own
+	messages appeared twice in conferences, a connection was not closed
+	after broken XML
+
 2026-12-25  4.23.0
 
 	New protocols: Matrix, Mastodon, Telegram (through TDLib) and Signal

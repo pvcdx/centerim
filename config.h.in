@@ -196,6 +196,9 @@
 /* Define to 1 if you have the <wchar.h> header file. */
 #undef HAVE_WCHAR_H
 
+/* Define to 1 if you have the `XML_SetReparseDeferralEnabled' function. */
+#undef HAVE_XML_SETREPARSEDEFERRALENABLED
+
 /* Define as const if the declaration of iconv() needs const. */
 #undef ICONV_CONST
 

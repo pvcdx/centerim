@@ -2,7 +2,7 @@
 # Process this file with autoreconf -fi to produce a configure script.
 
 AC_PREREQ([2.69])
-AC_INIT([centerim], [4.23.0])
+AC_INIT([centerim], [4.24.0])
 AC_CONFIG_SRCDIR([src/centerim.cc])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIRS([m4])
@@ -127,7 +127,7 @@ case "$with_ssl" in auto|yes|openssl)
 esac
 if test "x$have_ssl" = "xno"; then
     case "$with_ssl" in auto|yes|gnutls)
-	PKG_CHECK_MODULES([SSL], [gnutls >= 3.0],
+	PKG_CHECK_MODULES([SSL], [gnutls >= 3.6.3],
 	    [have_ssl=gnutls
 	     AC_DEFINE([HAVE_GNUTLS], [1], [use GnuTLS])], [:])
 	;;
@@ -137,6 +137,36 @@ if test "x$have_ssl" != "xno"; then
     AC_DEFINE([HAVE_SSL], [1], [TLS is available])
 elif test "x$with_ssl" != "xno"; then
     AC_MSG_ERROR([neither OpenSSL nor GnuTLS was found (use --without-ssl to build without TLS)])
+fi
+
+if test "x$build_jabber" = "xyes"; then
+    if test "x$have_ssl" = "xno"; then
+	AC_MSG_ERROR([Jabber needs OpenSSL or GnuTLS (or use --disable-jabber)])
+    fi
+
+    cim_save_LIBS="$LIBS"
+    LIBS="$LIBS $EXPAT_LIBS"
+    AC_CHECK_FUNCS([XML_SetReparseDeferralEnabled])
+    LIBS="$cim_save_LIBS"
+
+    AC_MSG_CHECKING([for the resolver library])
+    have_resolv=no
+    for cim_lib in "" "-lresolv"; do
+	LIBS="$cim_save_LIBS $cim_lib"
+	AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <sys/types.h>
+#include <netinet/in.h>
+#include <arpa/nameser.h>
+#include <resolv.h>]], [[ns_msg m; ns_rr r; char b[256];
+return ns_initparse((unsigned char *) b, 1, &m) + ns_parserr(&m, ns_s_an, 0, &r) +
+    res_query("a", ns_c_in, ns_t_srv, (unsigned char *) b, 256) +
+    dn_expand((unsigned char *) b, (unsigned char *) b, (unsigned char *) b, b, 256);]])],
+	    [have_resolv=yes; RESOLV_LIBS="$cim_lib"; break])
+    done
+    LIBS="$cim_save_LIBS"
+    AC_MSG_RESULT([$have_resolv $RESOLV_LIBS])
+    if test "x$have_resolv" = "xno"; then
+	AC_MSG_ERROR([the DNS resolver functions are needed for Jabber])
+    fi
 fi
 
 have_fribidi=no
@@ -277,7 +307,7 @@ AS_IF([test "x$locales_fix" != "xno"], [AC_DEFINE([LOCALES_HACK], [1], [enables 
 
 # Every directory sees the same external libraries.
 CIM_CFLAGS="$CURL_CFLAGS $EXPAT_CFLAGS $CURSES_CFLAGS $SSL_CFLAGS $FRIBIDI_CFLAGS $GPGME_CFLAGS $OTR_CFLAGS $GADU_CFLAGS $JSON_CFLAGS $XSS_CFLAGS"
-CIM_LIBS="$CURL_LIBS $EXPAT_LIBS $CURSES_LIBS $SSL_LIBS $FRIBIDI_LIBS $GPGME_LIBS $OTR_LIBS $GADU_LIBS $JPEG_LIBS $XSS_LIBS $DL_LIBS $PTHREAD_LIBS $LTLIBINTL $LTLIBICONV"
+CIM_LIBS="$CURL_LIBS $EXPAT_LIBS $CURSES_LIBS $SSL_LIBS $FRIBIDI_LIBS $GPGME_LIBS $OTR_LIBS $GADU_LIBS $JPEG_LIBS $XSS_LIBS $DL_LIBS $RESOLV_LIBS $PTHREAD_LIBS $LTLIBINTL $LTLIBICONV"
 CPPFLAGS="$CPPFLAGS $CIM_CFLAGS"
 AC_SUBST([CIM_LIBS])
 

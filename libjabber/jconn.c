@@ -18,7 +18,6 @@
  */
 
 #include "jabber.h"
-#include "connwrap.h"
 
 #ifdef HAVE_THREAD
 #include <pthread.h>
@@ -38,13 +37,12 @@ static void charData(void *userdata, const char *s, int slen);
  *
  *  parameters
  *      user -- jabber id of the user
- *      pass -- password of the user
  *
  *  results
  *      a pointer to the connection structure
  *      or NULL if allocations failed
  */
-jconn jab_new(char *user, char *pass, char *server, int port, int ssl)
+jconn jab_new(char *user)
 {
     pool p;
     jconn j;
@@ -58,15 +56,10 @@ jconn jab_new(char *user, char *pass, char *server, int port, int ssl)
     j->p = p;
 
     j->user = jid_new(p, user);
-    j->pass = pstrdup(p, pass);
-    j->port = port;
-    j->server = server;
 
     j->state = JCONN_STATE_OFF;
-    j->cw_state = 0;
     j->id = 1;
     j->fd = -1;
-    j->ssl = ssl;
 
     return j;
 }
@@ -122,70 +115,49 @@ void jab_logger(jconn j, jconn_logger h)
 }
 
 
+static XML_Parser newparser(jconn j)
+{
+    XML_Parser p = XML_ParserCreate(NULL);
+
+    XML_SetUserData(p, (void *)j);
+    XML_SetElementHandler(p, startElement, endElement);
+    XML_SetCharacterDataHandler(p, charData);
+#ifdef HAVE_XML_SETREPARSEDEFERRALENABLED
+    /* else the end of a packet may only be noticed when the next one comes */
+    XML_SetReparseDeferralEnabled(p, XML_FALSE);
+#endif
+    return p;
+}
+
 /*
- *  jab_start -- start connection
+ *  jab_attach -- take over a connection that is already logged in
  *
  *  parameters
  *      j -- connection
- *
+ *      fd -- its descriptor, to select on
+ *      arg -- passed to the functions
+ *      rd -- reads like read(), but returns -2 if there is nothing to read now
+ *      wr -- sends or keeps the data, returns 0 if the connection is broken
  */
-void jab_start(jconn j)
+void jab_attach(jconn j, int fd, void *arg, jconn_read rd, jconn_write wr)
 {
-    xmlnode x;
-    char *t,*t2;
+    static const char header[] = "<stream:stream xmlns='" NS_CLIENT "' "
+	"xmlns:stream='http://etherx.jabber.org/streams'>";
 
-    if(!j || (j->state != JCONN_STATE_OFF && j->state != JCONN_STATE_CONNECTING) ) return;
-    
-    if (!(j->cw_state & CW_CONNECT_WANT_SOMETHING)) { /* same as state != JCONN_STATE_CONNECTING */
-	j->parser = XML_ParserCreate(NULL);
-	XML_SetUserData(j->parser, (void *)j);
-	XML_SetElementHandler(j->parser, startElement, endElement);
-	XML_SetCharacterDataHandler(j->parser, charData);
+    if(!j || j->state != JCONN_STATE_OFF) return;
 
-	if (j->cw_state & CW_CONNECT_BLOCKING)
-	    j->fd = make_netsocket(j->port, j->server, NETSOCKET_CLIENT, j->ssl);
-	else
-	    j->fd = make_nb_netsocket(j->port, j->server, NETSOCKET_CLIENT, j->ssl, &j->cw_state);
-	
-	if(j->fd < 0) {
-	    STATE_EVT(JCONN_STATE_OFF);
-	    return;
-	}
-    }
-    else { /* subsequent calls to cw_nb_connect until it finishes negociation */
-	if (cw_nb_connect(j->fd, 0, 0, j->ssl, &j->cw_state)) {
-	    STATE_EVT(JCONN_STATE_OFF);
-	    return;
-	}
-    }
-    if (j->cw_state & CW_CONNECT_WANT_SOMETHING){ /* check if it finished negociation */
-	j->state = JCONN_STATE_CONNECTING;
-	STATE_EVT(JCONN_STATE_CONNECTING);
-	return;
-    }
-    change_socket_to_blocking(j->fd);
-    
-    j->state = JCONN_STATE_CONNECTED;
-    STATE_EVT(JCONN_STATE_CONNECTED)
+    j->fd = fd;
+    j->io_arg = arg;
+    j->io_read = rd;
+    j->io_write = wr;
+    j->current = NULL;
+    j->parser = newparser(j);
 
-    /* start stream */
-    x = jutil_header(NS_CLIENT, j->user->server);
-    t = xmlnode2str(x);
-    /* this is ugly, we can create the string here instead of jutil_header */
-    /* what do you think about it? -madcat */
-    t2 = strstr(t,"/>");
-    if (t2 != NULL)
-      {
-    *t2++ = '>';
-    *t2 = '\0';
-      }
-    jab_send_raw(j,"<?xml version='1.0'?>");
-    jab_send_raw(j,t);
-    xmlnode_free(x);
+    /* the real beginning of the stream was read during the login */
+    XML_Parse(j->parser, header, strlen(header), 0);
 
     j->state = JCONN_STATE_ON;
     STATE_EVT(JCONN_STATE_ON)
-
 }
 
 /*
@@ -198,9 +170,11 @@ void jab_stop(jconn j)
 {
     if(!j || j->state == JCONN_STATE_OFF) return;
 
+    jab_send_raw(j, "</stream:stream>");
     j->state = JCONN_STATE_OFF;
-    cw_close(j->fd);
     j->fd = -1;
+    if(j->current) xmlnode_free(j->current);
+    j->current = NULL;
     XML_ParserFree(j->parser);
 }
 
@@ -235,21 +209,6 @@ jid jab_getjid(jconn j)
 	return NULL;
 }
 
-/*  jab_getsid -- get stream id
- *  This is the id of server's <stream:stream> tag and used for
- *  digest authorization.
- *
- *  parameters
- *      j -- connection
- */
-char *jab_getsid(jconn j)
-{
-    if(j)
-	return(j->sid);
-    else
-	return NULL;
-}
-
 /*
  *  jab_getid -- get a unique id
  *
@@ -275,7 +234,7 @@ void jab_send(jconn j, xmlnode x)
     {
 	    char *buf = xmlnode2str(x);
 	    if (buf) {
-		cw_write(j->fd, buf, strlen(buf), j->ssl);
+		j->io_write(j->io_arg, buf, strlen(buf));
 		if (j->logger)
 		    (j->logger)(j, 0, buf);
 	    }
@@ -296,7 +255,7 @@ void jab_send(jconn j, xmlnode x)
 void jab_send_raw(jconn j, const char *str)
 {
     if (j && j->state != JCONN_STATE_OFF) {
-	cw_write(j->fd, str, strlen(str), j->ssl);
+	j->io_write(j->io_arg, str, strlen(str));
 
 	if (j->logger)
 	    (j->logger)(j, 0, str);
@@ -308,7 +267,7 @@ void jab_send_raw(jconn j, const char *str)
 }
 
 /*
- *  jab_recv -- read and parse incoming data
+ *  jab_recv -- read and parse incoming data, as much as there is
  *
  *  parameters
  *      j -- connection
@@ -316,165 +275,34 @@ void jab_send_raw(jconn j, const char *str)
 void jab_recv(jconn j)
 {
     static char buf[32768];
-    int len;
+    int len, i;
 
-    if(!j || j->state == JCONN_STATE_OFF)
-	return;
-
-    len = cw_read(j->fd, buf, sizeof(buf)-1, j->ssl);
-    if(len>0)
+    /* others want their turn, too */
+    for(i = 0; i < 32; i++)
     {
-	buf[len] = '\0';
+	if(!j || j->state == JCONN_STATE_OFF)
+	    return;
 
-	if (j->logger)
-	    (j->logger)(j, 1, buf);
+	len = j->io_read(j->io_arg, buf, sizeof(buf)-1);
 
-#ifdef JDEBUG
-	printf (" in: %s\n", buf);
-#endif
-	XML_Parse(j->parser, buf, len, 0);
+	if(len == -2)
+	    return;
+
+	if(len > 0)
+	{
+	    buf[len] = '\0';
+
+	    if (j->logger)
+		(j->logger)(j, 1, buf);
+	}
+
+	if(len <= 0 || XML_Parse(j->parser, buf, len, 0) != XML_STATUS_OK)
+	{
+	    STATE_EVT(JCONN_STATE_OFF);
+	    jab_stop(j);
+	    return;
+	}
     }
-    else if(len<=0)
-    {
-	STATE_EVT(JCONN_STATE_OFF);
-	jab_stop(j);
-    }
-}
-
-/*
- *  jab_poll -- check socket for incoming data
- *
- *  parameters
- *      j -- connection
- *      timeout -- poll timeout
- */
-void jab_poll(jconn j, int timeout)
-{
-    fd_set fds;
-    struct timeval tv;
-    int r;
-
-    if (!j || j->state == JCONN_STATE_OFF || j->fd == -1)
-	return;
-
-    FD_ZERO(&fds);
-    FD_SET(j->fd, &fds);
-
-    if(timeout <= 0) {
-	r = select(j->fd + 1, &fds, NULL, NULL, NULL);
-
-    } else {
-	tv.tv_sec = 0;
-	tv.tv_usec = timeout;
-	r = select(j->fd + 1, &fds, NULL, NULL, &tv);
-
-    }
-
-    if(r > 0) {
-	jab_recv(j);
-
-    } else if(r) {
-	STATE_EVT(JCONN_STATE_OFF);
-	jab_stop(j);
-
-    }
-}
-
-/*
- *  jab_auth -- authorize user
- *
- *  parameters
- *      j -- connection
- *
- *  returns
- *      id of the iq packet
- */
-char *jab_auth(jconn j)
-{
-    xmlnode x,y,z;
-    char *hash, *user, *id;
-
-    if(!j) return(NULL);
-
-    x = jutil_iqnew(JPACKET__SET, NS_AUTH);
-    id = jab_getid(j);
-    xmlnode_put_attrib(x, "id", id);
-    y = xmlnode_get_tag(x,"query");
-
-    user = j->user->user;
-
-    if (user)
-    {
-	z = xmlnode_insert_tag(y, "username");
-	xmlnode_insert_cdata(z, user, -1);
-    }
-
-    z = xmlnode_insert_tag(y, "resource");
-    xmlnode_insert_cdata(z, j->user->resource, -1);
-
-    if (j->sid)
-    {
-	z = xmlnode_insert_tag(y, "digest");
-	hash = pmalloc(x->p, strlen(j->sid)+strlen(j->pass)+1);
-	strcpy(hash, j->sid);
-	strcat(hash, j->pass);
-	hash = shahash(hash);
-	xmlnode_insert_cdata(z, hash, 40);
-    }
-    else
-    {
-	z = xmlnode_insert_tag(y, "password");
-	xmlnode_insert_cdata(z, j->pass, -1);
-    }
-
-    jab_send(j, x);
-    xmlnode_free(x);
-    return id;
-}
-
-/*
- *  jab_reg -- register user
- *
- *  parameters
- *      j -- connection
- *
- *  returns
- *      id of the iq packet
- */
-char *jab_reg(jconn j)
-{
-    xmlnode x,y,z;
-    char *hash, *user, *id;
-
-    if (!j) return(NULL);
-
-    x = jutil_iqnew(JPACKET__SET, NS_REGISTER);
-    id = jab_getid(j);
-    xmlnode_put_attrib(x, "id", id);
-    y = xmlnode_get_tag(x,"query");
-
-    user = j->user->user;
-
-    if (user)
-    {
-	z = xmlnode_insert_tag(y, "username");
-	xmlnode_insert_cdata(z, user, -1);
-    }
-
-    z = xmlnode_insert_tag(y, "resource");
-    xmlnode_insert_cdata(z, j->user->resource, -1);
-
-    if (j->pass)
-    {
-	z = xmlnode_insert_tag(y, "password");
-	xmlnode_insert_cdata(z, j->pass, -1);
-    }
-
-    jab_send(j, x);
-    xmlnode_free(x);
-    j->state = JCONN_STATE_ON;
-    STATE_EVT(JCONN_STATE_ON)
-    return id;
 }
 
 
@@ -498,10 +326,8 @@ static void startElement(void *userdata, const char *name, const char **attribs)
 	x = xmlnode_new_tag(name);
 	xmlnode_put_expat_attribs(x, attribs);
 	if(strcmp(name, "stream:stream") == 0) {
-	    /* special case: name == stream:stream */
-	    /* id attrib of stream is stored for digest auth */
-	    j->sid = xmlnode_get_attrib(x, "id");
-	    /* STATE_EVT(JCONN_STATE_AUTH) */
+	    /* what is inside comes one by one */
+	    xmlnode_free(x);
 	} else {
 	    j->current = x;
 	}
@@ -585,8 +411,14 @@ void jabber_send_file(jconn j, const char *filename, long int size, struct send_
 		addr.sin_port = htons(next_random(start_port,end_port)); //
 
 	struct sockaddr_in sa;
-	int sa_len = sizeof( sa );
-	getsockname( j->fd, (struct sockaddr *) &sa, &sa_len ); //geting address for bind
+	socklen_t sa_len = sizeof( sa );
+	if( getsockname( j->fd, (struct sockaddr *) &sa, &sa_len ) || sa.sin_family != AF_INET )
+	{
+		/* the transfers only know IPv4 */
+		close( fd_file );
+		close( sock );
+		return;
+	}
 	addr.sin_addr.s_addr = sa.sin_addr.s_addr;
 	 
 	//	addr.sin_addr.s_addr = htonl(INADDR_ANY);

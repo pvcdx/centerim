@@ -303,28 +303,24 @@ char*   jutil_regkey(char *key, char *seed);             /* pass a seed to gener
 /*                                                           */
 /* --------------------------------------------------------- */
 #define JCONN_STATE_OFF       0
-#define JCONN_STATE_CONNECTED 1
 #define JCONN_STATE_ON        2
-#define JCONN_STATE_AUTH      3
-#define JCONN_STATE_CONNECTING 4
 
 typedef struct jconn_struct
 {
     /* Core structure */
     pool        p;         /* Memory allocation pool */
     int         state;     /* Connection state flag */
-    int         cw_state;  /* Low level connection state flag */
     int         fd;        /* Connection file descriptor */
-		char*				server;    /* The server we'll connect too */
-    int         port;
-    int         ssl;
     jid         user;      /* User info */
-    char        *pass;     /* User passwd */
+
+    /* The connection itself, belongs to the user of the library */
+    void        *io_arg;
+    int         (*io_read)(void *arg, char *buf, int len);
+    int         (*io_write)(void *arg, const char *buf, int len);
 
     /* Stream stuff */
     int         id;        /* id counter for jab_getid() function */
     char        idbuf[9];  /* temporary storage for jab_getid() */
-    char        *sid;      /* stream id from server, for digest auth */
     XML_Parser  parser;    /* Parser instance */
     xmlnode     current;   /* Current node in parsing instance.. */
 
@@ -339,26 +335,25 @@ typedef void (*jconn_state_h)(jconn j, int state);
 typedef void (*jconn_packet_h)(jconn j, jpacket p);
 typedef void (*jconn_logger)(jconn j, int inout, const char *p);
 
-jconn jab_new(char *user, char *pass, char *server, int port, int ssl);
+typedef int (*jconn_read)(void *arg, char *buf, int len);
+typedef int (*jconn_write)(void *arg, const char *buf, int len);
+
+jconn jab_new(char *user);
 void jab_delete(jconn j);
 void jab_state_handler(jconn j, jconn_state_h h);
 void jab_packet_handler(jconn j, jconn_packet_h h);
 void jab_logger(jconn j, jconn_logger h);
-void jab_start(jconn j);
+void jab_attach(jconn j, int fd, void *arg, jconn_read rd, jconn_write wr);
 void jab_stop(jconn j);
 
 int jab_getfd(jconn j);
 jid jab_getjid(jconn j);
-char *jab_getsid(jconn j);
 char *jab_getid(jconn j);
 
 void jab_send(jconn j, xmlnode x);
 void jab_send_raw(jconn j, const char *str);
 void jab_recv(jconn j);
-void jab_poll(jconn j, int timeout);
 
-char *jab_auth(jconn j);
-char *jab_reg(jconn j);
 void jabber_send_file(jconn j, const char *filename, long int size, struct send_file *file, void *rfile, void (*function)(void *file, long int bytes, long int size, int status, int conn_type), int start_port, int end_port); //returning ip address and port after binding
 void *jabber_send_file_fd(void *arg);
 void *jabber_recieve_file_fd(void *arg);

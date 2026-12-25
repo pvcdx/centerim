@@ -51,6 +51,8 @@
 
 #define NOTIFBUF 512
 
+#define NS_MUC "http://jabber.org/protocol/muc"
+
 //base64 enc/dec functions to work with binary data in xmpp	 
 static char b64table[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -266,29 +268,81 @@ void jabberhook::init() {
     manualstatus = conf->getstatus(proto);
 }
 
-void jabberhook::connect() {
+/* Where to connect to. Usually only the domain matters and the rest is found
+ * through DNS, unless the user has set up a server of his own. */
+xmppparams jabberhook::getparams() const {
     icqconf::imaccount acc = conf->getourid(proto);
-    string jid = getourjid();
+    icqconf::imserver &def = icqconf::defservers[proto];
+    string server = lo(acc.server), plain = lo(acc.additional["plaintext"]);
+    bool ssl = acc.additional["ssl"] == "1", ownport;
+    xmppparams p;
 
+    p.user = jc->user->user;
+    p.domain = jc->user->server;
+    p.resource = jc->user->resource;
+    p.password = siconv(acc.password, conf->getconvertto(proto), "utf-8");
 
-    log(logConnecting);
+    ownport = acc.port && acc.port != def.port && acc.port != def.secureport;
 
-    /* TODO: is there really a need for COPYING these char-arrays
-     * shoudn't it be possible to feed the c_str() directly into jab_new
-     * and get rid of the copying ?
-     */
-    char *cjid = strdup(jid.c_str());
-    char *cpass = strdup(acc.password.c_str());
-    char *cserver = strdup(acc.server.c_str());
-
-    regmode = flogged = fonline = false;
-
-    if(jc){
-      jab_delete(jc);
+    if(!server.empty() && (server == p.domain ? ssl || ownport : server != def.server)) {
+	p.host = server;
+	p.port = acc.port ? acc.port : ssl ? def.secureport : def.port;
+	p.directtls = ssl;
     }
 
-    jc = jab_new(cjid, cpass, cserver, acc.port,
-	acc.additional["ssl"] == "1" ? 1 : 0);
+    p.allowplaintext = !plain.empty() && (plain[0] == 'y' || plain[0] == '1');
+    p.pin = acc.additional["certpin"];
+    p.bindhost = conf->getbindhost();
+
+    if(conf->getproxyconnect() && !conf->gethttpproxyhost().empty()) {
+	p.proxyhost = conf->gethttpproxyhost();
+	p.proxyport = conf->gethttpproxyport();
+	p.proxyuser = conf->gethttpproxyuser();
+	p.proxypass = conf->gethttpproxypasswd();
+    }
+
+    return p;
+}
+
+int jabberhook::ioread(void *arg, char *buf, int len) {
+    return static_cast<xmppconn *>(arg)->read(buf, len);
+}
+
+int jabberhook::iowrite(void *arg, const char *buf, int len) {
+    return static_cast<xmppconn *>(arg)->write(buf, len);
+}
+
+vector<accountparam> jabberhook::getaccountparams() const {
+    icqconf::imaccount acc = conf->getourid(proto);
+    vector<accountparam> r;
+
+    if(!acc.additional["certseen"].empty()) {
+	r.push_back(accountparam("certseen", _("Rejected certificate")));
+	r.push_back(accountparam("certtrust", _("Trust this certificate (yes/no)")));
+    }
+
+    r.push_back(accountparam("plaintext", _("Allow no encryption (yes/no)")));
+    return r;
+}
+
+void jabberhook::connect() {
+    log(logConnecting);
+
+    login.cancel();
+    if(jc) jab_delete(jc);
+    conn.reset();
+
+    flogged = fonline = false;
+    fulljid = "";
+
+    string jid = getourjid();
+    jc = jab_new(&jid[0]);
+
+    if(!jc || !jc->user || !jc->user->user) {
+	face.log(_("+ [jab] wrong Jabber ID"));
+	manualstatus = offline;
+	return;
+    }
 
     jab_packet_handler(jc, &packethandler);
     jab_state_handler(jc, &statehandler);
@@ -296,29 +350,59 @@ void jabberhook::connect() {
     if(conf->getdebug())
 	jab_logger(jc, &jlogger);
 
-    if(jc->user) {
-	fonline = true;
-	jstate = STATE_CONNECTING;
-	statehandler(0, -1);
-	jab_start(jc);
+    statehandler(0, -1);
+    fonline = login.start(getparams());
+}
+
+/* the login thread is done */
+void jabberhook::gotlogin(xmppresult &r) {
+    login.cancel();
+
+    if(!r.conn) {
+	face.log((string) "+ [jab] " + rusconv("uk", r.error));
+
+	if(!r.rejected.empty()) {
+	    icqconf::imaccount acc = conf->getourid(proto);
+	    acc.additional["certseen"] = r.rejected;
+	    conf->setourid(acc);
+	    conf->save();
+	    face.log(_("+ [jab] you can look at it and accept it under \"Accounts\""));
+	}
+
+	/* repeating a wrong password could even lock the account */
+	if(r.permanent) manualstatus = offline;
+
+	statehandler(jc, JCONN_STATE_OFF);
+	return;
     }
 
-    free (cjid);
-    free (cpass);
-    free (cserver);
+    conn = std::move(r.conn);
+    if(!conn->tls) face.log(_("+ [jab] warning: the connection is not encrypted"));
+
+    fulljid = conn->jid;
+    jab_attach(jc, conn->fd, conn.get(), &ioread, &iowrite);
+    gotloggedin();
 }
 
 void jabberhook::disconnect() {
+    login.cancel();
+
     // announce it to  everyone else
-    setjabberstatus(offline, "");
+    if(conn) setjabberstatus(offline, "");
 
     // announce it to the user
     statehandler(jc, JCONN_STATE_OFF);
 
     // close the connection
     jab_stop(jc);
+    if(conn) conn->finish(1000);
     jab_delete(jc);
     jc = 0;
+    conn.reset();
+}
+
+void jabberhook::shutdown() {
+    if(online()) disconnect();
 }
 
 void jabberhook::exectimers() {
@@ -331,60 +415,42 @@ void jabberhook::exectimers() {
 }
 
 void jabberhook::main() {
-    xmlnode x, z;
-    char *cid;
+    if(login.active()) {
+	xmppresult r;
+	vector<string> lst = login.getlog();
 
-    if(jc && jc->state == JCONN_STATE_CONNECTING) {
-	jab_start(jc);
-	return;
-    }
-    
-    jab_poll(jc, 0);
+	if(conf->getdebug())
+	for(vector<string>::const_iterator i = lst.begin(); i != lst.end(); ++i)
+	    face.log((string) "+ [jab] " + rusconv("uk", *i));
 
-    if(jstate == STATE_CONNECTING) {
-	if(jc) {
-	    x = jutil_iqnew(JPACKET__GET, NS_AUTH);
-	    cid = jab_getid(jc);
-	    xmlnode_put_attrib(x, "id", cid);
-	    id = atoi(cid);
+	if(login.getresult(r)) gotlogin(r);
 
-	    z = xmlnode_insert_tag(xmlnode_get_tag(x, "query"), "username");
-	    xmlnode_insert_cdata(z, jc->user->user, (unsigned) -1);
-	    jab_send(jc, x);
-	    xmlnode_free(x);
+    } else if(jc && conn) {
+	if(conn->flush()) jab_recv(jc);
+	    else jab_stop(jc);
 
-	    jstate = STATE_GETAUTH;
+	if(jc->state == JCONN_STATE_OFF) {
+	    conn.reset();
+	    statehandler(jc, JCONN_STATE_OFF);
 	}
-
-	if(!jc || jc->state == JCONN_STATE_OFF) {
-	    face.log(_("+ [jab] unable to connect to the server"));
-	    fonline = false;
-	}
-    }
-
-    if(!jc) {
-	statehandler(jc, JCONN_STATE_OFF);
-
-    } else if(jc->state == JCONN_STATE_OFF || jc->fd == -1) {
-	statehandler(jc, JCONN_STATE_OFF);
-
     }
 }
 
 void jabberhook::getsockets(fd_set &rfds, fd_set &wfds, fd_set &efds, int &hsocket) const {
-    if(jc) {
-	if (jc->cw_state & CW_CONNECT_WANT_READ)
-	    FD_SET(jc->fd, &rfds);
-	else if (jc->cw_state & CW_CONNECT_WANT_WRITE)
-	    FD_SET(jc->fd, &wfds);
-	else
-	    FD_SET(jc->fd, &rfds);
-	hsocket = max(jc->fd, hsocket);
+    if(login.active()) {
+	FD_SET(login.getfd(), &rfds);
+	hsocket = max(login.getfd(), hsocket);
+
+    } else if(conn) {
+	FD_SET(conn->fd, &rfds);
+	if(conn->wantwrite()) FD_SET(conn->fd, &wfds);
+	hsocket = max(conn->fd, hsocket);
     }
 }
 
 bool jabberhook::isoursocket(fd_set &rfds, fd_set &wfds, fd_set &efds) const {
-    if(jc) return FD_ISSET(jc->fd, &rfds) || FD_ISSET(jc->fd, &wfds);
+    if(login.active()) return FD_ISSET(login.getfd(), &rfds);
+    if(conn) return FD_ISSET(conn->fd, &rfds) || FD_ISSET(conn->fd, &wfds);
     return false;
 }
 
@@ -611,16 +677,17 @@ void jabberhook::sendnewuser(const imcontact &ic, bool report) {
 	    cname = ic.nickname.substr(1);
 
 	    if(!cname.empty()) {
-		cname += "/" + conf->getourid(proto).nickname;
+		cname += "/" + rusconv("ku", roomnick());
 
 		char *ccname = strdup(cname.c_str());
-		char *ourjid = strdup(getourjid().c_str());
 
 		x = jutil_presnew(JPACKET__UNKNOWN, ccname, 0);
 		xmlnode_insert_cdata(xmlnode_insert_tag(x, "status"), "Online", (unsigned) -1);
 
+		/* without this the servers don't let anybody in any more */
+		xmlnode_put_attrib(xmlnode_insert_tag(x, "x"), "xmlns", NS_MUC);
+
 		free (ccname);
-		free (ourjid);
 
 		jab_send(jc, x);
 		xmlnode_free(x);
@@ -680,7 +747,7 @@ void jabberhook::removeuser(const imcontact &ic, bool report) {
 	    cname = ic.nickname.substr(1);
 
 	    if(!cname.empty()) {
-		cname += "/" + conf->getourid(proto).nickname;
+		cname += "/" + rusconv("ku", roomnick());
 		char *ccname = strdup(cname.c_str());
 		x = jutil_presnew(JPACKET__UNKNOWN, ccname, 0);
 		xmlnode_put_attrib(x, "type", "unavailable");
@@ -775,62 +842,51 @@ imstatus jabberhook::getstatus() const {
 
 bool jabberhook::regnick(const string &nick, const string &pass,
 const string &serv, string &err) {
-    int pos, port;
-    string jid = nick + "@" + serv;
+    string jid = nick + "@" + serv.substr(0, serv.find(":"));
+    int port = 0;
+    xmppresult r;
 
-    if((pos = jid.find(":")) != -1) {
-	port = atoi(jid.substr(pos+1).c_str());
-	jid.erase(pos);
-    } else {
-	port = icqconf::defservers[proto].port;
-    }
+    if(serv.find(":") != string::npos) port = atoi(serv.substr(serv.find(":")+1).c_str());
 
-    regmode = true;
+    login.cancel();
+    jab_delete(jc);
+    conn.reset();
+    jc = jab_new(&jid[0]);
 
-    /* TODO: do these really need to be copied ??? */
-    char *cjid = strdup(jid.c_str());
-    char *cpass = strdup(pass.c_str());
-    char *cserver = strdup(serv.c_str());
-
-    jc = jab_new(cjid, cpass, cserver, port, 0);
-
-    free (cjid);
-    free (cpass);
-    free (cserver);
-
-    if(!jc->user) {
+    if(!jc || !jc->user || !jc->user->user) {
 	err = _("Wrong nickname given, cannot register");
-	fonline = false;
 	return false;
     }
 
-    jab_packet_handler(jc, &packethandler);
-    jab_state_handler(jc, &statehandler);
+    xmppparams p = getparams();
+    p.domain = jc->user->server;
+    p.password = siconv(pass, conf->getconvertto(proto), "utf-8");
+    p.registration = true;
+    p.host = "";
 
-    if(conf->getdebug())
-	jab_logger(jc, &jlogger);
-
-    jc->cw_state = CW_CONNECT_BLOCKING;
-    jab_start(jc);
-
-    if(jc) id = atoi(jab_reg(jc));
-
-    if(!online()) {
-	err = _("Unable to connect");
-
-    } else {
-	regdone = false;
-	regerr = "";
-
-	while(online() && !regdone && regerr.empty()) {
-	    main();
-	}
-
-	disconnect();
-	err = regdone ? "" : regerr;
+    if(port && port != icqconf::defservers[proto].port) {
+	p.host = p.domain;
+	p.port = port;
+	p.directtls = port == icqconf::defservers[proto].secureport;
     }
 
-    return regdone;
+    if(!login.start(p)) {
+	err = _("Unable to connect");
+	return false;
+    }
+
+    while(!login.getresult(r)) {
+	fd_set rfds;
+	struct timeval tv = { 1, 0 };
+
+	FD_ZERO(&rfds);
+	FD_SET(login.getfd(), &rfds);
+	select(login.getfd()+1, &rfds, 0, 0, &tv);
+    }
+
+    login.cancel();
+    err = rusconv("uk", r.error);
+    return (bool) r.conn;
 }
 
 void jabberhook::setjabberstatus(imstatus st, string msg) {
@@ -1173,9 +1229,25 @@ void jabberhook::renamegroup(const string &oldname, const string &newname) {
 }
 
 void jabberhook::ouridchanged(const icqconf::imaccount &ia) {
+    icqconf::imaccount acc = ia;
+    string trust = lo(acc.additional["certtrust"]);
+
+    if(!trust.empty()) {
+	if(trust[0] == 'y' && !acc.additional["certseen"].empty()) {
+	    acc.additional["certpin"] = acc.additional["certseen"];
+	    acc.additional["certseen"] = "";
+	}
+
+	acc.additional["certtrust"] = "";
+	conf->setourid(acc);
+    }
+
     if(logged()) {
 	setautostatus(ourstatus);
 	// send a new presence
+    } else if(!ia.empty() && !fonline && manualstatus == offline && conf->getstatus(proto) != offline) {
+	/* the login was refused, maybe it goes on now */
+	setstatus(conf->getstatus(proto));
     }
 }
 
@@ -1493,6 +1565,8 @@ void jabberhook::gotmessage(const string &type, const string &from, const string
     imcontact ic(jidtodisp(from), proto), chic;
 
     if(clist.get(chic = imcontact((string) "#" + ic.nickname, proto))) {
+	/* the conference repeats what we have said */
+	if(type == "groupchat" && r == rusconv("ku", roomnick())) return;
 	ic = chic;
 	if(!r.empty()) body.insert(0, r + ": ");
     }
@@ -1834,7 +1908,16 @@ bool jabberhook::isourid(const string &jid) {
     return jidnormalize(jid) == ourjid;
 }
 
+/* the name that others see in the conferences */
+string jabberhook::roomnick() {
+    string nick = conf->getourid(jhook.proto).nickname;
+    return nick.substr(0, nick.find_first_of("@/"));
+}
+
 string jabberhook::getourjid() {
+    /* the server may have given us another resource than we wanted */
+    if(jhook.logged() && !jhook.fulljid.empty()) return jhook.fulljid;
+
     icqconf::imaccount acc = conf->getourid(jhook.proto);
     string jid = acc.nickname;
     int pos;
@@ -1892,21 +1975,28 @@ void jabberhook::statehandler(jconn conn, int state) {
 	    }
 	    break;
 
-	case JCONN_STATE_CONNECTED:
-	    break;
-
-	case JCONN_STATE_AUTH:
-	    break;
-
-	case JCONN_STATE_ON:
-	    if(jhook.regmode) jhook.fonline = true;
-	    break;
-
 	default:
 	    break;
     }
 
     previous_state = state;
+}
+
+/* Servers used to send numbers, now it is the name of an element and maybe a
+ * text. */
+string jabberhook::geterror(xmlnode x) {
+    string r;
+    char *p;
+
+    if(!(x = xmlnode_get_tag(x, "error"))) return _("unknown");
+    if((p = xmlnode_get_tag_data(x, "text"))) r = p;
+
+    for(xmlnode y = xmlnode_get_firstchild(x); y && r.empty(); y = xmlnode_get_nextsibling(y))
+	if(xmlnode_get_type(y) == NTYPE_TAG && (p = xmlnode_get_name(y)) && strcmp(p, "text")) r = p;
+
+    if(r.empty() && (p = xmlnode_get_data(x))) r = p;
+    if(r.empty() && (p = xmlnode_get_attrib(x, "code"))) r = p;
+    return r.empty() ? _("unknown") : jhook.rusconv("uk", r);
 }
 
 void jabberhook::packethandler(jconn conn, jpacket packet) {
@@ -1924,6 +2014,20 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 	p = xmlnode_get_attrib(packet->x, "id"); if (p) packet_id = p;
 	
     imcontact ic(jidtodisp(from), jhook.proto);
+
+    if((p = xmlnode_get_name(packet->x)) && !strcmp(p, "stream:error")) {
+	x = xmlnode_get_firstchild(packet->x);
+	p = x ? xmlnode_get_name(x) : 0;
+
+	if(p && !strcmp(p, "conflict")) {
+	    /* don't take it away from each other all the time */
+	    face.log(_("+ [jab] the same resource has logged in elsewhere"));
+	    jhook.manualstatus = offline;
+	} else {
+	    face.log(_("+ [jab] server error: %s"), p ? p : "");
+	}
+	return;
+    }
 
     switch(packet->type) {
 	case JPACKET_MESSAGE:
@@ -1957,10 +2061,20 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 				jab_send(conn, receipt);
 				xmlnode_free(receipt);
 				icqcontact *c = clist.get(ic);
-				c->sentAcks.insert(em.getevents(ic, 1).back()->getsenttimestamp());
-				face.relaxedupdate();
-				if(c->isopenedforchat())
-					c->sethasevents(true);
+				vector<imevent *> events = em.getevents(ic, 1);
+
+				/* anybody can send this */
+				if(c && !events.empty()) {
+					c->sentAcks.insert(events.back()->getsenttimestamp());
+					face.relaxedupdate();
+					if(c->isopenedforchat())
+						c->sethasevents(true);
+				}
+
+				while(!events.empty()) {
+					delete events.back();
+					events.pop_back();
+				}
 			}
 		}
 
@@ -1968,11 +2082,12 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		{
 			if(p = xmlnode_get_attrib(packet->x, "id"))
 			{
-				icqcontact *c = clist.get(ic);
-				c->receivedAcks.insert(strtoul(p, 0, 0));
-				face.relaxedupdate();
-				if(c->isopenedforchat())
-					c->sethasevents(true);
+				if(icqcontact *c = clist.get(ic)) {
+					c->receivedAcks.insert(strtoul(p, 0, 0));
+					face.relaxedupdate();
+					if(c->isopenedforchat())
+						c->sethasevents(true);
+				}
 			}
 		}
 
@@ -1981,31 +2096,6 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 	case JPACKET_IQ:
 	    if(type == "result") {
 		if(p = xmlnode_get_attrib(packet->x, "id")) {
-		    int iid = atoi(p);
-
-		    if(iid == jhook.id) {
-			if(!jhook.regmode) {
-			    if(jhook.jstate == STATE_GETAUTH) {
-				if(x = xmlnode_get_tag(packet->x, "query"))
-				if(!xmlnode_get_tag(x, "digest")) {
-				    jhook.jc->sid = 0;
-				}
-
-				jhook.id = atoi(jab_auth(jhook.jc));
-				jhook.jstate = STATE_SENDAUTH;
-
-			    } else {
-				jhook.gotloggedin();
-				jhook.jstate = STATE_LOGGED;
-			    }
-
-			} else {
-			    jhook.regdone = true;
-
-			}
-			return;
-		    }
-
 		    if(!strcmp(p, "VCARDreq")) {
 			x = xmlnode_get_firstchild(packet->x);
 			if(!x) x = packet->x;
@@ -2024,7 +2114,10 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		    p = xmlnode_get_attrib(x, "xmlns"); if(p) ns = p;
 
 		    if(ns == NS_ROSTER) {
-			jhook.gotroster(x);
+			/* only our own server knows the contact list */
+			string own = getourjid();
+			if(from.empty() || from == own || from == own.substr(0, own.find("/")))
+			    jhook.gotroster(x);
 
 		    } else if(ns == NS_AGENTS) {
 			for(y = xmlnode_get_tag(x, "agent"); y; y = xmlnode_get_nextsibling(y)) {
@@ -2179,13 +2272,7 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		xmlnode_free(x);
 
 	    } else if(type == "error") {
-		string name, desc;
-		int code;
-
-		x = xmlnode_get_tag(packet->x, "error");
-		p = xmlnode_get_attrib(x, "code"); if(p) code = atoi(p);
-		p = xmlnode_get_attrib(x, "id"); if(p) name = p;
-		p = xmlnode_get_tag_data(packet->x, "error"); if(p) desc = p;
+		string desc = geterror(packet->x);
 
 		set<string>::iterator sit;
 		if ((sit = jhook.ignore_ids.find(packet_id)) != jhook.ignore_ids.end()) { // expected error, ignore
@@ -2193,62 +2280,21 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 			break;
 		}
 		
-		switch(code) {
-		    case 501: /* Not Implemented */
-		        if(jhook.regmode) {
-		            jhook.regerr = desc;
-		        }
-		        break;
-		    case 401: /* Unauthorized */
-		    case 302: /* Redirect */
-		    case 400: /* Bad request */
-		    case 402: /* Payment Required */
-		    case 403: /* Forbidden */
-		    case 404: /* Not Found */
-		    case 405: /* Not Allowed */
-		    case 406: /* Not Acceptable */
-		    case 407: /* Registration Required */
-		    case 408: /* Request Timeout */
-		    case 409: /* Conflict */
-		    case 500: /* Internal Server Error */
-		    case 502: /* Remote Server Error */
-		    case 503: /* Service Unavailable */
-		    case 504: /* Remote Server Timeout */
-		    default:
-			if(!jhook.regmode) {
-			    face.log(desc.empty() ?
-				_("+ [jab] error %d") :
-				_("+ [jab] error %d: %s"),
-				code, desc.c_str());
-
-			    if(!jhook.flogged) {
-				close(jhook.jc->fd);
-				jhook.jc->fd = -1;
-			    }
-
-			} else {
-			    jhook.regerr = desc;
-
-			}
-		}
-
+		/* most people have no card, and it is asked for by itself */
+		if(packet_id != "VCARDreq")
+		    face.log(_("+ [jab] error: %s"), desc.c_str());
 	    }
 	    break;
 
 	case JPACKET_PRESENCE:
 	    if (type == "error")
 	    {
-		if(!jhook.regmode) {
-		    string desc;
-		    int code;
-		    x = xmlnode_get_tag(packet->x, "error");
-		    p = xmlnode_get_attrib(x, "code"); if(p) code = atoi(p);
-		    p = xmlnode_get_tag_data(packet->x, "error"); if(p) desc = p;
-		    face.log(desc.empty() ?
-			_("+ [jab] error %d") :
-			_("+ [jab] error %d: %s"),
-			code, desc.c_str());
-		}
+		string desc = geterror(packet->x);
+		face.log(_("+ [jab] error: %s"), (ic.nickname + ": " + desc).c_str());
+
+		/* could not join the conference */
+		if(icqcontact *c = clist.get(imcontact((string) "#" + ic.nickname, jhook.proto)))
+		    c->setstatus(offline, false);
 		break;
 	    }
 	    x = xmlnode_get_tag(packet->x, "show");
@@ -2273,6 +2319,23 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 	    jhook.full_jids[ic.nickname] = from; //writing full JID
 
 	    if(clist.get(imcontact((string) "#" + id, jhook.proto))) {
+		/* a conference that has just been created stays locked until
+		 * its settings are confirmed */
+		for(x = xmlnode_get_firstchild(packet->x); x; x = xmlnode_get_nextsibling(x))
+		    if(NSCHECK(x, NS_MUC "#user"))
+		    for(y = xmlnode_get_firstchild(x); y; y = xmlnode_get_nextsibling(y))
+			if((p = xmlnode_get_name(y)) && !strcmp(p, "status"))
+			if((p = xmlnode_get_attrib(y, "code")) && !strcmp(p, "201")) {
+			    xmlnode q = jutil_iqnew(JPACKET__SET, NS_MUC "#owner"), z;
+			    xmlnode_put_attrib(q, "id", jab_getid(conn));
+			    xmlnode_put_attrib(q, "to", (u + "@" + h).c_str());
+			    z = xmlnode_insert_tag(xmlnode_get_tag(q, "query"), "x");
+			    xmlnode_put_attrib(z, "xmlns", "jabber:x:data");
+			    xmlnode_put_attrib(z, "type", "submit");
+			    jab_send(conn, q);
+			    xmlnode_free(q);
+			}
+
 		if(ust == offline) {
 		    vector<string>::iterator im = find(jhook.chatmembers[id].begin(), jhook.chatmembers[id].end(), s);
 		    if(im != jhook.chatmembers[id].end())

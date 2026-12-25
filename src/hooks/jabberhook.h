@@ -6,16 +6,18 @@
 #ifdef BUILD_JABBER
 
 #include "jabber.h"
+#include "xmpplogin.h"
 
 class jabberhook: public abstracthook {
     protected:
 	imstatus ourstatus;
 	jconn jc;
-	int id;
-	string uuid;
+	string uuid, fulljid;
 
-	bool flogged, fonline, regmode, regdone;
-	string regerr;
+	xmpplogin login;
+	std::unique_ptr<xmppconn> conn;
+
+	bool flogged, fonline;
 
 	time_t timer_keepalive;
 
@@ -51,12 +53,13 @@ class jabberhook: public abstracthook {
 	    bool operator != (const string &ajid) const { return jid != ajid; }
 	};
 
-	enum {
-	    STATE_CONNECTING,
-	    STATE_GETAUTH,
-	    STATE_SENDAUTH,
-	    STATE_LOGGED
-	} jstate;
+	xmppparams getparams() const;
+	void gotlogin(xmppresult &r);
+	static int ioread(void *arg, char *buf, int len);
+	static int iowrite(void *arg, const char *buf, int len);
+
+	static string geterror(xmlnode x);
+	static string roomnick();
 
 	vector<agent> agents;
 
@@ -121,6 +124,7 @@ class jabberhook: public abstracthook {
 	void disconnect();
 	void exectimers();
 	void main();
+	void shutdown();
 
 	void getsockets(fd_set &rfds, fd_set &wfds, fd_set &efds, int &hsocket) const;
 	bool isoursocket(fd_set &rfds, fd_set &wfds, fd_set &efds) const;
@@ -161,6 +165,7 @@ class jabberhook: public abstracthook {
 	void requestversion(const imcontact &c);
 	void renamegroup(const string &oldname, const string &newname);
 
+	vector<accountparam> getaccountparams() const;
 	void ouridchanged(const icqconf::imaccount &ia);
 	bool knowntransfer(const imfile &fr) const;
 	void replytransfer(const imfile &fr, bool accept, const string &localpath = string() );

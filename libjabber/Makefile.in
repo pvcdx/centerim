@@ -118,7 +118,7 @@ am_liblibjabber_a_OBJECTS = jid.$(OBJEXT) log.$(OBJEXT) \
 	genhash.$(OBJEXT) pproxy.$(OBJEXT) pool.$(OBJEXT) \
 	rate.$(OBJEXT) xstream.$(OBJEXT) xmlnode.$(OBJEXT) \
 	jconn.$(OBJEXT) jpacket.$(OBJEXT) snprintf.$(OBJEXT) \
-	socket.$(OBJEXT) sha.$(OBJEXT)
+	sha.$(OBJEXT)
 liblibjabber_a_OBJECTS = $(am_liblibjabber_a_OBJECTS)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -139,9 +139,8 @@ am__depfiles_remade = ./$(DEPDIR)/expat.Po ./$(DEPDIR)/genhash.Po \
 	./$(DEPDIR)/jconn.Po ./$(DEPDIR)/jid.Po ./$(DEPDIR)/jpacket.Po \
 	./$(DEPDIR)/jutil.Po ./$(DEPDIR)/log.Po ./$(DEPDIR)/pool.Po \
 	./$(DEPDIR)/pproxy.Po ./$(DEPDIR)/rate.Po ./$(DEPDIR)/sha.Po \
-	./$(DEPDIR)/snprintf.Po ./$(DEPDIR)/socket.Po \
-	./$(DEPDIR)/str.Po ./$(DEPDIR)/xmlnode.Po \
-	./$(DEPDIR)/xstream.Po
+	./$(DEPDIR)/snprintf.Po ./$(DEPDIR)/str.Po \
+	./$(DEPDIR)/xmlnode.Po ./$(DEPDIR)/xstream.Po
 am__mv = mv -f
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
@@ -337,7 +336,7 @@ top_srcdir = @top_srcdir@
 AM_CPPFLAGS = -I$(top_srcdir)/connwrap
 noinst_LIBRARIES = liblibjabber.a
 noinst_HEADERS = log.h libxode.h jabber.h nametab.h
-liblibjabber_a_SOURCES = jid.c log.c jutil.c str.c expat.c genhash.c pproxy.c pool.c rate.c xstream.c xmlnode.c jconn.c jpacket.c snprintf.c socket.c sha.c
+liblibjabber_a_SOURCES = jid.c log.c jutil.c str.c expat.c genhash.c pproxy.c pool.c rate.c xstream.c xmlnode.c jconn.c jpacket.c snprintf.c sha.c
 all: all-am
 
 .SUFFIXES:
@@ -398,7 +397,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/rate.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sha.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/snprintf.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/socket.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/str.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/xmlnode.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/xstream.Po@am__quote@ # am--include-marker
@@ -560,7 +558,6 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/rate.Po
 	-rm -f ./$(DEPDIR)/sha.Po
 	-rm -f ./$(DEPDIR)/snprintf.Po
-	-rm -f ./$(DEPDIR)/socket.Po
 	-rm -f ./$(DEPDIR)/str.Po
 	-rm -f ./$(DEPDIR)/xmlnode.Po
 	-rm -f ./$(DEPDIR)/xstream.Po
@@ -621,7 +618,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/rate.Po
 	-rm -f ./$(DEPDIR)/sha.Po
 	-rm -f ./$(DEPDIR)/snprintf.Po
-	-rm -f ./$(DEPDIR)/socket.Po
 	-rm -f ./$(DEPDIR)/str.Po
 	-rm -f ./$(DEPDIR)/xmlnode.Po
 	-rm -f ./$(DEPDIR)/xstream.Po

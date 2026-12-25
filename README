@@ -179,7 +179,7 @@ enjoy it a lot :)
 A C++17 compiler (GCC 8, Clang 7 or newer), make, pkg-config, gettext and
 the following libraries with their header files are needed:
 
-ncurses, libcurl 7.68 or newer, expat, OpenSSL 1.1 or newer (or GnuTLS),
+ncurses, libcurl 7.68 or newer, expat, OpenSSL 1.1 or newer (or GnuTLS 3.6.3),
 nlohmann-json (only headers, for Matrix, Mastodon, Telegram and Signal).
 
 These are optional:
@@ -308,10 +308,27 @@ to its being open and developed by the wide community, CenterIM can
 register new nicknames in it very easily.
 
 
-  CenterIM logs in with the old method from before XMPP (XEP-0078) and
-without STARTTLS. Many of today's servers no longer accept that unless
-their administrator turns it on, in Prosody with the module "legacyauth".
-The server's TLS certificate is not verified.
+  Enter your Jabber ID as the login, "me@example.org". The server is found
+through DNS. If that doesn't work, or you want another one, change the server
+address, then exactly that one is used.
+
+  The connection is always encrypted, with STARTTLS or with TLS from the
+start. The server's certificate is checked. If it isn't trusted, for example
+because you run a server with a certificate of your own, the login is
+refused, and you will find the fingerprint of the certificate in the account
+manager. Compare it with the one of your server:
+
+    openssl x509 -in server.crt -noout -fingerprint -sha256
+
+If it is right, set "Trust this certificate" to yes. From then on this one
+certificate is accepted, but no other.
+
+  "Allow no encryption" is for servers without TLS, e.g. on your own
+computer. Even then the password itself is never sent in the clear.
+
+  CenterIM logs in with SCRAM (SHA-512, SHA-256, SHA-1) or PLAIN, and with
+the method from before XMPP if the server is that old. After a refused login
+it doesn't try again until you change the status or the account.
 
 2.5.1. Jabber groupchat conferences
 -----------------------------------

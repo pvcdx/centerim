@@ -119,7 +119,8 @@ am_libhooks_a_OBJECTS = libhooks_a-abstracthook.$(OBJEXT) \
 	libhooks_a-gaduhook.$(OBJEXT) libhooks_a-icqhook.$(OBJEXT) \
 	libhooks_a-yahoohook.$(OBJEXT) libhooks_a-aimhook.$(OBJEXT) \
 	libhooks_a-msnhook.$(OBJEXT) libhooks_a-httpqueue.$(OBJEXT) \
-	libhooks_a-nethook.$(OBJEXT) libhooks_a-matrixhook.$(OBJEXT) \
+	libhooks_a-nethook.$(OBJEXT) libhooks_a-xmpplogin.$(OBJEXT) \
+	libhooks_a-xmpptls.$(OBJEXT) libhooks_a-matrixhook.$(OBJEXT) \
 	libhooks_a-mastodonhook.$(OBJEXT) \
 	libhooks_a-telegramhook.$(OBJEXT) \
 	libhooks_a-signalhook.$(OBJEXT)
@@ -154,6 +155,8 @@ am__depfiles_remade = ./$(DEPDIR)/libhooks_a-abstracthook.Po \
 	./$(DEPDIR)/libhooks_a-rsshook.Po \
 	./$(DEPDIR)/libhooks_a-signalhook.Po \
 	./$(DEPDIR)/libhooks_a-telegramhook.Po \
+	./$(DEPDIR)/libhooks_a-xmpplogin.Po \
+	./$(DEPDIR)/libhooks_a-xmpptls.Po \
 	./$(DEPDIR)/libhooks_a-yahoohook.Po
 am__mv = mv -f
 AM_V_lt = $(am__v_lt_@AM_V@)
@@ -357,11 +360,11 @@ libhooks_a_CPPFLAGS = -I$(top_srcdir)/src -I$(top_srcdir)/src/hooks -I$(top_srcd
 noinst_LIBRARIES = libhooks.a
 libhooks_a_SOURCES = abstracthook.cc rsshook.cc ljhook.cc jabberhook.cc irchook.cc \
 	gaduhook.cc icqhook.cc yahoohook.cc aimhook.cc msnhook.cc httpqueue.cc \
-	nethook.cc matrixhook.cc mastodonhook.cc telegramhook.cc signalhook.cc
+	nethook.cc xmpplogin.cc xmpptls.cc matrixhook.cc mastodonhook.cc telegramhook.cc signalhook.cc
 
 noinst_HEADERS = abstracthook.h rsshook.h ljhook.h jabberhook.h irchook.h \
 	gaduhook.h icqhook.h yahoohook.h aimhook.h msnhook.h httpqueue.h \
-	nethook.h matrixhook.h mastodonhook.h telegramhook.h signalhook.h
+	nethook.h xmpplogin.h xmpptls.h matrixhook.h mastodonhook.h telegramhook.h signalhook.h
 
 all: all-am
 
@@ -426,6 +429,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-rsshook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-signalhook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-telegramhook.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-xmpplogin.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-xmpptls.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-yahoohook.Po@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
@@ -617,6 +622,34 @@ libhooks_a-nethook.obj: nethook.cc
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='nethook.cc' object='libhooks_a-nethook.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-nethook.obj `if test -f 'nethook.cc'; then $(CYGPATH_W) 'nethook.cc'; else $(CYGPATH_W) '$(srcdir)/nethook.cc'; fi`
+
+libhooks_a-xmpplogin.o: xmpplogin.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-xmpplogin.o -MD -MP -MF $(DEPDIR)/libhooks_a-xmpplogin.Tpo -c -o libhooks_a-xmpplogin.o `test -f 'xmpplogin.cc' || echo '$(srcdir)/'`xmpplogin.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-xmpplogin.Tpo $(DEPDIR)/libhooks_a-xmpplogin.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xmpplogin.cc' object='libhooks_a-xmpplogin.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-xmpplogin.o `test -f 'xmpplogin.cc' || echo '$(srcdir)/'`xmpplogin.cc
+
+libhooks_a-xmpplogin.obj: xmpplogin.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-xmpplogin.obj -MD -MP -MF $(DEPDIR)/libhooks_a-xmpplogin.Tpo -c -o libhooks_a-xmpplogin.obj `if test -f 'xmpplogin.cc'; then $(CYGPATH_W) 'xmpplogin.cc'; else $(CYGPATH_W) '$(srcdir)/xmpplogin.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-xmpplogin.Tpo $(DEPDIR)/libhooks_a-xmpplogin.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xmpplogin.cc' object='libhooks_a-xmpplogin.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-xmpplogin.obj `if test -f 'xmpplogin.cc'; then $(CYGPATH_W) 'xmpplogin.cc'; else $(CYGPATH_W) '$(srcdir)/xmpplogin.cc'; fi`
+
+libhooks_a-xmpptls.o: xmpptls.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-xmpptls.o -MD -MP -MF $(DEPDIR)/libhooks_a-xmpptls.Tpo -c -o libhooks_a-xmpptls.o `test -f 'xmpptls.cc' || echo '$(srcdir)/'`xmpptls.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-xmpptls.Tpo $(DEPDIR)/libhooks_a-xmpptls.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xmpptls.cc' object='libhooks_a-xmpptls.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-xmpptls.o `test -f 'xmpptls.cc' || echo '$(srcdir)/'`xmpptls.cc
+
+libhooks_a-xmpptls.obj: xmpptls.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-xmpptls.obj -MD -MP -MF $(DEPDIR)/libhooks_a-xmpptls.Tpo -c -o libhooks_a-xmpptls.obj `if test -f 'xmpptls.cc'; then $(CYGPATH_W) 'xmpptls.cc'; else $(CYGPATH_W) '$(srcdir)/xmpptls.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-xmpptls.Tpo $(DEPDIR)/libhooks_a-xmpptls.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xmpptls.cc' object='libhooks_a-xmpptls.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-xmpptls.obj `if test -f 'xmpptls.cc'; then $(CYGPATH_W) 'xmpptls.cc'; else $(CYGPATH_W) '$(srcdir)/xmpptls.cc'; fi`
 
 libhooks_a-matrixhook.o: matrixhook.cc
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-matrixhook.o -MD -MP -MF $(DEPDIR)/libhooks_a-matrixhook.Tpo -c -o libhooks_a-matrixhook.o `test -f 'matrixhook.cc' || echo '$(srcdir)/'`matrixhook.cc
@@ -812,6 +845,8 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/libhooks_a-rsshook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-signalhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-telegramhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-xmpplogin.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-xmpptls.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-yahoohook.Po
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
@@ -873,6 +908,8 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/libhooks_a-rsshook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-signalhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-telegramhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-xmpplogin.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-xmpptls.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-yahoohook.Po
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
