@@ -4,13 +4,13 @@
 # Ying-Chieh Liao <ijliao@csie.nctu.edu.tw>, 2000-2005
 # Minor corrections by Ambrose Li <acli@ada.dhs.org>, 2001
 #
-#: src/hooks/jabberhook.cc:2088
+#: src/hooks/jabberhook.cc:2181
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.22.1\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-25 22:53+0100\n"
+"POT-Creation-Date: 2026-12-26 00:34+0100\n"
 "PO-Revision-Date: 2007-11-05 17:09+0800\n"
 "Last-Translator: Ying-Chieh Liao <ijliao@csie.nctu.edu.tw>\n"
 "Language-Team: Chinese <freebsd-taiwan-chinese@freebsd.sinica.edu.tw>\n"
@@ -66,7 +66,7 @@ msgstr "+ 不能在離線狀態下讀取暫離訊息"
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! 磁碟空間不到 10k 所以無法連線"
 
-#: src/centerim.cc:470 src/accountmanager.cc:266
+#: src/centerim.cc:470 src/accountmanager.cc:268
 msgid "away message"
 msgstr "暫離訊息"
 
@@ -430,57 +430,88 @@ msgstr ""
 msgid "The user has buzzed you"
 msgstr "該使用者今天生日"
 
-#: src/hooks/jabberhook.cc:360
-msgid "+ [jab] unable to connect to the server"
-msgstr "+ [jab] 無法連接伺服器"
+#: src/hooks/jabberhook.cc:320
+#, fuzzy
+msgid "Certificate"
+msgstr "提醒"
 
-#: src/hooks/jabberhook.cc:649
+#: src/hooks/jabberhook.cc:321
+msgid "Trust this certificate (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:324
+msgid "Allow no encryption (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:342
+#, fuzzy
+msgid "+ [jab] wrong Jabber ID"
+msgstr " [jab] Jabber"
+
+#: src/hooks/jabberhook.cc:369
+msgid "+ [jab] you can look at it and accept it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/jabberhook.cc:380
+msgid "+ [jab] warning: the connection is not encrypted"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:716
 #, c-format
 msgid "+ [jab] unregistering from the %s agent"
 msgstr "+ [jab] 在 %s agent 處取消登錄"
 
-#: src/hooks/jabberhook.cc:764 src/hooks/icqhook.cc:1327
+#: src/hooks/jabberhook.cc:831 src/hooks/icqhook.cc:1327
 #: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 msgid "Away message:"
 msgstr "暫離訊息 : "
 
-#: src/hooks/jabberhook.cc:766
+#: src/hooks/jabberhook.cc:833
 #, c-format
 msgid "+ [jab] no away message from %s, %s"
 msgstr "+ [jab] 無法取得 %s, %s 的暫離訊息"
 
-#: src/hooks/jabberhook.cc:802
+#: src/hooks/jabberhook.cc:857
 msgid "Wrong nickname given, cannot register"
 msgstr "無法註冊有問題的暱稱"
 
-#: src/hooks/jabberhook.cc:819
+#: src/hooks/jabberhook.cc:874
 msgid "Unable to connect"
 msgstr "無法連接"
 
-#: src/hooks/jabberhook.cc:1772 src/hooks/irchook.cc:1328
+#: src/hooks/jabberhook.cc:1846 src/hooks/irchook.cc:1328
 #, c-format
 msgid "The remote is using %s"
 msgstr "遠端機器使用 %s"
 
-#: src/hooks/jabberhook.cc:2067
+#: src/hooks/jabberhook.cc:1991 src/hooks/jabberhook.cc:1999
+#: src/icqdialogs.cc:50
+msgid "unknown"
+msgstr "不明"
+
+#: src/hooks/jabberhook.cc:2024
+msgid "+ [jab] the same resource has logged in elsewhere"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:2027
+#, fuzzy, c-format
+msgid "+ [jab] server error: %s"
+msgstr "+ [jab] 錯誤 %d : %s"
+
+#: src/hooks/jabberhook.cc:2160
 msgid "Default Jabber conference server"
 msgstr "預設的 Jabber 會議主機"
 
-#: src/hooks/jabberhook.cc:2220 src/hooks/jabberhook.cc:2248
-#, c-format
-msgid "+ [jab] error %d"
-msgstr "+ [jab] 錯誤 %d"
-
-#: src/hooks/jabberhook.cc:2221 src/hooks/jabberhook.cc:2249
-#, c-format
-msgid "+ [jab] error %d: %s"
+#: src/hooks/jabberhook.cc:2285 src/hooks/jabberhook.cc:2293
+#, fuzzy, c-format
+msgid "+ [jab] error: %s"
 msgstr "+ [jab] 錯誤 %d : %s"
 
-#: src/hooks/jabberhook.cc:2382
+#: src/hooks/jabberhook.cc:2445
 msgid "The user wants to subscribe to your network presence updates"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2397
+#: src/hooks/jabberhook.cc:2460
 msgid ""
 "The user has removed you from his contact list (unsubscribed you, using the "
 "Jabber language)"
@@ -1221,10 +1252,6 @@ msgstr "從 %s 來的事件"
 #: src/icqdialogs.cc:49
 msgid "60-above"
 msgstr "60 以上"
-
-#: src/icqdialogs.cc:50
-msgid "unknown"
-msgstr "不明"
 
 #: src/icqdialogs.cc:58
 msgid "General Chat"
@@ -2545,120 +2572,125 @@ msgstr " IM 帳號管理員 "
 msgid " Server : %s "
 msgstr " 伺服器位址 : %s "
 
-#: src/accountmanager.cc:100
+#: src/accountmanager.cc:102
+#, c-format
+msgid " TLS from the start (port 5223) : %s "
+msgstr ""
+
+#: src/accountmanager.cc:102
 #, c-format
 msgid " Secured : %s "
 msgstr " 安全性 : %s "
 
-#: src/accountmanager.cc:107
+#: src/accountmanager.cc:109
 #, c-format
 msgid " UIN : %s "
 msgstr " UIN : %s "
 
-#: src/accountmanager.cc:112
+#: src/accountmanager.cc:114
 #, c-format
 msgid " Login : %s "
 msgstr " 帳號 : %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password (optional) : %s "
 msgstr " 密碼 (選擇性的) : %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password : %s "
 msgstr " 密碼 : %s "
 
-#: src/accountmanager.cc:125
+#: src/accountmanager.cc:127
 #, c-format
 msgid " Priority : %s "
 msgstr " 優先權 : %s "
 
-#: src/accountmanager.cc:130
+#: src/accountmanager.cc:132
 #, c-format
 msgid " Import friend list : %s "
 msgstr " 匯入好友名單 : %s "
 
-#: src/accountmanager.cc:135
+#: src/accountmanager.cc:137
 #, c-format
 msgid " NickServ password (optional) : %s "
 msgstr " NickServ 密碼 (選擇性的) : %s "
 
-#: src/accountmanager.cc:152
+#: src/accountmanager.cc:154
 #, fuzzy, c-format
 msgid " Request receipts: %s "
 msgstr " 群組分類顯示法 : %s "
 
-#: src/accountmanager.cc:157
+#: src/accountmanager.cc:159
 #, fuzzy, c-format
 msgid " Send OS info: %s "
 msgstr " 群組分類顯示法 : %s "
 
-#: src/accountmanager.cc:161
+#: src/accountmanager.cc:163
 msgid " Register "
 msgstr " 註冊 "
 
-#: src/accountmanager.cc:166
+#: src/accountmanager.cc:168
 #, c-format
 msgid " OpenPGP key: %s "
 msgstr " OpenPGP 金鑰: %s "
 
-#: src/accountmanager.cc:171
+#: src/accountmanager.cc:173
 #, c-format
 msgid " Key passphrase: %s "
 msgstr " 金鑰通行碼: %s"
 
-#: src/accountmanager.cc:179
+#: src/accountmanager.cc:181
 msgid " Change nickname "
 msgstr " 變更暱稱 "
 
-#: src/accountmanager.cc:180
+#: src/accountmanager.cc:182
 msgid " Update user details "
 msgstr " 更新您的詳細資料 "
 
-#: src/accountmanager.cc:183
+#: src/accountmanager.cc:185
 msgid " Set away message "
 msgstr " 設定暫離訊息"
 
-#: src/accountmanager.cc:189
+#: src/accountmanager.cc:191
 #, fuzzy
 msgid " Set external status "
 msgstr " 自動上線狀態 "
 
-#: src/accountmanager.cc:192
+#: src/accountmanager.cc:194
 msgid " Drop "
 msgstr " 停用 "
 
-#: src/accountmanager.cc:211
+#: src/accountmanager.cc:213
 msgid " user name: "
 msgstr " 使用者: "
 
-#: src/accountmanager.cc:216
+#: src/accountmanager.cc:218
 msgid " uin: "
 msgstr " uin: "
 
-#: src/accountmanager.cc:221 src/accountmanager.cc:277
+#: src/accountmanager.cc:223 src/accountmanager.cc:279
 msgid " password: "
 msgstr " 密碼: "
 
-#: src/accountmanager.cc:229
+#: src/accountmanager.cc:231
 msgid "Drop the account information first!"
 msgstr "必需先丟棄帳號資料!"
 
-#: src/accountmanager.cc:243
+#: src/accountmanager.cc:245
 msgid "You have to disconnect the service first!"
 msgstr "必需先離線!"
 
-#: src/accountmanager.cc:252
+#: src/accountmanager.cc:254
 msgid " server address: "
 msgstr " 伺服器位址 :"
 
-#: src/accountmanager.cc:296
+#: src/accountmanager.cc:298
 msgid " priority: "
 msgstr " 優先權 :"
 
-#: src/accountmanager.cc:310
+#: src/accountmanager.cc:312
 msgid "PGP key passphrase: "
 msgstr "PGP 金鑰通行碼: "
 
@@ -3932,6 +3964,13 @@ msgstr "%s 搜尋,   %s 再搜尋,%s 取消"
 #: src/icqface.cc:3348
 msgid "search for: "
 msgstr "搜尋: "
+
+#~ msgid "+ [jab] unable to connect to the server"
+#~ msgstr "+ [jab] 無法連接伺服器"
+
+#, c-format
+#~ msgid "+ [jab] error %d"
+#~ msgstr "+ [jab] 錯誤 %d"
 
 #~ msgid "Error"
 #~ msgstr "錯誤"

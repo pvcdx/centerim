@@ -4,13 +4,13 @@
 # Konstantin Klyagin <k@thekonst.net>, 2001.
 # Stefan Ilivanov <ep98@mail.bg>, 2004.
 #
-#: src/hooks/jabberhook.cc:2088
+#: src/hooks/jabberhook.cc:2181
 msgid ""
 msgstr ""
 "Project-Id-Version: bg\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-25 22:53+0100\n"
+"POT-Creation-Date: 2026-12-26 00:34+0100\n"
 "PO-Revision-Date: 2010-02-22 12:59+0100\n"
 "Last-Translator: Damyan Yordanov <damyan@web.de>\n"
 "Language-Team: Bulgarian <bg@li.org>\n"
@@ -67,7 +67,7 @@ msgstr "+ не може да се прочете съобщението му з�
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! невъзможна връзка, свободното място на диска е под 10к"
 
-#: src/centerim.cc:470 src/accountmanager.cc:266
+#: src/centerim.cc:470 src/accountmanager.cc:268
 msgid "away message"
 msgstr "съобщение за отсъствие"
 
@@ -426,57 +426,89 @@ msgstr ""
 msgid "The user has buzzed you"
 msgstr "Потребителя има рожден ден днес"
 
-#: src/hooks/jabberhook.cc:360
-msgid "+ [jab] unable to connect to the server"
-msgstr "+ [jab] невъзможна връзка със сървъра"
+#: src/hooks/jabberhook.cc:320
+#, fuzzy
+msgid "Certificate"
+msgstr "известяване"
 
-#: src/hooks/jabberhook.cc:649
+#: src/hooks/jabberhook.cc:321
+msgid "Trust this certificate (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:324
+msgid "Allow no encryption (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:342
+#, fuzzy
+msgid "+ [jab] wrong Jabber ID"
+msgstr " [jab] Jabber"
+
+#: src/hooks/jabberhook.cc:369
+msgid "+ [jab] you can look at it and accept it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/jabberhook.cc:380
+#, fuzzy
+msgid "+ [jab] warning: the connection is not encrypted"
+msgstr "+ [jab] Свързване с сървъра"
+
+#: src/hooks/jabberhook.cc:716
 #, c-format
 msgid "+ [jab] unregistering from the %s agent"
 msgstr "+ [jab]  %s беше изтрит от списъка"
 
-#: src/hooks/jabberhook.cc:764 src/hooks/icqhook.cc:1327
+#: src/hooks/jabberhook.cc:831 src/hooks/icqhook.cc:1327
 #: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 msgid "Away message:"
 msgstr "съобщение за отсъствие:"
 
-#: src/hooks/jabberhook.cc:766
+#: src/hooks/jabberhook.cc:833
 #, c-format
 msgid "+ [jab] no away message from %s, %s"
 msgstr "+ [jab] няма съобщение за отсъствие на %s, %s"
 
-#: src/hooks/jabberhook.cc:802
+#: src/hooks/jabberhook.cc:857
 msgid "Wrong nickname given, cannot register"
 msgstr "Грешен прякор, невъзможно регистриране"
 
-#: src/hooks/jabberhook.cc:819
+#: src/hooks/jabberhook.cc:874
 msgid "Unable to connect"
 msgstr "Невъзможна връзка"
 
-#: src/hooks/jabberhook.cc:1772 src/hooks/irchook.cc:1328
+#: src/hooks/jabberhook.cc:1846 src/hooks/irchook.cc:1328
 #, c-format
 msgid "The remote is using %s"
 msgstr "Отсрещната страна ползва %s"
 
-#: src/hooks/jabberhook.cc:2067
+#: src/hooks/jabberhook.cc:1991 src/hooks/jabberhook.cc:1999
+#: src/icqdialogs.cc:50
+msgid "unknown"
+msgstr "неизвестнo"
+
+#: src/hooks/jabberhook.cc:2024
+msgid "+ [jab] the same resource has logged in elsewhere"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:2027
+#, fuzzy, c-format
+msgid "+ [jab] server error: %s"
+msgstr "+ [jab] грешка %d: %s"
+
+#: src/hooks/jabberhook.cc:2160
 msgid "Default Jabber conference server"
 msgstr "Стандартен Jabber сървър за чат"
 
-#: src/hooks/jabberhook.cc:2220 src/hooks/jabberhook.cc:2248
-#, c-format
-msgid "+ [jab] error %d"
-msgstr "+ [jab] грешка %d"
-
-#: src/hooks/jabberhook.cc:2221 src/hooks/jabberhook.cc:2249
-#, c-format
-msgid "+ [jab] error %d: %s"
+#: src/hooks/jabberhook.cc:2285 src/hooks/jabberhook.cc:2293
+#, fuzzy, c-format
+msgid "+ [jab] error: %s"
 msgstr "+ [jab] грешка %d: %s"
 
-#: src/hooks/jabberhook.cc:2382
+#: src/hooks/jabberhook.cc:2445
 msgid "The user wants to subscribe to your network presence updates"
 msgstr "Потребителя желае абонамент за изменения в статуса ви"
 
-#: src/hooks/jabberhook.cc:2397
+#: src/hooks/jabberhook.cc:2460
 msgid ""
 "The user has removed you from his contact list (unsubscribed you, using the "
 "Jabber language)"
@@ -1218,10 +1250,6 @@ msgstr "получетно от %s (%s)"
 #: src/icqdialogs.cc:49
 msgid "60-above"
 msgstr "60 и нагоре"
-
-#: src/icqdialogs.cc:50
-msgid "unknown"
-msgstr "неизвестнo"
 
 #: src/icqdialogs.cc:58
 msgid "General Chat"
@@ -2542,119 +2570,124 @@ msgstr " Мениджър на акаунтите "
 msgid " Server : %s "
 msgstr " Сървър : %s "
 
-#: src/accountmanager.cc:100
+#: src/accountmanager.cc:102
+#, c-format
+msgid " TLS from the start (port 5223) : %s "
+msgstr ""
+
+#: src/accountmanager.cc:102
 #, c-format
 msgid " Secured : %s "
 msgstr " Подсигурено : %s "
 
-#: src/accountmanager.cc:107
+#: src/accountmanager.cc:109
 #, c-format
 msgid " UIN : %s "
 msgstr " UIN : %s "
 
-#: src/accountmanager.cc:112
+#: src/accountmanager.cc:114
 #, c-format
 msgid " Login : %s "
 msgstr " Потребител : %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password (optional) : %s "
 msgstr " Парола (опционално) : %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password : %s "
 msgstr " Парола : %s "
 
-#: src/accountmanager.cc:125
+#: src/accountmanager.cc:127
 #, c-format
 msgid " Priority : %s "
 msgstr " Приоритет : %s "
 
-#: src/accountmanager.cc:130
+#: src/accountmanager.cc:132
 #, c-format
 msgid " Import friend list : %s "
 msgstr " Импортирай списък с приятели: %s"
 
-#: src/accountmanager.cc:135
+#: src/accountmanager.cc:137
 #, c-format
 msgid " NickServ password (optional) : %s "
 msgstr " NickServ парола (опционално) : %s "
 
-#: src/accountmanager.cc:152
+#: src/accountmanager.cc:154
 #, c-format
 msgid " Request receipts: %s "
 msgstr " Изискай получаване: %s"
 
-#: src/accountmanager.cc:157
+#: src/accountmanager.cc:159
 #, c-format
 msgid " Send OS info: %s "
 msgstr " Изпращай OS информация: %s"
 
-#: src/accountmanager.cc:161
+#: src/accountmanager.cc:163
 msgid " Register "
 msgstr " Регистрация "
 
-#: src/accountmanager.cc:166
+#: src/accountmanager.cc:168
 #, c-format
 msgid " OpenPGP key: %s "
 msgstr " ОpenPGP ключ: %s"
 
-#: src/accountmanager.cc:171
+#: src/accountmanager.cc:173
 #, c-format
 msgid " Key passphrase: %s "
 msgstr " Парола за ключа: %s"
 
-#: src/accountmanager.cc:179
+#: src/accountmanager.cc:181
 msgid " Change nickname "
 msgstr " Смяна на прякора"
 
-#: src/accountmanager.cc:180
+#: src/accountmanager.cc:182
 msgid " Update user details "
 msgstr " Обновяване на потребителската информация"
 
-#: src/accountmanager.cc:183
+#: src/accountmanager.cc:185
 msgid " Set away message "
 msgstr " Сложи съобщение за отсъствие"
 
-#: src/accountmanager.cc:189
+#: src/accountmanager.cc:191
 msgid " Set external status "
 msgstr " Сложи външен статус"
 
-#: src/accountmanager.cc:192
+#: src/accountmanager.cc:194
 msgid " Drop "
 msgstr " Изтрий"
 
-#: src/accountmanager.cc:211
+#: src/accountmanager.cc:213
 msgid " user name: "
 msgstr " потребителско име: "
 
-#: src/accountmanager.cc:216
+#: src/accountmanager.cc:218
 msgid " uin: "
 msgstr " номер: "
 
-#: src/accountmanager.cc:221 src/accountmanager.cc:277
+#: src/accountmanager.cc:223 src/accountmanager.cc:279
 msgid " password: "
 msgstr " парола: "
 
-#: src/accountmanager.cc:229
+#: src/accountmanager.cc:231
 msgid "Drop the account information first!"
 msgstr "Първо изтрий информацията за акаунта!"
 
-#: src/accountmanager.cc:243
+#: src/accountmanager.cc:245
 msgid "You have to disconnect the service first!"
 msgstr "Първо трябва да се изключиш от сървъра!"
 
-#: src/accountmanager.cc:252
+#: src/accountmanager.cc:254
 msgid " server address: "
 msgstr " сървър : "
 
-#: src/accountmanager.cc:296
+#: src/accountmanager.cc:298
 msgid " priority: "
 msgstr " приоритет: "
 
-#: src/accountmanager.cc:310
+#: src/accountmanager.cc:312
 msgid "PGP key passphrase: "
 msgstr "Парола за PGP ключа:"
 
@@ -3935,6 +3968,13 @@ msgstr "%s търсене, %s отново, %s откажи"
 msgid "search for: "
 msgstr "търсене: "
 
+#~ msgid "+ [jab] unable to connect to the server"
+#~ msgstr "+ [jab] невъзможна връзка със сървъра"
+
+#, c-format
+#~ msgid "+ [jab] error %d"
+#~ msgstr "+ [jab] грешка %d"
+
 #~ msgid "Error"
 #~ msgstr "Грешка"
 
@@ -4066,9 +4106,6 @@ msgstr "търсене: "
 #, fuzzy
 #~ msgid "+ [yahoo] search finished, %d found"
 #~ msgstr "+ [jab] търсенето завърши, %d намерени"
-
-#~ msgid "+ [jab] connecting to the server"
-#~ msgstr "+ [jab] Свързване с сървъра"
 
 #~ msgid "+ [jab] adding %s to the contacts"
 #~ msgstr "+ [jab] добавен в %s листата"

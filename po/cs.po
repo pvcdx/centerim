@@ -4,13 +4,13 @@
 # Jindrich Makovicka <makovick@kmlinux.fjfi.cvut.cz>, 2001.
 # Petr Pisar <petr.pisar@atlas.cz>, 2005, 2007, 2008, 2009.
 #
-#: src/hooks/jabberhook.cc:2088
+#: src/hooks/jabberhook.cc:2181
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.22.8\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-25 22:53+0100\n"
+"POT-Creation-Date: 2026-12-26 00:34+0100\n"
 "PO-Revision-Date: 2009-10-26 14:48+0100\n"
 "Last-Translator: Petr Písař <petr.pisar@atlas.cz>\n"
 "Language-Team: Czech <translation-team-cs@lists.sourceforge.net>\n"
@@ -65,7 +65,7 @@ msgstr "+ nemohu získat pryč-zprávu jsa odpojen"
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! nemohu se připojit, na disku je méně než 10 kB volného místa"
 
-#: src/centerim.cc:470 src/accountmanager.cc:266
+#: src/centerim.cc:470 src/accountmanager.cc:268
 msgid "away message"
 msgstr "pryč-zpráva"
 
@@ -425,57 +425,88 @@ msgstr ""
 msgid "The user has buzzed you"
 msgstr "Uživatel má dnes narozeniny"
 
-#: src/hooks/jabberhook.cc:360
-msgid "+ [jab] unable to connect to the server"
-msgstr "+ [jab] k serveru se nelze připojit"
+#: src/hooks/jabberhook.cc:320
+#, fuzzy
+msgid "Certificate"
+msgstr "upozornění"
 
-#: src/hooks/jabberhook.cc:649
+#: src/hooks/jabberhook.cc:321
+msgid "Trust this certificate (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:324
+msgid "Allow no encryption (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:342
+#, fuzzy
+msgid "+ [jab] wrong Jabber ID"
+msgstr " [jab] Jabber"
+
+#: src/hooks/jabberhook.cc:369
+msgid "+ [jab] you can look at it and accept it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/jabberhook.cc:380
+msgid "+ [jab] warning: the connection is not encrypted"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:716
 #, c-format
 msgid "+ [jab] unregistering from the %s agent"
 msgstr "+ [jab] odregistrovávám se od agenta %s"
 
-#: src/hooks/jabberhook.cc:764 src/hooks/icqhook.cc:1327
+#: src/hooks/jabberhook.cc:831 src/hooks/icqhook.cc:1327
 #: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 msgid "Away message:"
 msgstr "pryč-zpráva:"
 
-#: src/hooks/jabberhook.cc:766
+#: src/hooks/jabberhook.cc:833
 #, c-format
 msgid "+ [jab] no away message from %s, %s"
 msgstr "+ [jab] žádná pryč-zpráva od %s, %s"
 
-#: src/hooks/jabberhook.cc:802
+#: src/hooks/jabberhook.cc:857
 msgid "Wrong nickname given, cannot register"
 msgstr "Zadán chybný JID, nelze se zaregistrovat"
 
-#: src/hooks/jabberhook.cc:819
+#: src/hooks/jabberhook.cc:874
 msgid "Unable to connect"
 msgstr "+ nelze se připojit"
 
-#: src/hooks/jabberhook.cc:1772 src/hooks/irchook.cc:1328
+#: src/hooks/jabberhook.cc:1846 src/hooks/irchook.cc:1328
 #, c-format
 msgid "The remote is using %s"
 msgstr "Vzdálená strana používá: %s"
 
-#: src/hooks/jabberhook.cc:2067
+#: src/hooks/jabberhook.cc:1991 src/hooks/jabberhook.cc:1999
+#: src/icqdialogs.cc:50
+msgid "unknown"
+msgstr "neznámý"
+
+#: src/hooks/jabberhook.cc:2024
+msgid "+ [jab] the same resource has logged in elsewhere"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:2027
+#, fuzzy, c-format
+msgid "+ [jab] server error: %s"
+msgstr "+ [jab] chyba %d: %s"
+
+#: src/hooks/jabberhook.cc:2160
 msgid "Default Jabber conference server"
 msgstr "Výchozí server pro jabber-konference"
 
-#: src/hooks/jabberhook.cc:2220 src/hooks/jabberhook.cc:2248
-#, c-format
-msgid "+ [jab] error %d"
-msgstr "+ [jab] chyba %d"
-
-#: src/hooks/jabberhook.cc:2221 src/hooks/jabberhook.cc:2249
-#, c-format
-msgid "+ [jab] error %d: %s"
+#: src/hooks/jabberhook.cc:2285 src/hooks/jabberhook.cc:2293
+#, fuzzy, c-format
+msgid "+ [jab] error: %s"
 msgstr "+ [jab] chyba %d: %s"
 
-#: src/hooks/jabberhook.cc:2382
+#: src/hooks/jabberhook.cc:2445
 msgid "The user wants to subscribe to your network presence updates"
 msgstr "Uživatel si tě chce přidat do svého seznamu kontaktů"
 
-#: src/hooks/jabberhook.cc:2397
+#: src/hooks/jabberhook.cc:2460
 msgid ""
 "The user has removed you from his contact list (unsubscribed you, using the "
 "Jabber language)"
@@ -1218,10 +1249,6 @@ msgstr "událost od %s (%s)"
 #: src/icqdialogs.cc:49
 msgid "60-above"
 msgstr "60 a více"
-
-#: src/icqdialogs.cc:50
-msgid "unknown"
-msgstr "neznámý"
 
 #: src/icqdialogs.cc:58
 msgid "General Chat"
@@ -2540,119 +2567,124 @@ msgstr " Manažer IM účtů "
 msgid " Server : %s "
 msgstr " Server : %s "
 
-#: src/accountmanager.cc:100
+#: src/accountmanager.cc:102
+#, c-format
+msgid " TLS from the start (port 5223) : %s "
+msgstr ""
+
+#: src/accountmanager.cc:102
 #, c-format
 msgid " Secured : %s "
 msgstr " Zabezpečený : %s "
 
-#: src/accountmanager.cc:107
+#: src/accountmanager.cc:109
 #, c-format
 msgid " UIN : %s "
 msgstr " UIN : %s "
 
-#: src/accountmanager.cc:112
+#: src/accountmanager.cc:114
 #, c-format
 msgid " Login : %s "
 msgstr " Login : %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password (optional) : %s "
 msgstr " Heslo (volitelné) : %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password : %s "
 msgstr " Heslo : %s "
 
-#: src/accountmanager.cc:125
+#: src/accountmanager.cc:127
 #, c-format
 msgid " Priority : %s "
 msgstr " Priorita : %s "
 
-#: src/accountmanager.cc:130
+#: src/accountmanager.cc:132
 #, c-format
 msgid " Import friend list : %s "
 msgstr " Importovat seznam přátel : %s "
 
-#: src/accountmanager.cc:135
+#: src/accountmanager.cc:137
 #, c-format
 msgid " NickServ password (optional) : %s "
 msgstr " NickServ heslo (volitelné) : %s "
 
-#: src/accountmanager.cc:152
+#: src/accountmanager.cc:154
 #, c-format
 msgid " Request receipts: %s "
 msgstr " Vyžadovat potvrzení: %s "
 
-#: src/accountmanager.cc:157
+#: src/accountmanager.cc:159
 #, c-format
 msgid " Send OS info: %s "
 msgstr " Zasílat podrobnosti o OS : %s "
 
-#: src/accountmanager.cc:161
+#: src/accountmanager.cc:163
 msgid " Register "
 msgstr " Registrovat "
 
-#: src/accountmanager.cc:166
+#: src/accountmanager.cc:168
 #, c-format
 msgid " OpenPGP key: %s "
 msgstr " OpenPGP klíč: %s "
 
-#: src/accountmanager.cc:171
+#: src/accountmanager.cc:173
 #, c-format
 msgid " Key passphrase: %s "
 msgstr " Heslo ke klíči: %s "
 
-#: src/accountmanager.cc:179
+#: src/accountmanager.cc:181
 msgid " Change nickname "
 msgstr " Změnit přezdívku "
 
-#: src/accountmanager.cc:180
+#: src/accountmanager.cc:182
 msgid " Update user details "
 msgstr " Aktualizovat detaily o sobě "
 
-#: src/accountmanager.cc:183
+#: src/accountmanager.cc:185
 msgid " Set away message "
 msgstr " Nastavit pryč-zprávu "
 
-#: src/accountmanager.cc:189
+#: src/accountmanager.cc:191
 msgid " Set external status "
 msgstr " Nastavit vnější stav "
 
-#: src/accountmanager.cc:192
+#: src/accountmanager.cc:194
 msgid " Drop "
 msgstr " Zrušit účet "
 
-#: src/accountmanager.cc:211
+#: src/accountmanager.cc:213
 msgid " user name: "
 msgstr " uživatelské jméno: "
 
-#: src/accountmanager.cc:216
+#: src/accountmanager.cc:218
 msgid " uin: "
 msgstr " uin: "
 
-#: src/accountmanager.cc:221 src/accountmanager.cc:277
+#: src/accountmanager.cc:223 src/accountmanager.cc:279
 msgid " password: "
 msgstr " heslo: "
 
-#: src/accountmanager.cc:229
+#: src/accountmanager.cc:231
 msgid "Drop the account information first!"
 msgstr "Nejdřív zahoďte informace o účtu!"
 
-#: src/accountmanager.cc:243
+#: src/accountmanager.cc:245
 msgid "You have to disconnect the service first!"
 msgstr "Nejprve se musíte odpojit od serveru!"
 
-#: src/accountmanager.cc:252
+#: src/accountmanager.cc:254
 msgid " server address: "
 msgstr " adresa serveru: "
 
-#: src/accountmanager.cc:296
+#: src/accountmanager.cc:298
 msgid " priority: "
 msgstr " priorita: "
 
-#: src/accountmanager.cc:310
+#: src/accountmanager.cc:312
 msgid "PGP key passphrase: "
 msgstr "heslo pro PGP klíč: "
 
@@ -3929,6 +3961,13 @@ msgstr "%s hledat, %s znovu, %s zrušit"
 #: src/icqface.cc:3348
 msgid "search for: "
 msgstr "hledat pro: "
+
+#~ msgid "+ [jab] unable to connect to the server"
+#~ msgstr "+ [jab] k serveru se nelze připojit"
+
+#, c-format
+#~ msgid "+ [jab] error %d"
+#~ msgstr "+ [jab] chyba %d"
 
 #~ msgid "Error"
 #~ msgstr "Chyba"

@@ -3,13 +3,13 @@
 # This file is distributed under the same license as the centerim package.
 # Piotr KUCHARSKI <chopin@sgh.waw.pl>, 2003-2004.
 #
-#: src/hooks/jabberhook.cc:2088
+#: src/hooks/jabberhook.cc:2181
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.13.0\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-25 22:53+0100\n"
+"POT-Creation-Date: 2026-12-26 00:34+0100\n"
 "PO-Revision-Date: 2004-12-29 20:48+0100\n"
 "Last-Translator: Piotr KUCHARSKI <chopin@sgh.waw.pl>\n"
 "Language-Team: Polish\n"
@@ -64,7 +64,7 @@ msgstr "+ nie można pobrać powodów nieobecności, jeśli nie jesteś podłąc
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! nie można się połączyć, mniej niż 10kB wolnego na dysku"
 
-#: src/centerim.cc:470 src/accountmanager.cc:266
+#: src/centerim.cc:470 src/accountmanager.cc:268
 msgid "away message"
 msgstr "powód nieobecności"
 
@@ -428,58 +428,90 @@ msgstr ""
 msgid "The user has buzzed you"
 msgstr "Użytkownik ma dziś urodziny"
 
-#: src/hooks/jabberhook.cc:360
-msgid "+ [jab] unable to connect to the server"
-msgstr "+ [jab] nie można podłączyć się do serwera"
+#: src/hooks/jabberhook.cc:320
+#, fuzzy
+msgid "Certificate"
+msgstr "powiadomienie"
 
-#: src/hooks/jabberhook.cc:649
+#: src/hooks/jabberhook.cc:321
+msgid "Trust this certificate (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:324
+msgid "Allow no encryption (yes/no)"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:342
+#, fuzzy
+msgid "+ [jab] wrong Jabber ID"
+msgstr " [jab] Jabber"
+
+#: src/hooks/jabberhook.cc:369
+msgid "+ [jab] you can look at it and accept it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/jabberhook.cc:380
+msgid "+ [jab] warning: the connection is not encrypted"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:716
 #, c-format
 msgid "+ [jab] unregistering from the %s agent"
 msgstr "+ [jab] wyrejestrowywanie z agenta %s"
 
-#: src/hooks/jabberhook.cc:764 src/hooks/icqhook.cc:1327
+#: src/hooks/jabberhook.cc:831 src/hooks/icqhook.cc:1327
 #: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 msgid "Away message:"
 msgstr "Powód nieobecności:"
 
-#: src/hooks/jabberhook.cc:766
+#: src/hooks/jabberhook.cc:833
 #, c-format
 msgid "+ [jab] no away message from %s, %s"
 msgstr "+ [jab] brak powodu nieobecności od %s, %s"
 
-#: src/hooks/jabberhook.cc:802
+#: src/hooks/jabberhook.cc:857
 msgid "Wrong nickname given, cannot register"
 msgstr "Zła ksywka, nie można zarejestrować"
 
-#: src/hooks/jabberhook.cc:819
+#: src/hooks/jabberhook.cc:874
 msgid "Unable to connect"
 msgstr "Nie można się połączyć"
 
-#: src/hooks/jabberhook.cc:1772 src/hooks/irchook.cc:1328
+#: src/hooks/jabberhook.cc:1846 src/hooks/irchook.cc:1328
 #, c-format
 msgid "The remote is using %s"
 msgstr "Druga strona używa %s"
 
-#: src/hooks/jabberhook.cc:2067
+#: src/hooks/jabberhook.cc:1991 src/hooks/jabberhook.cc:1999
+#: src/icqdialogs.cc:50
+#, fuzzy
+msgid "unknown"
+msgstr "nieznany typ IM"
+
+#: src/hooks/jabberhook.cc:2024
+msgid "+ [jab] the same resource has logged in elsewhere"
+msgstr ""
+
+#: src/hooks/jabberhook.cc:2027
+#, fuzzy, c-format
+msgid "+ [jab] server error: %s"
+msgstr "+ [jab] błąd %d: %s"
+
+#: src/hooks/jabberhook.cc:2160
 msgid "Default Jabber conference server"
 msgstr "Domyślny serwer konferencyjny Jabbera"
 
-#: src/hooks/jabberhook.cc:2220 src/hooks/jabberhook.cc:2248
-#, c-format
-msgid "+ [jab] error %d"
-msgstr "+ [jab] błąd %d"
-
-#: src/hooks/jabberhook.cc:2221 src/hooks/jabberhook.cc:2249
-#, c-format
-msgid "+ [jab] error %d: %s"
+#: src/hooks/jabberhook.cc:2285 src/hooks/jabberhook.cc:2293
+#, fuzzy, c-format
+msgid "+ [jab] error: %s"
 msgstr "+ [jab] błąd %d: %s"
 
-#: src/hooks/jabberhook.cc:2382
+#: src/hooks/jabberhook.cc:2445
 msgid "The user wants to subscribe to your network presence updates"
 msgstr ""
 "Użytkownik chce się zapisać do otrzymywania Twojej widoczności sieciowej"
 
-#: src/hooks/jabberhook.cc:2397
+#: src/hooks/jabberhook.cc:2460
 msgid ""
 "The user has removed you from his contact list (unsubscribed you, using the "
 "Jabber language)"
@@ -1224,11 +1256,6 @@ msgstr "zdarzenie od %s"
 #: src/icqdialogs.cc:49
 msgid "60-above"
 msgstr "60 i więcej"
-
-#: src/icqdialogs.cc:50
-#, fuzzy
-msgid "unknown"
-msgstr "nieznany typ IM"
 
 #: src/icqdialogs.cc:58
 msgid "General Chat"
@@ -2557,119 +2584,124 @@ msgstr " Zarządca kont IM "
 msgid " Server : %s "
 msgstr " Adres serwera: %s "
 
-#: src/accountmanager.cc:100
+#: src/accountmanager.cc:102
+#, c-format
+msgid " TLS from the start (port 5223) : %s "
+msgstr ""
+
+#: src/accountmanager.cc:102
 #, c-format
 msgid " Secured : %s "
 msgstr " Zabezpieczenia: %s "
 
-#: src/accountmanager.cc:107
+#: src/accountmanager.cc:109
 #, c-format
 msgid " UIN : %s "
 msgstr " UIN: %s "
 
-#: src/accountmanager.cc:112
+#: src/accountmanager.cc:114
 #, c-format
 msgid " Login : %s "
 msgstr " Login: %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password (optional) : %s "
 msgstr " Hasło (opcjonalne): %s "
 
-#: src/accountmanager.cc:119
+#: src/accountmanager.cc:121
 #, c-format
 msgid " Password : %s "
 msgstr " Hasło: %s "
 
-#: src/accountmanager.cc:125
+#: src/accountmanager.cc:127
 #, c-format
 msgid " Priority : %s "
 msgstr " Priorytet: %s "
 
-#: src/accountmanager.cc:130
+#: src/accountmanager.cc:132
 #, c-format
 msgid " Import friend list : %s "
 msgstr " Importuj listę przyjaciół : %s "
 
-#: src/accountmanager.cc:135
+#: src/accountmanager.cc:137
 #, fuzzy, c-format
 msgid " NickServ password (optional) : %s "
 msgstr " Hasło do NickServ (opcjonalne): %s "
 
-#: src/accountmanager.cc:152
+#: src/accountmanager.cc:154
 #, fuzzy, c-format
 msgid " Request receipts: %s "
 msgstr " Uporządkuj kontakty w grupy: %s"
 
-#: src/accountmanager.cc:157
+#: src/accountmanager.cc:159
 #, fuzzy, c-format
 msgid " Send OS info: %s "
 msgstr " Uporządkuj kontakty w grupy: %s"
 
-#: src/accountmanager.cc:161
+#: src/accountmanager.cc:163
 msgid " Register "
 msgstr " Zarejestruj "
 
-#: src/accountmanager.cc:166
+#: src/accountmanager.cc:168
 #, fuzzy, c-format
 msgid " OpenPGP key: %s "
 msgstr " Płeć: %s "
 
-#: src/accountmanager.cc:171
+#: src/accountmanager.cc:173
 #, fuzzy, c-format
 msgid " Key passphrase: %s "
 msgstr " Słowa kluczowe: %s "
 
-#: src/accountmanager.cc:179
+#: src/accountmanager.cc:181
 msgid " Change nickname "
 msgstr "Zmień ksywkę "
 
-#: src/accountmanager.cc:180
+#: src/accountmanager.cc:182
 msgid " Update user details "
 msgstr " Aktualizuj szczegóły "
 
-#: src/accountmanager.cc:183
+#: src/accountmanager.cc:185
 msgid " Set away message "
 msgstr " Ustaw powód nieobecności "
 
-#: src/accountmanager.cc:189
+#: src/accountmanager.cc:191
 msgid " Set external status "
 msgstr ""
 
-#: src/accountmanager.cc:192
+#: src/accountmanager.cc:194
 msgid " Drop "
 msgstr " Usuń "
 
-#: src/accountmanager.cc:211
+#: src/accountmanager.cc:213
 msgid " user name: "
 msgstr " nazwa użytkownika: "
 
-#: src/accountmanager.cc:216
+#: src/accountmanager.cc:218
 msgid " uin: "
 msgstr " uin: "
 
-#: src/accountmanager.cc:221 src/accountmanager.cc:277
+#: src/accountmanager.cc:223 src/accountmanager.cc:279
 msgid " password: "
 msgstr " hasło: "
 
-#: src/accountmanager.cc:229
+#: src/accountmanager.cc:231
 msgid "Drop the account information first!"
 msgstr "Usuń najpierw informacje o koncie!"
 
-#: src/accountmanager.cc:243
+#: src/accountmanager.cc:245
 msgid "You have to disconnect the service first!"
 msgstr "Musisz się najpierw rozłączyć z serwisem!"
 
-#: src/accountmanager.cc:252
+#: src/accountmanager.cc:254
 msgid " server address: "
 msgstr " adres serwera: "
 
-#: src/accountmanager.cc:296
+#: src/accountmanager.cc:298
 msgid " priority: "
 msgstr " priorytet: "
 
-#: src/accountmanager.cc:310
+#: src/accountmanager.cc:312
 msgid "PGP key passphrase: "
 msgstr ""
 
@@ -3964,6 +3996,13 @@ msgstr "%s szukaj, %s ponownie, %s anuluj"
 #: src/icqface.cc:3348
 msgid "search for: "
 msgstr "wyszukiwanie dla:"
+
+#~ msgid "+ [jab] unable to connect to the server"
+#~ msgstr "+ [jab] nie można podłączyć się do serwera"
+
+#, c-format
+#~ msgid "+ [jab] error %d"
+#~ msgstr "+ [jab] błąd %d"
 
 #, fuzzy
 #~ msgid "      protocol:    "
