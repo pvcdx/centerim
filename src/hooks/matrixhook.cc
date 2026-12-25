@@ -234,7 +234,7 @@ void matrixhook::login() {
     json j;
 
     if(acc.password.empty()) {
-	refused(_("a password or an access token is needed, see the account manager"));
+	refused(_("password or access token missing, see \"Accounts\""));
 	return;
     }
 

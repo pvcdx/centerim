@@ -68,6 +68,9 @@ void centerim::exec() {
     sigaction(SIGUSR2, &sact, 0);
     sigaction(SIGTERM, &sact, 0);
 
+    /* writing to a connection the other side has closed is no reason to die */
+    signal(SIGPIPE, SIG_IGN);
+
     kinterface();
     raw();
 
@@ -312,7 +315,11 @@ void centerim::mainloop() {
 		break;
 
 	    case ACT_REMOVE:
-		snprintf(buf, sizeof(buf), _("Are you sure want to remove %s?"), c->getdesc().totext().c_str());
+		/* a channel we take part in is left as well */
+		snprintf(buf, sizeof(buf), ischannel(c) && c->getstatus() != offline ?
+		    _("Are you sure you want to leave and remove %s?") :
+		    _("Are you sure want to remove %s?"),
+		    ischannel(c) ? c->getdispnick().c_str() : c->getdesc().totext().c_str());
 		if(face.ask(buf, ASK_YES | ASK_NO, ASK_NO) == ASK_YES) {
 		    clist.remove(c->getdesc());
 		    face.update();

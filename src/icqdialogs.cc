@@ -1892,8 +1892,8 @@ void icqface::transfermonitor() {
 	if(!fin && !db.gettree()->menu.getaborted()) {
 	    it = transfers.end();
 
-	    if(!db.gettree()->isnode(db.gettree()->getid(np-1)))
-		it = transfers.begin() + (intptr_t) db.getmenu()->getref(n-1);
+	    if(np > 0 && !db.gettree()->isnode(db.gettree()->getid(np-1)) && n >= 0 && n < transfers.size())
+		it = transfers.begin() + n;
 
 	    switch(b) {
 		case 0:

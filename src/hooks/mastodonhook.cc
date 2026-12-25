@@ -209,8 +209,8 @@ void mastodonhook::registerapp() {
 	    "&redirect_uri=" + httpqueue::escape(REDIRECT) + "&scope=" + httpqueue::escape(SCOPES);
 
 	obtain(HOME, _("Home timeline"));
-	notify(HOME, string(_("To log in, open this address in a web browser and allow the access. Then enter the code you get as the \"Login code\" in the account manager.")) + "\n\n" + url);
-	refused(_("a login code is needed, see the message in the home timeline"));
+	notify(HOME, string(_("To log in, open this address in a web browser and allow the access. Then enter the code you get as the \"Login code\" under \"Accounts\" in the main menu.")) + "\n\n" + url);
+	refused(_("login code needed, see the home timeline"));
     });
 }
 
