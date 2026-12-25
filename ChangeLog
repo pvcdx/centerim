@@ -1,3 +1,27 @@
+2026-12-25  4.23.0
+
+	New protocols: Matrix, Mastodon, Telegram (through TDLib) and Signal
+	(through signal-cli)
+
+	ICQ, Yahoo!, AIM and MSN are not built by default any more, since
+	their servers were shut down
+
+	Builds as C++17 with current compilers, and with OpenSSL 1.1/3,
+	libotr 4 and current gpgme, gettext and autotools. libgadu, gettext
+	and expat are no longer bundled. Dropped the NSS compat layer
+
+	The RSS reader and the LiveJournal client use libcurl, so they
+	support HTTPS, redirects and compression
+
+	Without a configured conversion, text is converted to the character
+	set of the locale instead of latin1
+
+	Fixed: every dialog wrote 8 bytes into 4 on 64-bit systems, crash in
+	the file transfer monitor, uninitialized chat panel height, wrong
+	deallocation in the IRC and AIM hooks, PGP data without a terminating
+	zero, a changed Gadu-Gadu password was ignored until restart, SIGPIPE
+	ended the program, padding of lines with multibyte characters
+
 2010-10-26  Roger  <roger@jikos.cz>
 
 	Disable standard printf() redefinition in yahoo_util.h Should fix #165

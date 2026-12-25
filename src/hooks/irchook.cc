@@ -180,9 +180,9 @@ void irchook::getsockets(fd_set &rfds, fd_set &wfds, fd_set &efds, int &hsocket)
 	FD_SET(*e, &efds);
     }
 
-    delete sr;
-    delete sw;
-    delete se;
+    free(sr);
+    free(sw);
+    free(se);
 }
 
 bool irchook::isoursocket(fd_set &rfds, fd_set &wfds, fd_set &efds) const {
@@ -196,9 +196,9 @@ bool irchook::isoursocket(fd_set &rfds, fd_set &wfds, fd_set &efds) const {
 	for(w = sw; *w; w++) res = res || FD_ISSET(*w, &wfds);
 	for(e = se; *e; e++) res = res || FD_ISSET(*e, &efds);
 
-	delete sr;
-	delete sw;
-	delete se;
+	free(sr);
+	free(sw);
+	free(se);
     }
 
     return res;

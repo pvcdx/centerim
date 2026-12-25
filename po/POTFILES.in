@@ -9,7 +9,11 @@ src/hooks/irchook.cc
 src/hooks/ljhook.cc
 src/hooks/msnhook.cc
 src/hooks/abstracthook.cc
-src/hooks/httpqueue.cc
+src/hooks/nethook.cc
+src/hooks/matrixhook.cc
+src/hooks/mastodonhook.cc
+src/hooks/telegramhook.cc
+src/hooks/signalhook.cc
 src/icqcontact.cc
 src/icqgroups.cc
 src/eventmanager.cc

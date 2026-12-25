@@ -25,6 +25,10 @@ Contents
     2.7. Gadu-gadu
     2.8. MSN
     2.9. Updating details
+    2.10. Matrix
+    2.11. Mastodon
+    2.12. Telegram
+    2.13. Signal
 3. User interface
     3.1. The ESC key
     3.2. The main screen
@@ -102,7 +106,8 @@ Contents
 ---------------
 
   CenterIM is a text mode menu- and window-driven IM interface. ICQ,
-Yahoo!, AIM TOC, IRC, MSN, Gadu-Gadu and Jabber protocols are currently
+Jabber, IRC, Matrix, Mastodon, Telegram, Signal, Gadu-Gadu (and, for
+other than the original servers, ICQ, Yahoo!, AIM and MSN) are currently
 supported. It allows you to send, receive, and forward messages, URLs,
 SMSes and, contacts, mass message send, search for users (including extended
 "whitepages search"), view users' details, maintain your contact list
@@ -171,33 +176,33 @@ enjoy it a lot :)
 1.3. Requirements
 -----------------
 
-In order to build the software the following libraries are required:
+A C++17 compiler (GCC 8, Clang 7 or newer), make, pkg-config, gettext and
+the following libraries with their header files are needed:
 
-ncurses (at least 4.2 version)
-    A CRT screen handling and optimization package.
-	http://dickey.his.com/ncurses/ncurses.html
+ncurses, libcurl 7.68 or newer, expat, OpenSSL 1.1 or newer (or GnuTLS),
+nlohmann-json (only headers, for Matrix, Mastodon, Telegram and Signal).
 
-openssl
-    The secure communications library. Optional, but you will require
-    if you want SSL support for Jabber. Previous versions of the library
-    called SSLeay will work with CenterIM too.
-	http://www.openssl.org/
+These are optional:
 
-gnutls
-    The secure communications library. Optional. An alternative to
-    OpenSSL distributed under the GNU Public License.
-	http://www.gnutls.org/
+libgadu (for Gadu-Gadu) and libjpeg (for its registration), gpgme (OpenPGP
+in Jabber), libotr 4 (--with-libotr), fribidi (--with-fribidi).
 
-gpgme
-    This is for PGP support in Jabber. Optional also.
-	http://www.gnupg.org/(en)/download/index.html#gpgme
+On Debian and Ubuntu:
 
-Please note that in order to compile CenterIM from source on Redhat
-based systems you should have *-devel RPM packages of the above
-mentioned libraries installed.
+    apt install g++ make pkg-config gettext libncurses-dev \
+        libcurl4-openssl-dev libexpat1-dev libssl-dev nlohmann-json3-dev \
+        libgadu-dev libjpeg-dev libgpgme-dev
 
-For more information on the software requirements, take a look at:
-- http://www.centerim.org/index.php/Requirements
+    ./configure && make && make install
+
+If you have changed configure.ac or a Makefile.am, or there is no
+"configure" script, run "autoreconf -fi" first (needs autoconf, automake and
+autopoint).
+
+The official ICQ, Yahoo!, AIM and MSN servers have been shut down, so these
+protocols are not built by default. They are still there for those who use
+other servers: --enable-icq, --enable-yahoo, --enable-aim, --enable-msn.
+Without them the old contacts and their history remain in ~/.centerim.
 
 It's possible to disable support of various protocols during the build
 phase. Just take a look at the --disable-xxx parameters for configure.
@@ -303,6 +308,11 @@ to its being open and developed by the wide community, CenterIM can
 register new nicknames in it very easily.
 
 
+  CenterIM logs in with the old method from before XMPP (XEP-0078) and
+without STARTTLS. Many of today's servers no longer accept that unless
+their administrator turns it on, in Prosody with the module "legacyauth".
+The server's TLS certificate is not verified.
+
 2.5.1. Jabber groupchat conferences
 -----------------------------------
 
@@ -354,6 +364,81 @@ their "find users" requests.
   It's possible to update your ICQ and AIM details any time you're
 online with the dialog. Details within other networks are possible to be
 updated with respective web interfaces, I believe.
+
+
+2.10. Matrix
+------------
+
+Enter your user name as the login, "@me:example.org" or just "me", and the
+password. The server is found by the name. If yours is elsewhere, change the
+server address. Accounts without a password (single sign-on) need an access
+token, which other clients show in their settings.
+
+Rooms are channels in the contact list, direct chats are people. Invitations
+come as authorization requests that you can accept or reject. Use "Join
+channel/conference" with "#room:example.org" to join a room. A name that
+doesn't exist on your own server is created as a private room. "/me does
+something" works.
+
+End-to-end encryption is NOT supported. In an encrypted room you will only
+see that something has been written, and CenterIM refuses to send there, so
+that nothing goes out unencrypted by mistake. Chats that are started from
+CenterIM are not encrypted.
+
+2.11. Mastodon
+--------------
+
+Enter "me@example.org" as the login and change the status to online. The home
+timeline appears as the channel #home with an address in it. Open that in a
+web browser, allow the access and enter the code you get as the "Login code"
+in the account manager. The password is never needed.
+
+What you write into #home is POSTED with the default visibility of your
+account. The posts are numbered, use the numbers for these commands:
+
+    /reply 12 some text         reply to the post number 12
+    /boost 12                   boost it
+    /fav 12                     mark it as a favourite
+
+Text that begins with any other slash is not posted.
+
+People who have written to you are contacts. What you write to them goes out
+as a direct message. Keep in mind that direct messages in Mastodon are not
+encrypted and also go to everybody else who is mentioned in them.
+
+2.12. Telegram
+--------------
+
+This needs TDLib, the official library: https://github.com/tdlib/td
+Few distributions have it, so you will probably have to build it. It is not
+needed to build CenterIM, "libtdjson.so" is loaded when you log in. If it
+isn't found, enter its full path in the account manager. Version 1.8.6 or
+newer is needed.
+
+Then get your own API ID and hash at https://my.telegram.org and enter them,
+too. The login is your phone number with the country code. Telegram sends you
+a code, enter it as the "Login code". If two-step verification is on, enter
+its password as the password. The account has to exist already.
+
+Chats from the main list are shown, not the archived ones. Secret chats are
+not supported. New people can be added by "@name" or "+number", groups by the
+name or a https://t.me/ link.
+
+2.13. Signal
+------------
+
+This needs signal-cli, https://github.com/AsamK/signal-cli
+Current versions want Java 25, or use the native build for Linux. CenterIM
+becomes another device of the account on your phone. Do this once:
+
+    signal-cli link -n CenterIM | tee >(xargs -L 1 qrencode -t utf8)
+
+and scan the code with the phone: Settings, Linked devices. Then enter the
+phone number (+420...) as the login in CenterIM. People who hide their number
+are shown under a long identifier.
+
+Read receipts are sent only if you turn them on in the account manager.
+CenterIM and signal-cli shouldn't be run at the same time with one account.
 
 
 3. User interface
