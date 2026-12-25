@@ -187,7 +187,7 @@ public:
         const bool isRightAligned() const;
 
 private:
-        std::map<std::string, std::string> getFormatInfo() const throw (std::runtime_error);
+        std::map<std::string, std::string> getFormatInfo() const;
         void setFormatInfo(std::map<std::string, std::string> & info);
     };
     

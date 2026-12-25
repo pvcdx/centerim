@@ -60,7 +60,7 @@ void imexternal::load() {
 
 int imexternal::exec(const imevent &ev) {
     bool r;
-    auto_ptr<imevent> p(ev.getevent());
+    unique_ptr<imevent> p(ev.getevent());
     int n = exec(p.get(), r);
     return n;
 }

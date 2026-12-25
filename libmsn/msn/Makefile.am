@@ -1,4 +1,4 @@
-AM_CPPFLAGS = -I$(top_srcdir)//connwrap -I$(top_srcdir)/libmsn
+AM_CPPFLAGS = -I$(top_srcdir)/connwrap -I$(top_srcdir)/libmsn
 noinst_LIBRARIES = libmsn.a
 
 if BUILD_MSN

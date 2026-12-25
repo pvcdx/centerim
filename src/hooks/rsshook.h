@@ -5,31 +5,30 @@
 
 #ifdef BUILD_RSS
 
-#include "HTTPClient.h"
+#include "httpqueue.h"
 #include "src/Xml.h"
 
-class rsshook: public abstracthook, public sigslot::has_slots<> {
+using ::XmlNode;
+using ::XmlLeaf;
+using ::XmlBranch;
+
+class rsshook: public abstracthook {
     protected:
-	HTTPClient httpcli;
-	vector<int> rfds, wfds, efds;
+	httpqueue http;
 	time_t timer_check;
 
-	void socket_cb(SocketEvent *ev);
-	void messageack_cb(MessageEvent *ev);
-	void logger_cb(LogEvent *ev);
+	void fetched(const httpresponse &resp);
 
 	void fetchRSSParam(string &base, XmlBranch *i, const string &enc,
 			   const string &name, const string &attr, const string &title,
 			   const string &postfix = "\n");
 
     public:
-	static void parsedocument(const HTTPRequestEvent *rev, icqcontact *c);
+	static void parsedocument(const httpresponse &resp, icqcontact *c);
 
     public:
 	rsshook();
 	~rsshook();
-
-	void init();
 
 	void exectimers();
 	void main();

@@ -764,7 +764,7 @@ void imxmlevent::read(ifstream &f) {
     string content = readblock(f);
     string::iterator ic = content.begin();
 
-    auto_ptr<XmlNode> top(XmlNode::parse(ic, content.end()));
+    unique_ptr<XmlNode> top(XmlNode::parse(ic, content.end()));
     XmlBranch *x = dynamic_cast<XmlBranch *>(top.get());
 
     list<string> tags = x->getChildren();

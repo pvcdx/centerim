@@ -138,9 +138,9 @@ namespace ICQ2000
 
   public:
     SocketException(const std::string& text);
-    ~SocketException() throw() { }
+    ~SocketException() noexcept { }
 
-    const char* what() const throw();
+    const char* what() const noexcept;
   };
  
 }

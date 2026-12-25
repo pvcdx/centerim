@@ -96,7 +96,7 @@ public:
         /** Write a string to the connection.
          *
          */
-        virtual size_t write(std::string s, bool log=true) throw (std::runtime_error);
+        virtual size_t write(std::string s, bool log=true);
         
         /** Write the contents of a stringstream to the connection.
          *    
@@ -107,7 +107,7 @@ public:
          * In this case, the data will be written as soon as a connection is 
          * established.
          */
-        virtual size_t write(std::ostringstream & s, bool log=true) throw (std::runtime_error);
+        virtual size_t write(std::ostringstream & s, bool log=true);
                 
         /** Connect ourself to @a hostname on @a port.
          */

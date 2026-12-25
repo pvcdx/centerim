@@ -64,6 +64,6 @@ namespace MSN
     
     /** Convert a string, @a s, that contains decimal digits into an unsigned int.
      */
-    unsigned int decimalFromString(const std::string & s) throw (std::logic_error);
+    unsigned int decimalFromString(const std::string & s);
 }
 #endif

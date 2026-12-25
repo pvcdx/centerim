@@ -384,7 +384,7 @@ namespace ICQ2000
    */
   SocketException::SocketException(const string& text) : m_errortext(text) { }
 
-  const char* SocketException::what() const throw() {
+  const char* SocketException::what() const noexcept {
     return m_errortext.c_str();
   }
 

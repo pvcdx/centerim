@@ -181,7 +181,7 @@ char *texteditor::save(const char *linebreak) {
 int texteditor::save(FILE *f, const char *linebreak) {
     char *buf = save(linebreak);
     fwrite(buf, strlen(buf), 1, f);
-    delete buf;
+    free(buf);
     modified = false;
     return 0;
 }
@@ -189,7 +189,7 @@ int texteditor::save(FILE *f, const char *linebreak) {
 int texteditor::save(ofstream &f, const string linebreak) {
     char *buf = save(linebreak.c_str());
     f.write(buf, strlen(buf));
-    delete buf;
+    free(buf);
     f.close();
     modified = false;
     return 0;

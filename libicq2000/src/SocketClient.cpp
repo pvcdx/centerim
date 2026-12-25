@@ -53,7 +53,7 @@ namespace ICQ2000 {
   SocketClientException::SocketClientException() { }
   SocketClientException::SocketClientException(const string& text) : m_errortext(text) { }
 
-  const char* SocketClientException::what() const throw() { return m_errortext.c_str(); }
+  const char* SocketClientException::what() const noexcept { return m_errortext.c_str(); }
 
   DisconnectedException::DisconnectedException(const string& text) : SocketClientException(text) { }
   

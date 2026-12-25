@@ -99,9 +99,9 @@ namespace ICQ2000 {
    public:
     SMTPException();
     SMTPException(const std::string& text);
-    ~SMTPException() throw() { }
+    ~SMTPException() noexcept { }
 
-    const char* what() const throw();
+    const char* what() const noexcept;
   };
 
 }

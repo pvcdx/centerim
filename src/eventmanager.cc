@@ -44,7 +44,7 @@ void imeventmanager::store(const imevent &cev) {
     icqcontact *c;
     bool proceed;
 
-    auto_ptr<imevent> icev(cev.getevent());
+    unique_ptr<imevent> icev(cev.getevent());
     imevent &ev = *icev.get();
 
     static int preoptions[imevent::imdirection_size] = {

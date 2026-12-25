@@ -1,8 +1,0 @@
-
-#ifndef GIT_VERSION_H__
-#define GIT_VERSION_H__
-
-#  define GIT_VERSION "@GIT_VERSION@"
-
-#endif
-

@@ -5,14 +5,13 @@
 
 #ifdef BUILD_LJ
 
-#include "HTTPClient.h"
+#include "httpqueue.h"
 
-class ljhook: public abstracthook, public sigslot::has_slots<> {
+class ljhook: public abstracthook {
     protected:
-	HTTPClient httpcli;
+	httpqueue http;
 
 	string baseurl, md5pass, username;
-	vector<int> rfds, wfds, efds;
 	bool fonline, flogged;
 	imcontact self;
 	time_t timer_getfriends;
@@ -31,17 +30,17 @@ class ljhook: public abstracthook, public sigslot::has_slots<> {
 	    reqDone
 	};
 
-	map<HTTPRequestEvent *, RequestType> sent;
 	vector<string> friendof, journals, moods, pictures;
 
-	void socket_cb(SocketEvent *ev);
-	void messageack_cb(MessageEvent *ev);
-	void logger_cb(LogEvent *ev);
+	string getsiteurl() const;
+	httpparams callparams(const string &mode) const;
+	void request(RequestType t, const string &url, const httpparams &params);
+	void answered(RequestType type, const httpresponse &resp);
 
 	void requestfriends();
 
 	string getfeedurl(const string &nick) const;
-	string getoldfeedurl(const string &nick) const;
+	bool isoldfeedurl(const string &url, const string &nick) const;
 
     public:
 	ljhook();

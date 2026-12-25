@@ -10,7 +10,19 @@
 impgp pgp;
 
 protocolname impgp::opname;
-string impgp::passphrase[];
+string impgp::passphrase[protocolname_size];
+
+static string takedata(gpgme_data_t data) {
+    size_t n;
+    string r;
+
+    if(char *buf = gpgme_data_release_and_get_mem(data, &n)) {
+	r.assign(buf, n);
+	gpgme_free(buf);
+    }
+
+    return r;
+}
 
 impgp::impgp() {
     gpgme_check_version(NULL);
@@ -88,7 +100,6 @@ string impgp::sign(const string &text, const string &keyid, protocolname pname) 
     gpgme_data_t in, out;
     gpgme_key_t key;
     string r;
-    size_t n;
     gpgme_error_t err;
 
     if(ctx) {
@@ -105,11 +116,7 @@ string impgp::sign(const string &text, const string &keyid, protocolname pname) 
 	    if(!(err = gpgme_data_new_from_mem(&in, text.c_str(), text.size(), 0))) {
 		if(!(err = gpgme_data_new(&out))) {
 		    if(!(err = gpgme_op_sign(ctx, in, out, GPGME_SIG_MODE_DETACH))) {
-			auto_ptr<char> buf(gpgme_data_release_and_get_mem(out, &n));
-			auto_ptr<char> p(new char[n+1]);
-			strncpy(p.get(), buf.get(), n);
-			p.get()[n] = 0;
-			r = p.get();
+			r = takedata(out);
 			strip(r);
 		    } else {
 			gpgme_data_release(out);
@@ -169,7 +176,6 @@ string impgp::decrypt(string text, protocolname pname) {
     gpgme_data_t in, out;
     gpgme_key_t key;
     gpgme_decrypt_result_t dr;
-    size_t n;
 
     if(ctx) {
 	text = "-----BEGIN PGP MESSAGE-----\n\n" + text + "\n-----END PGP MESSAGE-----\n";
@@ -182,11 +188,7 @@ string impgp::decrypt(string text, protocolname pname) {
 		    if(dr = gpgme_op_decrypt_result(ctx)) {
 		    }
 
-		    auto_ptr<char> buf(gpgme_data_release_and_get_mem(out, &n));
-		    auto_ptr<char> p(new char[n+1]);
-		    strncpy(p.get(), buf.get(), n);
-		    p.get()[n] = 0;
-		    r = p.get();
+		    r = takedata(out);
 		} else {
 		    gpgme_data_release(out);
 		}
@@ -202,8 +204,7 @@ string impgp::encrypt(const string &text, const string &keyid, protocolname pnam
     string r;
     gpgme_key_t key;
     gpgme_data_t in, out;
-    size_t n;
-    gpgme_error_t err;
+    gpgme_error_t err = 0;
 
     if(ctx) {
 	gpgme_set_protocol(ctx, GPGME_PROTOCOL_OpenPGP);
@@ -216,8 +217,7 @@ string impgp::encrypt(const string &text, const string &keyid, protocolname pnam
 	    if(!(err = gpgme_data_new_from_mem(&in, text.c_str(), text.size(), 0))) {
 		if(!(err = gpgme_data_new(&out))) {
 		    if(!(err = gpgme_op_encrypt(ctx, keys, GPGME_ENCRYPT_ALWAYS_TRUST, in, out))) {
-			auto_ptr<char> p(gpgme_data_release_and_get_mem(out, &n));
-			r = p.get();
+			r = takedata(out);
 			strip(r);
 		    } else {
 			gpgme_data_release(out);

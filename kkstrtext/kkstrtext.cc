@@ -173,7 +173,7 @@ string toutf8(const string &text) {
 }
 
 char *unmime(char *text) {
-    register int s, d;
+    int s, d;
     int htm;
 
     for(s = 0, d = 0; text[s] != 0; s++) {
@@ -191,7 +191,7 @@ char *unmime(char *text) {
 }
 
 char *mime(char *dst, const char *src) {
-    register int s, d;
+    int s, d;
     char c;
 
     for(s = 0, d = 0; src[s]; s++) {

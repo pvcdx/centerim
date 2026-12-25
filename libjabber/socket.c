@@ -66,6 +66,7 @@ int make_netsocket(u_short port, char *host, int type, int ssl)
     if(type == NETSOCKET_CLIENT)
     {
 	sa.sin_addr.s_addr = saddr->s_addr;
+	cw_setservername(host);
 	if(cw_connect(s,(struct sockaddr*)&sa,sizeof sa,ssl) < 0)
 	{
 	    close(s);
@@ -158,6 +159,7 @@ int make_nb_netsocket(u_short port, char *host, int type, int ssl, int* state)
     {
 	int rc;
 	sa.sin_addr.s_addr = saddr->s_addr;
+	cw_setservername(host);
 	rc = cw_nb_connect(s,(struct sockaddr*)&sa,sizeof sa,ssl, state);
 	if (rc == -1 )
 	{

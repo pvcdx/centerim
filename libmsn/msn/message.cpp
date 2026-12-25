@@ -50,7 +50,7 @@ namespace MSN
         return this->rawContents;
     }
     
-    std::map<std::string, std::string> Message::getFormatInfo() const throw (std::runtime_error)
+    std::map<std::string, std::string> Message::getFormatInfo() const
     {
         std::map<std::string, std::string> formatInfo;
         std::string formatHeader = (*this)["X-MMS-IM-Format"];

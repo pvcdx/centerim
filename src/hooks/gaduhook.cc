@@ -32,8 +32,7 @@
 #include "imlogger.h"
 #include "icqcontacts.h"
 
-#include "libgadu-config.h"
-#include "libgadu.h"
+#include <libgadu.h>
 
 #include <netdb.h>
 #include <arpa/inet.h>
@@ -129,8 +128,9 @@ void gaduhook::init() {
 void gaduhook::connect() {
     icqconf::imaccount acc = conf->getourid(proto);
     static struct gg_login_params lp;
-    /* TODO investigate this, auto_ptr will free with delete, but allocated by malloc */
-    static auto_ptr<char> pass(strdup(acc.password.c_str()));
+    /* libgadu keeps pointers to these for as long as it is connecting */
+    static string pass, descr;
+    pass = acc.password;
 
     memset(&lp, 0, sizeof(lp));
 
@@ -143,14 +143,13 @@ void gaduhook::connect() {
 	lp.server_port = acc.port;
 
 	lp.uin = acc.uin;
-	lp.password = pass.get();
+	lp.password = &pass[0];
 	lp.async = 1;
 
-	/* TODO investigate this, auto_ptr will free with delete, but allocated by malloc */
-	static auto_ptr<char> descr(strdup(rusconv("kw", conf->getawaymsg(proto)).c_str()));
+	descr = rusconv("kw", conf->getawaymsg(proto));
 
-	lp.status_descr = descr.get();
-	lp.status = imstatus2gg(manualstatus, descr.get());
+	lp.status_descr = &descr[0];
+	lp.status = imstatus2gg(manualstatus, descr);
 
 	lp.tls = acc.additional["ssl"] == "1" ? 1 : 0;
 
@@ -605,16 +604,9 @@ void gaduhook::userlistsend() {
 	    uins.push_back(c->getdesc().uin);
     }
 
-    auto_ptr<uin_t> cuins(new uin_t[uins.size()]);
-    /* TODO: allocated with new[], but will be freed by delete */
-    auto_ptr<char> ctypes(new char[uins.size()]);
+    vector<char> ctypes(uins.size(), GG_USER_NORMAL);
 
-    for(vector<uin_t>::const_iterator iu = uins.begin(); iu != uins.end(); ++iu) {
-	cuins.get()[iu-uins.begin()] = *iu;
-	ctypes.get()[iu-uins.begin()] = GG_USER_NORMAL;
-    }
-
-    gg_notify_ex(sess, cuins.get(), ctypes.get(), uins.size());
+    gg_notify_ex(sess, uins.data(), ctypes.data(), uins.size());
 }
 
 void gaduhook::usernotify(unsigned int uin, int status, const char *desc,

@@ -47,14 +47,6 @@ rsshook::rsshook(): abstracthook(rss), timer_check(0) {
 rsshook::~rsshook() {
 }
 
-void rsshook::init() {
-    httpcli.messageack.connect(this, &rsshook::messageack_cb);
-    httpcli.socket.connect(this, &rsshook::socket_cb);
-
-    if(conf->getdebug())
-	httpcli.logger.connect(this, &rsshook::logger_cb);
-}
-
 void rsshook::exectimers() {
     int i, lastcheck, freq;
     icqcontact *c;
@@ -83,8 +75,6 @@ void rsshook::exectimers() {
 
 	timer_check = tcurrent;
     }
-
-    httpcli.clearoutMessagesPoll();
 }
 
 bool rsshook::send(const imevent &ev) {
@@ -95,92 +85,21 @@ bool rsshook::send(const imevent &ev) {
 }
 
 void rsshook::main() {
-    vector<int>::iterator i;
-    struct timeval tv;
-    int hsock;
-    fd_set rs, ws, es;
-
-    FD_ZERO(&rs);
-    FD_ZERO(&ws);
-    FD_ZERO(&es);
-
-    tv.tv_sec = tv.tv_usec = 0;
-    hsock = 0;
-
-    for(i = rfds.begin(); i != rfds.end(); ++i) {
-	FD_SET(*i, &rs);
-	hsock = max(hsock, *i);
-    }
-
-    for(i = wfds.begin(); i != wfds.end(); ++i) {
-	FD_SET(*i, &ws);
-	hsock = max(hsock, *i);
-    }
-
-    for(i = efds.begin(); i != efds.end(); ++i) {
-	FD_SET(*i, &es);
-	hsock = max(hsock, *i);
-    }
-
-    if(select(hsock+1, &rs, &ws, &es, &tv) > 0) {
-	for(i = rfds.begin(); i != rfds.end(); ++i) {
-	    if(FD_ISSET(*i, &rs)) {
-		httpcli.socket_cb(*i, SocketEvent::READ);
-		break;
-	    }
-	}
-
-	for(i = wfds.begin(); i != wfds.end(); ++i) {
-	    if(FD_ISSET(*i, &ws)) {
-		httpcli.socket_cb(*i, SocketEvent::WRITE);
-		break;
-	    }
-	}
-
-	for(i = efds.begin(); i != efds.end(); ++i) {
-	    if(FD_ISSET(*i, &es)) {
-		httpcli.socket_cb(*i, SocketEvent::EXCEPTION);
-		break;
-	    }
-	}
-    }
+    http.process();
 }
 
 void rsshook::getsockets(fd_set &rs, fd_set &ws, fd_set &es, int &hsocket) const {
-    vector<int>::const_iterator i;
+    int fd = http.getfd();
 
-    for(i = rfds.begin(); i != rfds.end(); ++i) {
-	hsocket = max(hsocket, *i);
-	FD_SET(*i, &rs);
-    }
-
-    for(i = wfds.begin(); i != wfds.end(); ++i) {
-	hsocket = max(hsocket, *i);
-	FD_SET(*i, &ws);
-    }
-
-    for(i = efds.begin(); i != efds.end(); ++i) {
-	hsocket = max(hsocket, *i);
-	FD_SET(*i, &es);
+    if(fd != -1) {
+	hsocket = max(hsocket, fd);
+	FD_SET(fd, &rs);
     }
 }
 
 bool rsshook::isoursocket(fd_set &rs, fd_set &ws, fd_set &es) const {
-    vector<int>::const_iterator i;
-
-    for(i = rfds.begin(); i != rfds.end(); ++i)
-	if(FD_ISSET(*i, &rs))
-	    return true;
-
-    for(i = wfds.begin(); i != wfds.end(); ++i)
-	if(FD_ISSET(*i, &ws))
-	    return true;
-
-    for(i = efds.begin(); i != efds.end(); ++i)
-	if(FD_ISSET(*i, &es))
-	    return true;
-
-    return false;
+    int fd = http.getfd();
+    return fd != -1 && FD_ISSET(fd, &rs);
 }
 
 bool rsshook::online() const {
@@ -214,21 +133,16 @@ void rsshook::ping(const imcontact &ic) {
 	else url = ic.nickname;
 
     if(!url.empty()) {
-	httpcli.setProxyServerHost(conf->gethttpproxyhost());
-	httpcli.setProxyServerPort(conf->gethttpproxyport());
+	httprequest r("GET", url);
 
-	if(!conf->gethttpproxyuser().empty()) {
-	    httpcli.setProxyServerUser(conf->gethttpproxyuser());
-	    httpcli.setProxyServerPasswd(conf->gethttpproxypasswd());
-	}
-
-	HTTPRequestEvent *ev = new HTTPRequestEvent(url);
 	if(islivejournal(ic)) {
 	    icqconf::imaccount acc = conf->getourid(livejournal);
-	    ev->setAuth(HTTPRequestEvent::Digest, acc.nickname, acc.password);
+	    r.user = acc.nickname;
+	    r.password = acc.password;
 	}
 
-	httpcli.SendEvent(ev);
+	r.done = [this](const httpresponse &resp) { fetched(resp); };
+	http.submit(r);
     }
 }
 
@@ -241,33 +155,6 @@ void rsshook::removeuser(const imcontact &ic) {
 }
 
 // ----------------------------------------------------------------------------
-
-void rsshook::socket_cb(SocketEvent *ev) {
-    vector<int>::iterator i;
-
-    if(dynamic_cast<AddSocketHandleEvent*>(ev)) {
-	AddSocketHandleEvent *cev = dynamic_cast<AddSocketHandleEvent*>(ev);
-
-	if(cev->isRead()) rfds.push_back(cev->getSocketHandle());
-	if(cev->isWrite()) wfds.push_back(cev->getSocketHandle());
-	if(cev->isException()) efds.push_back(cev->getSocketHandle());
-
-    } else if(dynamic_cast<RemoveSocketHandleEvent*>(ev)) {
-	RemoveSocketHandleEvent *cev = dynamic_cast<RemoveSocketHandleEvent*>(ev);
-
-	i = find(rfds.begin(), rfds.end(), cev->getSocketHandle());
-	if(i != rfds.end())
-	    rfds.erase(i);
-
-	i = find(wfds.begin(), wfds.end(), cev->getSocketHandle());
-	if(i != wfds.end())
-	    wfds.erase(i);
-
-	i = find(efds.begin(), efds.end(), cev->getSocketHandle());
-	if(i != efds.end())
-	    efds.erase(i);
-    }
-}
 
 void rsshook::fetchRSSParam(string &base, XmlBranch *i, const string &enc,
 			    const string &name, const string &attr, const string &title, const string &postfix) {
@@ -302,19 +189,18 @@ void rsshook::fetchRSSParam(string &base, XmlBranch *i, const string &enc,
     }
 }
 
-void rsshook::parsedocument(const HTTPRequestEvent *rev, icqcontact *c) {
+void rsshook::parsedocument(const httpresponse &resp, icqcontact *c) {
     int k;
     icqcontact::basicinfo bi = c->getbasicinfo();
     icqcontact::moreinfo mi = c->getmoreinfo();
     icqcontact::workinfo wi = c->getworkinfo();
 
-    string content = rev->getContent(), enc;
+    string content = resp.body, enc;
 
     bi.city = bi.state = bi.lname = "";
 
-    if(!rev->isDelivered() || content.empty()) {
-	bi.lname = rev->getHTTPResp();
-	if(bi.lname.empty()) bi.lname = _("couldn't fetch");
+    if(!resp.ok() || content.empty()) {
+	bi.lname = resp.ok() ? _("couldn't fetch") : resp.describe();
 
 	content = "";
     }
@@ -329,7 +215,7 @@ void rsshook::parsedocument(const HTTPRequestEvent *rev, icqcontact *c) {
 	    xmlspec += "/>";
 
 	    string::iterator ix = xmlspec.begin();
-	    auto_ptr<XmlNode> x(XmlNode::parse(ix, xmlspec.end()));
+	    unique_ptr<XmlNode> x(XmlNode::parse(ix, xmlspec.end()));
 	    XmlLeaf *xx = dynamic_cast<XmlLeaf*>(x.get());
 
 	    enc = xx->getAttrib("encoding");
@@ -341,7 +227,7 @@ void rsshook::parsedocument(const HTTPRequestEvent *rev, icqcontact *c) {
     rss = channel = item = 0;
 
     string::iterator is = content.begin();
-    auto_ptr<XmlNode> top(XmlNode::parse(is, content.end()));
+    unique_ptr<XmlNode> top(XmlNode::parse(is, content.end()));
     bool atom = false;
 
     if(bi.lname.empty()) {
@@ -454,10 +340,10 @@ void rsshook::parsedocument(const HTTPRequestEvent *rev, icqcontact *c) {
 		em.store(immessage(c->getdesc(), imevent::incoming, *ir));
 	}
     } else {
-	string bfeed = rev->getURL();
+	string bfeed = resp.url;
 	getrword(bfeed, "/");
 	c->setnick(getrword(bfeed, "/"));
-	wi.homepage = rev->getURL();
+	wi.homepage = resp.url;
     }
 
     mi.checklast = timer_current;
@@ -467,11 +353,7 @@ void rsshook::parsedocument(const HTTPRequestEvent *rev, icqcontact *c) {
     c->setworkinfo(wi);
 }
 
-void rsshook::messageack_cb(MessageEvent *ev) {
-    HTTPRequestEvent *rev = dynamic_cast<HTTPRequestEvent*>(ev);
-
-    if(!rev) return;
-
+void rsshook::fetched(const httpresponse &resp) {
     int i;
     icqcontact *c;
     bool found;
@@ -480,26 +362,12 @@ void rsshook::messageack_cb(MessageEvent *ev) {
 	c = (icqcontact *) clist.at(i);
 
 	found = c->getdesc().pname == rss &&
-	    c->getworkinfo().homepage == rev->getURL();
+	    c->getworkinfo().homepage == resp.url;
     }
 
     if(!found) c = clist.get(contactroot);
 
-    parsedocument(rev, c);
-}
-
-void rsshook::logger_cb(LogEvent *ev) {
-    switch(ev->getType()) {
-	case LogEvent::PACKET:
-	case LogEvent::DIRECTPACKET:
-	    if(conf->getdebug())
-		face.log(ev->getMessage());
-	    break;
-
-	default:
-	    face.log(ev->getMessage());
-	    break;
-    }
+    parsedocument(resp, c);
 }
 
 #endif

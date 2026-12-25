@@ -335,6 +335,6 @@ namespace ICQ2000 {
   SMTPException::SMTPException() { }
   SMTPException::SMTPException(const string& text) : m_errortext(text) { }
 
-  const char* SMTPException::what() const throw() { return m_errortext.c_str(); }
+  const char* SMTPException::what() const noexcept { return m_errortext.c_str(); }
 
 }

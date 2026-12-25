@@ -28,7 +28,7 @@
 using std::string;
 using std::list;
 using std::ostringstream;
-using std::auto_ptr;
+using std::unique_ptr;
 
 namespace ICQ2000 {
 
@@ -477,7 +477,7 @@ namespace ICQ2000 {
     b.UnpackUint32String(xmlstr);
 
     string::iterator s = xmlstr.begin();
-    auto_ptr<XmlNode> top(XmlNode::parse(s, xmlstr.end()));
+    unique_ptr<XmlNode> top(XmlNode::parse(s, xmlstr.end()));
 
     if (top.get() == NULL) throw ParseException("Couldn't parse xml data in Message SNAC");
 

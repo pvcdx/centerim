@@ -2560,7 +2560,7 @@ bool icqface::eventedit(imevent &ev) {
 
 	r = editdone;
 
-	auto_ptr<char> p(editor.save("\r\n"));
+	cstring_ptr p(editor.save("\r\n"));
 	*m = imsms(ev.getcontact(), imevent::outgoing, p.get(), m->getphone());
 
 	if(c = clist.get(ev.getcontact()))
@@ -3022,13 +3022,13 @@ bool icqface::chat(const imcontact &ic) {
 
 	editdone = false;
 	editor.open();
-	auto_ptr<char> p(editor.save("\r\n"));
+	cstring_ptr p(editor.save("\r\n"));
 
 	editor.close();
 	editor.load("", "");
 
 	if(editdone) {
-	    auto_ptr<imevent> ev(new immessage(ic, imevent::outgoing, p.get()));
+	    unique_ptr<imevent> ev(new immessage(ic, imevent::outgoing, p.get()));
 
 	    for(i = muins.begin(); i != muins.end(); ++i) {
 		ev.get()->setcontact(*i);

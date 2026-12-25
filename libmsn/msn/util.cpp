@@ -127,7 +127,7 @@ namespace MSN
         return (int) (size1 - size2);
     }
     
-    unsigned int decimalFromString(const std::string & s) throw (std::logic_error)
+    unsigned int decimalFromString(const std::string & s)
     {
         unsigned int result = strtol(s.c_str(), NULL, 10);
         errno = 0;

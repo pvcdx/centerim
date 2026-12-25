@@ -17,7 +17,6 @@
 
 #ifdef HAVE_OPENSSL
 
-#define OPENSSL_NO_KRB5 1
 #include <openssl/ssl.h>
 #include <openssl/err.h>
 
@@ -25,15 +24,12 @@
 
 #include <gnutls/gnutls.h>
 
-#elif HAVE_NSS_COMPAT
-
-#include <nss_compat_ossl/nss_compat_ossl.h>
-
 #endif
 
 static int in_http_connect = 0;
+static char *servername = 0;
 
-#if defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#if defined(HAVE_OPENSSL)
 
 static SSL_CTX *ctx = NULL;
 typedef struct { int fd; SSL *ssl; } sslsock;
@@ -73,26 +69,22 @@ static sslsock *addsock(int fd) {
 
     p = &socks[sockcount-1];
 
-#if defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#if defined(HAVE_OPENSSL)
     if(!ctx) {
-	SSL_library_init();
-
-    SSL_load_error_strings();
-
-#ifdef HAVE_SSLEAY
-    SSLeay_add_all_algorithms();
-#elif HAVE_OPENSSL
-    OpenSSL_add_all_algorithms();
-#endif
-    ctx = SSL_CTX_new(SSLv23_client_method());
+	ctx = SSL_CTX_new(TLS_client_method());
+	SSL_CTX_set_mode(ctx, SSL_MODE_AUTO_RETRY);
     }
     p->ssl = SSL_new(ctx);
     SSL_set_fd(p->ssl, p->fd = fd);
+    if(servername)
+	SSL_set_tlsext_host_name(p->ssl, servername);
 #elif defined(HAVE_GNUTLS)
     gnutls_global_init ();
     gnutls_certificate_allocate_credentials (&xcred);
     gnutls_init (&(p->session), GNUTLS_CLIENT);
     gnutls_set_default_priority (p->session);
+    if(servername)
+	gnutls_server_name_set(p->session, GNUTLS_NAME_DNS, servername, strlen(servername));
     gnutls_credentials_set (p->session, GNUTLS_CRD_CERTIFICATE, xcred);
     p->fd = fd;
     gnutls_transport_set_ptr(p->session,(gnutls_transport_ptr_t)fd);
@@ -113,7 +105,7 @@ static void delsock(int fd) {
 	if(socks[i].fd != fd) {
 	    socks[nsockcount++] = socks[i];
 	} 
-#if defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#if defined(HAVE_OPENSSL)
 	else {
 	    SSL_free(socks[i].ssl);
 	}
@@ -282,7 +274,7 @@ int cw_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen, int ss
 #ifdef HAVE_SSL
     if(ssl && !rc) {
 	sslsock *p = addsock(sockfd);
-#if defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#if defined(HAVE_OPENSSL)
 	if(SSL_connect(p->ssl) != 1){
 	    //fprintf(stderr, "cw_connect(%d) - cannot connect to SSL\n", sockfd);
 	    return -1;
@@ -335,7 +327,8 @@ int cw_nb_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen, int
 	    rc = cw_connect(sockfd, serv_addr, addrlen, 0);
 	}
 	else{ /* check if the socket is connected correctly */
-	    int optlen = sizeof(int), optval;
+	    socklen_t optlen = sizeof(int);
+	    int optval;
 	    if (getsockopt(sockfd, SOL_SOCKET, SO_ERROR, &optval, &optlen) || optval){
 	        /* Look for a better solution to print errors */
 	        //fprintf(stderr,"cw_nb_connect(%d): getsockopt error!!\n", sockfd);
@@ -371,7 +364,7 @@ int cw_nb_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen, int
 	      gnutls_perror (ret);
 	      return -1;
 	    }
-#elif defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#elif defined(HAVE_OPENSSL)
 	    rc = SSL_connect(p->ssl);
 	    switch(rc){
 	    case 1:
@@ -406,7 +399,8 @@ int cw_nb_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen, int
 	rc = connect(sockfd, serv_addr, addrlen);
     }
     else{ /* check if the socket is connected correctly */
-	int optlen = sizeof(int), optval;
+	socklen_t optlen = sizeof(int);
+	    int optval;
 	if (getsockopt(sockfd, SOL_SOCKET, SO_ERROR, &optval, &optlen) || optval)	{
             //fprintf(stderr,"getsockopt error!!");
 	    return -1;
@@ -423,14 +417,14 @@ int cw_nb_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen, int
 }
 
 int cw_accept(int s, struct sockaddr *addr, int *addrlen, int ssl) {
-#if defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#if defined(HAVE_OPENSSL)
     int rc;
 
     if(ssl) {
-	rc = accept(s, addr, addrlen);
+	rc = accept(s, addr, (socklen_t *) addrlen);
 
-	if(!rc) {
-	    sslsock *p = addsock(s);
+	if(rc >= 0) {
+	    sslsock *p = addsock(rc);
 	    if(SSL_accept(p->ssl) != 1)
 		return -1;
 
@@ -439,7 +433,7 @@ int cw_accept(int s, struct sockaddr *addr, int *addrlen, int ssl) {
 	return rc;
     }
 #endif
-    return accept(s, addr, addrlen);
+    return accept(s, addr, (socklen_t *) addrlen);
 }
 
 int cw_write(int fd, const void *buf, int count, int ssl) {
@@ -454,7 +448,7 @@ int cw_write(int fd, const void *buf, int count, int ssl) {
            ret = gnutls_record_send( p->session, buf, count);
            return ret;
      }
-#elif defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#elif defined(HAVE_OPENSSL)
      if(p = getsock(fd))
 	return SSL_write(p->ssl, buf, count);
 #endif
@@ -475,7 +469,7 @@ int cw_read(int fd, void *buf, int count, int ssl) {
        } while ( ret < 0 && (ret == GNUTLS_E_INTERRUPTED || ret == GNUTLS_E_AGAIN) );
        return ret;
        }
-#elif defined(HAVE_OPENSSL) || defined(HAVE_NSS_COMPAT)
+#elif defined(HAVE_OPENSSL)
      if(p = getsock(fd))
 	return SSL_read(p->ssl, buf, count);
 #endif
@@ -494,6 +488,16 @@ int cw_close(int fd) {
 void cw_setbind(const char *abindaddr) {
     FREEVAR(bindaddr);
     bindaddr = strdup(abindaddr);
+}
+
+/* The host name that the next TLS connections announce to the server (SNI).
+ * An IP address must not be announced, so it clears the name. */
+void cw_setservername(const char *name) {
+    unsigned char addr[sizeof(struct in6_addr)];
+
+    FREEVAR(servername);
+    if(name && *name && inet_pton(AF_INET, name, addr) != 1 && inet_pton(AF_INET6, name, addr) != 1)
+	servername = strdup(name);
 }
 
 void cw_setproxy(const char *aproxyhost, int aproxyport, const char *aproxyuser, const char *aproxypass) {

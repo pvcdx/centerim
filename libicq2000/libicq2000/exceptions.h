@@ -33,9 +33,9 @@ namespace ICQ2000 {
     
    public:
     ParseException(const std::string& text);
-    ~ParseException() throw() { }
+    ~ParseException() noexcept { }
 
-    const char* what() const throw();
+    const char* what() const noexcept;
   };
   
 }

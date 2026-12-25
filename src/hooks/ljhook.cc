@@ -50,37 +50,53 @@ ljhook::~ljhook() {
 
 void ljhook::init() {
     manualstatus = conf->getstatus(proto);
-    httpcli.messageack.connect(this, &ljhook::messageack_cb);
-    httpcli.socket.connect(this, &ljhook::socket_cb);
-
-    if(conf->getdebug())
-	httpcli.logger.connect(this, &ljhook::logger_cb);
-
     journals = vector<string>(1, conf->getourid(proto).nickname);
+}
+
+/* The site talks HTTPS. Plain HTTP is only used if another server was set up
+ * with port 80. */
+string ljhook::getsiteurl() const {
+    icqconf::imaccount acc = conf->getourid(proto);
+    string host = lo(acc.server);
+    static const string site = "livejournal.com";
+
+    if(host.empty() || (host.size() >= site.size() && !host.compare(host.size()-site.size(), site.size(), site)))
+	return "https://www." + site;
+
+    if(acc.port == 80) return "http://" + host;
+    if(acc.port == 443 || !acc.port) return "https://" + host;
+    return "https://" + host + ":" + i2str(acc.port);
+}
+
+void ljhook::request(RequestType t, const string &url, const httpparams &params) {
+    httprequest r(params.empty() ? "GET" : "POST", url);
+
+    if(!params.empty()) r.setform(params);
+    r.done = [this, t](const httpresponse &resp) { answered(t, resp); };
+    http.submit(r);
+}
+
+/* parameters that every call to the site's interface starts with */
+httpparams ljhook::callparams(const string &mode) const {
+    httpparams p;
+    p.push_back(make_pair("mode", mode));
+    p.push_back(make_pair("user", username));
+    p.push_back(make_pair("hpassword", md5pass));
+    return p;
 }
 
 void ljhook::connect() {
     icqconf::imaccount acc = conf->getourid(proto);
 
-    baseurl = acc.server + ":" + i2str(acc.port) + "/interface/flat";
+    baseurl = getsiteurl() + "/interface/flat";
     md5pass = getmd5(acc.password);
+    username = acc.nickname;
 
     log(logConnecting);
 
-    httpcli.setProxyServerHost(conf->gethttpproxyhost());
-    httpcli.setProxyServerPort(conf->gethttpproxyport());
-
-    if(!conf->gethttpproxyuser().empty()) {
-	httpcli.setProxyServerUser(conf->gethttpproxyuser());
-	httpcli.setProxyServerPasswd(conf->gethttpproxypasswd());
-    }
-
-    HTTPRequestEvent *ev = new HTTPRequestEvent(baseurl, HTTPRequestEvent::POST);
-    ev->addParam("mode", "login");
-    ev->addParam("user", username = acc.nickname);
-    ev->addParam("hpassword", md5pass);
-    ev->addParam("getmoods", "1");
-    ev->addParam("getpickws", "1");
+    httpparams p = callparams("login");
+    p.push_back(make_pair("getmoods", "1"));
+    p.push_back(make_pair("getpickws", "1"));
 
     struct utsname un;
     string clientver;
@@ -90,14 +106,13 @@ void ljhook::connect() {
 
     clientver += string("-") + PACKAGE + "/" + centerim::version;
 
-    ev->addParam("clientversion", clientver);
+    p.push_back(make_pair("clientversion", clientver));
 
     self = imcontact(username + "@lj", livejournal);
 
     fonline = true;
 
-    sent[ev] = reqLogin;
-    httpcli.SendEvent(ev);
+    request(reqLogin, baseurl, p);
 
     moods = vector<string>(1, "");
     pictures = vector<string>(1, "");
@@ -106,6 +121,7 @@ void ljhook::connect() {
 void ljhook::disconnect() {
     if(fonline) {
 	fonline = false;
+	http.cancelall();
 	log(logDisconnected);
 	if(flogged) {
 	    flogged = false;
@@ -124,92 +140,21 @@ void ljhook::exectimers() {
 }
 
 void ljhook::main() {
-    vector<int>::iterator i;
-    struct timeval tv;
-    int hsock;
-    fd_set rs, ws, es;
-
-    FD_ZERO(&rs);
-    FD_ZERO(&ws);
-    FD_ZERO(&es);
-
-    tv.tv_sec = tv.tv_usec = 0;
-    hsock = 0;
-
-    for(i = rfds.begin(); i != rfds.end(); ++i) {
-	FD_SET(*i, &rs);
-	hsock = max(hsock, *i);
-    }
-
-    for(i = wfds.begin(); i != wfds.end(); ++i) {
-	FD_SET(*i, &ws);
-	hsock = max(hsock, *i);
-    }
-
-    for(i = efds.begin(); i != efds.end(); ++i) {
-	FD_SET(*i, &es);
-	hsock = max(hsock, *i);
-    }
-
-    if(select(hsock+1, &rs, &ws, &es, &tv) > 0) {
-	for(i = rfds.begin(); i != rfds.end(); ++i) {
-	    if(FD_ISSET(*i, &rs)) {
-		httpcli.socket_cb(*i, SocketEvent::READ);
-		break;
-	    }
-	}
-
-	for(i = wfds.begin(); i != wfds.end(); ++i) {
-	    if(FD_ISSET(*i, &ws)) {
-		httpcli.socket_cb(*i, SocketEvent::WRITE);
-		break;
-	    }
-	}
-
-	for(i = efds.begin(); i != efds.end(); ++i) {
-	    if(FD_ISSET(*i, &es)) {
-		httpcli.socket_cb(*i, SocketEvent::EXCEPTION);
-		break;
-	    }
-	}
-    }
+    http.process();
 }
 
 void ljhook::getsockets(fd_set &rs, fd_set &ws, fd_set &es, int &hsocket) const {
-    vector<int>::const_iterator i;
+    int fd = http.getfd();
 
-    for(i = rfds.begin(); i != rfds.end(); ++i) {
-	hsocket = max(hsocket, *i);
-	FD_SET(*i, &rs);
-    }
-
-    for(i = wfds.begin(); i != wfds.end(); ++i) {
-	hsocket = max(hsocket, *i);
-	FD_SET(*i, &ws);
-    }
-
-    for(i = efds.begin(); i != efds.end(); ++i) {
-	hsocket = max(hsocket, *i);
-	FD_SET(*i, &es);
+    if(fd != -1) {
+	hsocket = max(hsocket, fd);
+	FD_SET(fd, &rs);
     }
 }
 
 bool ljhook::isoursocket(fd_set &rs, fd_set &ws, fd_set &es) const {
-    vector<int>::const_iterator i;
-
-    for(i = rfds.begin(); i != rfds.end(); ++i)
-	if(FD_ISSET(*i, &rs))
-	    return true;
-
-    for(i = wfds.begin(); i != wfds.end(); ++i)
-	if(FD_ISSET(*i, &ws))
-	    return true;
-
-    for(i = efds.begin(); i != efds.end(); ++i)
-	if(FD_ISSET(*i, &es))
-	    return true;
-
-    return false;
+    int fd = http.getfd();
+    return fd != -1 && FD_ISSET(fd, &rs);
 }
 
 bool ljhook::online() const {
@@ -242,43 +187,40 @@ bool ljhook::send(const imevent &asev) {
 
     if(sev->gettype() == imevent::xml) {
 	const imxmlevent *m = static_cast<const imxmlevent *> (sev);
-	HTTPRequestEvent *ev = 0;
+	httpparams p;
 
 	if(m->getfield("_eventkind") == "posting") {
-	    ev = new HTTPRequestEvent(baseurl, HTTPRequestEvent::POST);
-
-	    ev->addParam("mode", "postevent");
-	    ev->addParam("user", username);
-	    ev->addParam("hpassword", md5pass);
-	    ev->addParam("event", rusconv("ku", m->gettext()));
-	    ev->addParam("ver", "1");
+	    p = callparams("postevent");
+	    p.push_back(make_pair("event", rusconv("ku", m->gettext())));
+	    p.push_back(make_pair("ver", "1"));
 
 	    time_t t = m->gettimestamp();
 	    struct tm *tm = localtime(&t);
 
-	    ev->addParam("year", i2str(tm->tm_year+1900));
-	    ev->addParam("mon", i2str(tm->tm_mon+1));
-	    ev->addParam("day", i2str(tm->tm_mday));
-	    ev->addParam("hour", i2str(tm->tm_hour));
-	    ev->addParam("min", i2str(tm->tm_min));
+	    p.push_back(make_pair("year", i2str(tm->tm_year+1900)));
+	    p.push_back(make_pair("mon", i2str(tm->tm_mon+1)));
+	    p.push_back(make_pair("day", i2str(tm->tm_mday)));
+	    p.push_back(make_pair("hour", i2str(tm->tm_hour)));
+	    p.push_back(make_pair("min", i2str(tm->tm_min)));
 
-	    ev->addParam("lineendings", "unix");
-	    ev->addParam("security", m->getfield("security"));
-	    ev->addParam("allowmask", "0");
+	    p.push_back(make_pair("lineendings", "unix"));
+	    p.push_back(make_pair("security", m->getfield("security")));
+	    p.push_back(make_pair("allowmask", "0"));
 
-	    if(!m->field_empty("journal")) ev->addParam("usejournal", m->getfield("journal"));
-	    if(!m->field_empty("subject")) ev->addParam("subject", rusconv("ku", m->getfield("subject")));
-	    if(!m->field_empty("mood")) ev->addParam("prop_current_mood", rusconv("ku", m->getfield("mood")));
-	    if(!m->field_empty("music")) ev->addParam("prop_current_music", rusconv("ku", m->getfield("music")));
-	    if(!m->field_empty("taglist")) ev->addParam("prop_taglist", rusconv("ku", m->getfield("taglist")));
-	    if(!m->field_empty("picture")) ev->addParam("prop_picture_keyword", m->getfield("picture"));
+	    if(!m->field_empty("journal")) p.push_back(make_pair("usejournal", m->getfield("journal")));
+	    if(!m->field_empty("subject")) p.push_back(make_pair("subject", rusconv("ku", m->getfield("subject"))));
+	    if(!m->field_empty("mood")) p.push_back(make_pair("prop_current_mood", rusconv("ku", m->getfield("mood"))));
+	    if(!m->field_empty("music")) p.push_back(make_pair("prop_current_music", rusconv("ku", m->getfield("music"))));
+	    if(!m->field_empty("taglist")) p.push_back(make_pair("prop_taglist", rusconv("ku", m->getfield("taglist"))));
+	    if(!m->field_empty("picture")) p.push_back(make_pair("prop_picture_keyword", m->getfield("picture")));
 
-	    if(!m->field_empty("preformatted")) ev->addParam("prop_opt_preformatted", "1");
-	    if(!m->field_empty("nocomments")) ev->addParam("prop_opt_nocomments", "1");
-	    if(!m->field_empty("backdated")) ev->addParam("prop_opt_backdated", "1");
-	    if(!m->field_empty("noemail")) ev->addParam("prop_opt_noemail", "1");
+	    if(!m->field_empty("preformatted")) p.push_back(make_pair("prop_opt_preformatted", "1"));
+	    if(!m->field_empty("nocomments")) p.push_back(make_pair("prop_opt_nocomments", "1"));
+	    if(!m->field_empty("backdated")) p.push_back(make_pair("prop_opt_backdated", "1"));
+	    if(!m->field_empty("noemail")) p.push_back(make_pair("prop_opt_noemail", "1"));
 
-	    sent[ev] = reqPost;
+	    request(reqPost, baseurl, p);
+	    ret = true;
 
 	} else if(m->getfield("_eventkind") == "comment") {
 	    icqconf::imaccount acc = conf->getourid(proto);
@@ -286,27 +228,21 @@ bool ljhook::send(const imevent &asev) {
 	    string journal = clist.get(sev->getcontact())->getnick();
 	    journal.erase(journal.find("@"));
 
-	    ev = new HTTPRequestEvent(acc.server + ":" + i2str(acc.port) + "/talkpost_do.bml", HTTPRequestEvent::POST);
+	    p.push_back(make_pair("parenttalkid", "0"));
+	    p.push_back(make_pair("itemid", m->getfield("replyto")));
+	    p.push_back(make_pair("journal", journal));
+	    p.push_back(make_pair("usertype", "user"));
+	    p.push_back(make_pair("userpost", acc.nickname));
+	    p.push_back(make_pair("password", acc.password));
+	    p.push_back(make_pair("do_login", "0"));
+	    p.push_back(make_pair("subject", ""));
+	    p.push_back(make_pair("body", rusconv("ku", sev->gettext())));
+	    p.push_back(make_pair("subjecticon", "none"));
+	    p.push_back(make_pair("prop_opt_preformatted", "1"));
+	    p.push_back(make_pair("submitpost", "1"));
+	    p.push_back(make_pair("do_spellcheck", "0"));
 
-	    ev->addParam("parenttalkid", "0");
-	    ev->addParam("itemid", m->getfield("replyto"));
-	    ev->addParam("journal", journal);
-	    ev->addParam("usertype", "user");
-	    ev->addParam("userpost", acc.nickname);
-	    ev->addParam("password", acc.password);
-	    ev->addParam("do_login", "0");
-	    ev->addParam("subject", "");
-	    ev->addParam("body", rusconv("ku", sev->gettext()));
-	    ev->addParam("subjecticon", "none");
-	    ev->addParam("prop_opt_preformatted", "1");
-	    ev->addParam("submitpost", "1");
-	    ev->addParam("do_spellcheck", "0");
-
-	    sent[ev] = reqPostComment;
-	}
-
-	if(ev) {
-	    httpcli.SendEvent(ev);
+	    request(reqPostComment, getsiteurl() + "/talkpost_do.bml", p);
 	    ret = true;
 	}
     }
@@ -323,16 +259,11 @@ void ljhook::sendnewuser(const imcontact &ic) {
     if(ic.pname == rss)
     if(c = clist.get(ic))
     if((npos = c->getnick().find("@lj")) != -1) {
-	HTTPRequestEvent *ev = new HTTPRequestEvent(baseurl, HTTPRequestEvent::POST);
+	httpparams p = callparams("editfriends");
 
-	ev->addParam("mode", "editfriends");
-	ev->addParam("user", username);
-	ev->addParam("hpassword", md5pass);
+	p.push_back(make_pair("editfriend_add_1_user", c->getnick().substr(0, npos)));
 
-	ev->addParam("editfriend_add_1_user", c->getnick().substr(0, npos));
-
-	sent[ev] = reqAddFriend;
-	httpcli.SendEvent(ev);
+	request(reqAddFriend, baseurl, p);
     }
 }
 
@@ -347,16 +278,11 @@ void ljhook::removeuser(const imcontact &ic) {
 	string nick = c->getnick().substr(0, npos);
 
 	if(c->getworkinfo().homepage == getfeedurl(nick)) {
-	    HTTPRequestEvent *ev = new HTTPRequestEvent(baseurl, HTTPRequestEvent::POST);
+	    httpparams p = callparams("editfriends");
 
-	    ev->addParam("mode", "editfriends");
-	    ev->addParam("user", username);
-	    ev->addParam("hpassword", md5pass);
+	    p.push_back(make_pair((string) "editfriend_delete_" + nick, "1"));
 
-	    ev->addParam((string) "editfriend_delete_" + nick, "1");
-
-	    sent[ev] = reqDelFriend;
-	    httpcli.SendEvent(ev);
+	    request(reqDelFriend, baseurl, p);
 	}
     }
 }
@@ -418,10 +344,7 @@ void ljhook::lookup(const imsearchparams &params, verticalmenu &dest) {
 	}
 
     } else {
-	HTTPRequestEvent *ev = new HTTPRequestEvent(getfeedurl(params.nick));
-
-	sent[ev] = reqLookup;
-	httpcli.SendEvent(ev);
+	request(reqLookup, getfeedurl(params.nick), httpparams());
 
 	sdest = &dest;
 	lookfor = params.nick;
@@ -450,66 +373,24 @@ void ljhook::updatecontact(icqcontact *c) {
 // ----------------------------------------------------------------------------
 
 void ljhook::requestfriends() {
-    HTTPRequestEvent *ev = new HTTPRequestEvent(baseurl, HTTPRequestEvent::POST);
+    httpparams p = callparams("getfriends");
+    p.push_back(make_pair("includefriendof", "1"));
+    p.push_back(make_pair("includebdays", "1"));
 
-    ev->addParam("mode", "getfriends");
-    ev->addParam("user", username);
-    ev->addParam("hpassword", md5pass);
-    ev->addParam("includefriendof", "1");
-    ev->addParam("includebdays", "1");
-
-    sent[ev] = reqGetFriends;
-    httpcli.SendEvent(ev);
+    request(reqGetFriends, baseurl, p);
 }
 
 // ----------------------------------------------------------------------------
 
-void ljhook::socket_cb(SocketEvent *ev) {
-    vector<int>::iterator i;
-
-    if(dynamic_cast<AddSocketHandleEvent*>(ev)) {
-	AddSocketHandleEvent *cev = dynamic_cast<AddSocketHandleEvent*>(ev);
-
-	if(cev->isRead()) rfds.push_back(cev->getSocketHandle());
-	if(cev->isWrite()) wfds.push_back(cev->getSocketHandle());
-	if(cev->isException()) efds.push_back(cev->getSocketHandle());
-
-    } else if(dynamic_cast<RemoveSocketHandleEvent*>(ev)) {
-	RemoveSocketHandleEvent *cev = dynamic_cast<RemoveSocketHandleEvent*>(ev);
-
-	i = find(rfds.begin(), rfds.end(), cev->getSocketHandle());
-	if(i != rfds.end())
-	    rfds.erase(i);
-
-	i = find(wfds.begin(), wfds.end(), cev->getSocketHandle());
-	if(i != wfds.end())
-	    wfds.erase(i);
-
-	i = find(efds.begin(), efds.end(), cev->getSocketHandle());
-	if(i != efds.end())
-	    efds.erase(i);
-    }
-}
-
-void ljhook::messageack_cb(MessageEvent *ev) {
-    HTTPRequestEvent *rev = dynamic_cast<HTTPRequestEvent*>(ev);
-
-    if(!rev) return;
-
-    map<HTTPRequestEvent *, RequestType>::iterator ie = sent.find(rev);
-
-    if(ie == sent.end()) return;
-
+void ljhook::answered(RequestType type, const httpresponse &resp) {
     int npos, count, i, k;
-    string content = rev->getContent(), pname;
+    string content = resp.body, pname;
     map<string, string> params;
     icqcontact *c;
 
-    if(ie->second != reqLookup) {
-	if(!ev->isDelivered() || content.empty()) {
-	    pname = rev->getHTTPResp();
-	    if(pname.empty()) pname = _("cannot connect");
-	    face.log(_("+ [lj] HTTP failed: %s"), pname.c_str());
+    if(type != reqLookup) {
+	if(!resp.ok() || content.empty()) {
+	    face.log(_("+ [lj] HTTP failed: %s"), resp.describe().c_str());
 	    disconnect();
 	    return;
 	}
@@ -531,7 +412,7 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 	}
     }
 
-    if(isconnecting() && ie->second == reqLogin) {
+    if(isconnecting() && type == reqLogin) {
 	fonline = true;
 
 	if(params["success"] == "OK") {
@@ -571,16 +452,16 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 	} else {
 	    face.log(_("+ [lj] login failed: %s"), params["errmsg"].c_str());
 	}
-    } else if(ie->second == reqPost) {
+    } else if(type == reqPost) {
 	if(params["success"] == "OK") {
 	    face.log(_("+ [lj] posted successully, the id is %s"), params["itemid"].c_str());
 	} else {
 	    face.log(_("+ [lj] post error: %s"), params["errmsg"].c_str());
 	}
 
-    } else if(ie->second == reqPostComment) {
+    } else if(type == reqPostComment) {
 
-    } else if(ie->second == reqGetFriends) {
+    } else if(type == reqGetFriends) {
 	if(params["success"] == "OK") {
 	    journals = vector<string>(1, username);
 
@@ -606,7 +487,7 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 		    if(c->getdesc().pname == rss) {
 			icqcontact::workinfo wi = c->getworkinfo();
 
-			if(wi.homepage == getoldfeedurl(username)) {
+			if(isoldfeedurl(wi.homepage, username)) {
 			    wi.homepage = getfeedurl(username);
 			    c->setworkinfo(wi);
 			}
@@ -672,7 +553,7 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 		friendof.push_back(in->first);
 
 		if(!foempty) {
-		    bd = (string) "http://" + conf->getourid(proto).server + "/users/" + in->first;
+		    bd = getsiteurl() + "/users/" + in->first;
 
 		    snprintf(buf, NOTIFBUF, _("The user %s (%s) has added you to his/her friend list\n\nJournal address: %s"),
 			in->first.c_str(), in->second.c_str(), bd.c_str());
@@ -683,7 +564,7 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 
 	    for(il = friendof.begin(); il != friendof.end(); ) {
 		if(nfriendof.find(*il) == nfriendof.end()) {
-		    bd = (string) "http://" + conf->getourid(proto).server + "/users/" + *il;
+		    bd = getsiteurl() + "/users/" + *il;
 		    snprintf(buf, NOTIFBUF, _("The user %s has removed you from his/her friend list\n\nJournal address: %s"),
 			il->c_str(), bd.c_str());
 		    em.store(imnotification(self, buf));
@@ -708,30 +589,30 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 	    }
 	}
 
-    } else if(ie->second == reqDelFriend) {
+    } else if(type == reqDelFriend) {
 	if(params["success"] != "OK") {
 	    face.log(_("+ [lj] error deleting friend"));
 	} else {
 	    face.log(_("+ [lj] the user has been removed from your friend list"));
 	}
 
-    } else if(ie->second == reqAddFriend) {
+    } else if(type == reqAddFriend) {
 	if(params["success"] != "OK" || !atoi(params["friends_added"].c_str())) {
 	    face.log(_("+ [lj] couldn't add friend"));
 	} else {
 	    face.log(_("+ [lj] %s was added to friends"), params["friend_1_user"].c_str());
 	}
 
-    } else if(ie->second == reqLookup && sdest) {
-	if(ev->isDelivered() && !content.empty()) {
+    } else if(type == reqLookup && sdest) {
+	if(resp.ok() && !content.empty()) {
 	    imcontact ic(0, rss);
-	    ic.nickname = rev->getURL();
+	    ic.nickname = resp.url;
 	    c = new icqcontact(ic);
 
 	    c->setnick(lookfor + "@lj");
 	    c->setdispnick(c->getnick());
 	    c->excludefromlist();
-	    rsshook::parsedocument(rev, c);
+	    rsshook::parsedocument(resp, c);
 
 	    sdest->additem(conf->getcolor(cp_clist_rss), c, (string) " " + c->getnick());
 	    foundguys.push_back(c);
@@ -743,29 +624,16 @@ void ljhook::messageack_cb(MessageEvent *ev) {
 	sdest = 0;
 
     }
-
-    if(ie != sent.end()) sent.erase(ie);
-}
-
-void ljhook::logger_cb(LogEvent *ev) {
-    switch(ev->getType()) {
-	case LogEvent::PACKET:
-	case LogEvent::DIRECTPACKET:
-	    face.log(ev->getMessage());
-	    break;
-
-	default:
-	    face.log(ev->getMessage());
-	    break;
-    }
 }
 
 string ljhook::getfeedurl(const string &nick) const {
-    return (string) "http://" + conf->getourid(proto).server + "/users/" + nick + "/data/rss?auth=digest";
+    return getsiteurl() + "/users/" + nick + "/data/rss?auth=digest";
 }
 
-string ljhook::getoldfeedurl(const string &nick) const {
-    return (string) "http://" + conf->getourid(proto).server + "/users/" + nick + "/rss/";
+/* earlier versions stored these addresses */
+bool ljhook::isoldfeedurl(const string &url, const string &nick) const {
+    string base = (string) "http://" + conf->getourid(proto).server + "/users/" + nick;
+    return url == base + "/rss/" || url == base + "/data/rss?auth=digest";
 }
 
 #endif

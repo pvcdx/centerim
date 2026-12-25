@@ -149,7 +149,7 @@ namespace MSN
         this->writeBuffer = this->writeBuffer.substr(writtenLength);
     }
         
-    size_t Connection::write(std::string s, bool log) throw (std::runtime_error)
+    size_t Connection::write(std::string s, bool log)
     {
         if (! this->connected)
             this->writeBuffer.append(s);
@@ -180,7 +180,7 @@ namespace MSN
         return s.size();
     }
     
-    size_t Connection::write(std::ostringstream & ss, bool log) throw (std::runtime_error)
+    size_t Connection::write(std::ostringstream & ss, bool log)
     {
         std::string s = ss.str();
         size_t result = write(s, log);

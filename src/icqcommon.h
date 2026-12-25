@@ -15,6 +15,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <regex.h>
+#include <stdlib.h>
 
 #include <config.h>
 
@@ -79,6 +80,13 @@ using namespace std;
 string up(string s);
 string lo(string s);
 string stripspaces(string s);
+
+/* owner for strings that C code allocated with malloc() */
+struct cstring_free {
+    void operator()(char *p) const { free(p); }
+};
+
+typedef std::unique_ptr<char, cstring_free> cstring_ptr;
 
 /*! .. and defines.
  */

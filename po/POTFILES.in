@@ -1,6 +1,5 @@
 src/centerim.cc
 src/hooks/rsshook.cc
-src/hooks/HTTPClient.cc
 src/hooks/yahoohook.cc
 src/hooks/jabberhook.cc
 src/hooks/aimhook.cc
@@ -10,6 +9,7 @@ src/hooks/irchook.cc
 src/hooks/ljhook.cc
 src/hooks/msnhook.cc
 src/hooks/abstracthook.cc
+src/hooks/httpqueue.cc
 src/icqcontact.cc
 src/icqgroups.cc
 src/eventmanager.cc
@@ -34,7 +34,6 @@ src/imcontroller.h
 src/icqcommon.h
 src/hooks/ljhook.h
 src/hooks/rsshook.h
-src/hooks/HTTPClient.h
 src/hooks/yahoohook.h
 src/hooks/aimhook.h
 src/hooks/msnhook.h

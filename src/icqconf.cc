@@ -22,6 +22,8 @@
 *
 */
 
+#include <langinfo.h>
+#include <string.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <dirent.h>
@@ -124,7 +126,7 @@ icqconf::imserver icqconf::defservers[protocolname_size] = {
     { "irc.oftc.net", 6667, 0 },
     { "jabber.org", 5222, 5223 },
     { "", 0, 0 },
-    { "livejournal.com", 80, 0 },
+    { "livejournal.com", 443, 0 },
     { "appmsg.gadu-gadu.pl", 80 }
 };
 
@@ -1867,7 +1869,13 @@ const char *icqconf::getconvertfrom(protocolname pname) const {
 }
 
 const char *icqconf::getconvertto(protocolname pname) const {
-    if(pname != protocolname_size && !getcpconvert(pname)) return "iso-8859-1";
+    if(pname != protocolname_size && !getcpconvert(pname)) {
+	/* no conversion was set up, so use what the terminal understands */
+	const char *cs = nl_langinfo(CODESET);
+	if(!*cs || !strcmp(cs, "ANSI_X3.4-1968") || !strcmp(cs, "US-ASCII") || !strcmp(cs, "646"))
+	    return "iso-8859-1";
+	return cs;
+    }
     return tocharset.c_str();
 }
 

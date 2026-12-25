@@ -217,7 +217,7 @@ public:
          *
          *  @param  friendlyName  Maximum allowed length is 387 characters after URL-encoding.
          */
-        void setFriendlyName(std::string friendlyName) throw (std::runtime_error);
+        void setFriendlyName(std::string friendlyName);
         
         /** Add buddy named @a buddyName to the list named @a list.
          */
@@ -323,7 +323,7 @@ private:
         void handle_RMG(std::vector<std::string> & args);
         void handle_REG(std::vector<std::string> & args);
         
-        void callback_SyncData(std::vector<std::string> & args, int trid, void *data) throw (std::runtime_error);
+        void callback_SyncData(std::vector<std::string> & args, int trid, void *data);
         void callback_NegotiateCVR(std::vector<std::string> & args, int trid, void *data);
         void callback_TransferToSwitchboard(std::vector<std::string> & args, int trid, void *data);
         void callback_RequestUSR(std::vector<std::string> & args, int trid, void *data);

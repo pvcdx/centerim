@@ -68,9 +68,9 @@ namespace ICQ2000 {
    public:
     SocketClientException();
     SocketClientException(const std::string& text);
-    ~SocketClientException() throw() { }
+    ~SocketClientException() noexcept { }
 
-    const char* what() const throw();
+    const char* what() const noexcept;
   };
   
   class DisconnectedException : public SocketClientException {

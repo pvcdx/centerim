@@ -360,7 +360,7 @@ namespace MSN
         write(buf_);        
     }
     
-    void NotificationServerConnection::setFriendlyName(std::string friendlyName) throw (std::runtime_error)
+    void NotificationServerConnection::setFriendlyName(std::string friendlyName)
     {
         this->assertConnectionStateIsAtLeast(NS_CONNECTED);
         if (friendlyName.size() > 387)
@@ -668,7 +668,7 @@ public:
         }
     }
     
-    void NotificationServerConnection::callback_SyncData(std::vector<std::string> & args, int trid, void *data) throw (std::runtime_error)
+    void NotificationServerConnection::callback_SyncData(std::vector<std::string> & args, int trid, void *data)
     {
         this->assertConnectionStateIs(NS_SYNCHRONISING);
         ListSyncInfo *info = static_cast<ListSyncInfo *>(data);

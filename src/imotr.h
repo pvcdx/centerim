@@ -44,6 +44,7 @@ class imotr {
 
     void start_session(icqcontact *contact);
     void end_session(icqcontact *contact);
+    void abort_smp(ConnContext *context);
 
 
 	imotr();

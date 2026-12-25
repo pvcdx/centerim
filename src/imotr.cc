@@ -32,7 +32,7 @@ static OtrlPolicy policy_cb(void *opdata, ConnContext *context)
 #endif
     return OTRL_POLICY_DEFAULT;         // TODO: add user specific policies
     
-    return (OTRL_POLICY_ALLOW_V2 | OTRL_POLICY_REQUIRE_ENCRYPTION | OTRL_POLICY_SEND_WHITESPACE_TAG |
+    return (OTRL_POLICY_ALLOW_V2 | OTRL_POLICY_ALLOW_V3 | OTRL_POLICY_REQUIRE_ENCRYPTION | OTRL_POLICY_SEND_WHITESPACE_TAG |
             OTRL_POLICY_WHITESPACE_START_AKE | OTRL_POLICY_ERROR_START_AKE);
 }
 
@@ -101,72 +101,11 @@ static void inject_message_cb(void *opdata, const char *accountname, const char 
 }
 
 
-static void notify_cb(void *opdata, OtrlNotifyLevel level,
-    const char *accountname, const char *protocol, const char *username,
-    const char *title, const char *primary, const char *secondary)
-{   // Display a notification message for a particular accountname / protocol / username conversation.
-#ifdef OTRDEBUG
-    face.log("[OTR-DEBUG] notify_cb");
-#endif
-    string notify_level = "";
-    switch (level) 
-    {
-    case OTRL_NOTIFY_ERROR:     notify_level = _("Error");
-                                break;
-    case OTRL_NOTIFY_WARNING:   notify_level = _("Warning");
-                                break;
-    case OTRL_NOTIFY_INFO:      notify_level = _("Info");
-                                break;
-    }
-    face.log("[OTR] " + notify_level);
-    if (accountname)    face.log(_("      accountname: ") + string(accountname));
-    if (protocol)       face.log(_("      protocol:    ") + string(protocol));
-    if (username)       face.log(_("      username:    ") + string(username));
-    if (title)          face.log(_("      title:       ") + string(title));
-    if (primary)        face.log(_("      primary:     ") + string(primary));
-    if (secondary)      face.log(_("      secondary:   ") + string(secondary));
-}
-
-
-static int display_otr_message_cb(void *opdata, const char *accountname,
-    const char *protocol, const char *username, const char *msg)
-{   /* Display an OTR control message for a particular accountname /
-     * protocol / username conversation.  Return 0 if you are able to
-     * successfully display it.  If you return non-0 (or if this
-     * function is NULL), the control message will be displayed inline,
-     * as a received message, or else by using the above notify()
-     * callback. */
-#ifdef OTRDEBUG
-    face.log("[OTR-DEBUG] display_otr_message_cb(...) - returning -1");
-#endif
-    return -1;
-}
-
-
 static void update_context_list_cb(void *opdata)
 {   /* When the list of ConnContexts changes (including a change in
      * state), this is called so the UI can be updated. */
 #ifdef OTRDEBUG
     face.log("[OTR-DEBUG] update_context_list_cb(...)");
-#endif
-}
-
-
-static const char *protocol_name_cb(void *opdata, const char *protocol)
-{   /* Return a newly-allocated string containing a human-friendly name
-     * for the given protocol id */
-#ifdef OTRDEBUG
-    face.log("[OTR-DEBUG] protocol_name_cb(...) - returning NULL");
-#endif
-    return NULL;
-}
-
-
-static void protocol_name_free_cb(void *opdata, const char *protocol_name)
-{   // Deallocate a string allocated by protocol_name
-    // Do nothing, since we didn't actually allocate any memory in protocol_name_cb.
-#ifdef OTRDEBUG
-    face.log("[OTR-DEBUG] protocol_name_free_cb");
 #endif
 }
 
@@ -224,37 +163,117 @@ static void still_secure_cb(void *opdata, ConnContext *context, int is_reply)
 }
 
 
-static void log_message_cb(void *opdata, const char *message)
-{   // Log a message.  The passed message will end in "\n".
-#ifdef OTRDEBUG
-    face.log("[OTR-DEBUG] log_message_cb(..., " + string(message) + ")");
-#endif
-    face.log(_("[OTR] Log: ") + string(message));
+static int max_message_size_cb(void *opdata, ConnContext *context)
+{   // XMPP servers accept far more than OTR produces, no need to fragment
+    return 0;
 }
 
 
-static OtrlMessageAppOps ui_ops = 
+static const char *otr_error_message_cb(void *opdata, ConnContext *context, OtrlErrorCode err_code)
+{   // The text is sent to the other side
+    switch (err_code)
+    {
+    case OTRL_ERRCODE_ENCRYPTION_ERROR:
+        return strdup("Error occurred encrypting message.");
+    case OTRL_ERRCODE_MSG_NOT_IN_PRIVATE:
+        return strdup("You sent encrypted data, which wasn't expected.");
+    case OTRL_ERRCODE_MSG_UNREADABLE:
+        return strdup("You transmitted an unreadable encrypted message.");
+    case OTRL_ERRCODE_MSG_MALFORMED:
+        return strdup("You transmitted a malformed data message.");
+    default:
+        return strdup("OTR error.");
+    }
+}
+
+
+static void otr_error_message_free_cb(void *opdata, const char *err_msg)
 {
-    policy_cb,
-    create_privkey_cb,
-    is_logged_in_cb,
-    inject_message_cb,
-    notify_cb,
-    display_otr_message_cb,
-    update_context_list_cb,
-    protocol_name_cb,
-    protocol_name_free_cb,
-    confirm_fingerprint_cb,
-    write_fingerprints_cb,
-    gone_secure_cb,
-    gone_insecure_cb,
-    still_secure_cb,
-    log_message_cb
-};
+    free((void *) err_msg);
+}
 
 
+static void handle_smp_event_cb(void *opdata, OtrlSMPEvent smp_event, ConnContext *context,
+    unsigned short progress_percent, char *question)
+{   /* There is no user interface for the socialist millionaires' protocol,
+     * so requests are politely refused. */
+    if (smp_event == OTRL_SMPEVENT_ASK_FOR_SECRET || smp_event == OTRL_SMPEVENT_ASK_FOR_ANSWER)
+    {
+        face.log(_("[OTR] The other side wants to verify you with a secret, which is not supported"));
+        otr.abort_smp(context);
+    }
+}
 
 
+static void handle_msg_event_cb(void *opdata, OtrlMessageEvent msg_event, ConnContext *context,
+    const char *message, gcry_error_t err)
+{
+    string who = context && context->username ? string(" (") + context->username + ")" : "";
+
+    switch (msg_event)
+    {
+    case OTRL_MSGEVENT_ENCRYPTION_REQUIRED:
+        face.log(_("[OTR] Encryption is required, the message was not sent") + who);
+        break;
+    case OTRL_MSGEVENT_ENCRYPTION_ERROR:
+        face.log(_("[OTR] Error while encrypting, the message was not sent") + who);
+        break;
+    case OTRL_MSGEVENT_CONNECTION_ENDED:
+        face.log(_("[OTR] The other side ended the secure session, the message was not sent") + who);
+        break;
+    case OTRL_MSGEVENT_SETUP_ERROR:
+        face.log(_("[OTR] Error setting up the secure session: ") + string(gcry_strerror(err)) + who);
+        break;
+    case OTRL_MSGEVENT_RCVDMSG_NOT_IN_PRIVATE:
+        face.log(_("[OTR] Received an encrypted message outside a secure session, it cannot be read") + who);
+        break;
+    case OTRL_MSGEVENT_RCVDMSG_UNREADABLE:
+    case OTRL_MSGEVENT_RCVDMSG_MALFORMED:
+        face.log(_("[OTR] Received an unreadable encrypted message") + who);
+        break;
+    case OTRL_MSGEVENT_RCVDMSG_GENERAL_ERR:
+        face.log(_("[OTR] Error reported by the other side: ") + string(message ? message : "") + who);
+        break;
+    case OTRL_MSGEVENT_RCVDMSG_UNENCRYPTED:
+        face.log(_("[OTR] Warning: the following message was NOT encrypted: ") + string(message ? message : "") + who);
+        break;
+    default:
+        break;
+    }
+}
+
+
+static OtrlMessageAppOps make_ui_ops()
+{
+    OtrlMessageAppOps ops;
+    memset(&ops, 0, sizeof(ops));
+
+    ops.policy = policy_cb;
+    ops.create_privkey = create_privkey_cb;
+    ops.is_logged_in = is_logged_in_cb;
+    ops.inject_message = inject_message_cb;
+    ops.update_context_list = update_context_list_cb;
+    ops.new_fingerprint = confirm_fingerprint_cb;
+    ops.write_fingerprints = write_fingerprints_cb;
+    ops.gone_secure = gone_secure_cb;
+    ops.gone_insecure = gone_insecure_cb;
+    ops.still_secure = still_secure_cb;
+    ops.max_message_size = max_message_size_cb;
+    ops.otr_error_message = otr_error_message_cb;
+    ops.otr_error_message_free = otr_error_message_free_cb;
+    ops.handle_smp_event = handle_smp_event_cb;
+    ops.handle_msg_event = handle_msg_event_cb;
+
+    return ops;
+}
+
+static OtrlMessageAppOps ui_ops = make_ui_ops();
+
+
+void imotr::abort_smp(ConnContext *context)
+{
+    otrl_message_abort_smp(userstate, &ui_ops, NULL, context);
+}
 
 
 void imotr::init()
@@ -306,8 +325,9 @@ bool imotr::send_message(const protocolname pname, const string &recipient, stri
 #endif 
     if (otrl_proto_message_type(text.c_str()) == OTRL_MSGTYPE_NOTOTR)
     {
-        err = otrl_message_sending(userstate, &ui_ops, NULL, accountname.c_str(), protocolname.c_str(), 
-                                   recipient.c_str(), text.c_str(), NULL, &newmessage, NULL, NULL);
+        err = otrl_message_sending(userstate, &ui_ops, NULL, accountname.c_str(), protocolname.c_str(),
+                                   recipient.c_str(), OTRL_INSTAG_BEST, text.c_str(), NULL, &newmessage,
+                                   OTRL_FRAGMENT_SEND_SKIP, NULL, NULL, NULL);
     }
     if (err)
     {
@@ -351,7 +371,7 @@ bool imotr::receive_message(const protocolname pname, const string &from, string
 #endif
 
     ignore_message = otrl_message_receiving(userstate, &ui_ops, NULL, accountname.c_str(), protocolname.c_str(), 
-                                            sendername.c_str(), text.c_str(), &newmessage, NULL, NULL, NULL);
+                                            sendername.c_str(), text.c_str(), &newmessage, NULL, NULL, NULL, NULL);
     
     if (ignore_message == 1) return false;
     if (newmessage == NULL) return true;
@@ -384,7 +404,7 @@ void imotr::start_session(icqcontact *contact)
     string username      =  contact->getdesc().nickname;
     
     face.log(_("[OTR] Trying to start a secure session with \"") + username +"\"...");
-    inject_message_cb(NULL, accountname.c_str(), protocolname.c_str(), username.c_str(), "?OTRv2?");
+    inject_message_cb(NULL, accountname.c_str(), protocolname.c_str(), username.c_str(), "?OTRv23?");
 }
 
 void imotr::end_session(icqcontact *contact)
@@ -403,7 +423,7 @@ void imotr::end_session(icqcontact *contact)
     string username      =  contact->getdesc().nickname;
      
     face.log(_("[OTR] Ending secure session with \"") + username +"\"...");
-    otrl_message_disconnect(userstate, &ui_ops, NULL, accountname.c_str(), protocolname.c_str(), username.c_str());
+    otrl_message_disconnect_all_instances(userstate, &ui_ops, NULL, accountname.c_str(), protocolname.c_str(), username.c_str());
 }
 
 
@@ -417,7 +437,7 @@ int imotr::yesno(const char *question)
     }
     if (face.getlastinputkey() == KEY_ESC) return -1;
     if (tmp == _("yes")) return 1;
-    if (tmp == _("no"))  return 0;
+    return 0;
 }
 
 
@@ -464,10 +484,10 @@ void imotr::dialog()
     {
         string accountname = privkey->accountname;
         string protocol    = privkey->protocol;
-        char hash[45];
+        char hash[OTRL_PRIVKEY_FPRINT_HUMAN_LEN];
         if (!otrl_privkey_fingerprint(userstate, hash, accountname.c_str(), protocol.c_str()))
         {
-            strncpy(hash, _("Error calculating Fingerprint"), 45);
+            snprintf(hash, sizeof(hash), "%s", _("Error calculating Fingerprint"));
         }
         n = t.addnode(node, 0, 0,   (_(" Account: ") + accountname + " ").c_str());
         t.addleaff(n, 0, 0, (_(" Protocol:    ") + protocol    + " ").c_str());
@@ -481,7 +501,7 @@ void imotr::dialog()
     node  = t.addnode(0, 0, 0, _(" Public keys "));
     for (ConnContext *context = userstate->context_root; context != NULL; context = context->next)
     {
-        char hash[45];
+        char hash[OTRL_PRIVKEY_FPRINT_HUMAN_LEN];
         string username    = context->username;
         string accountname = context->accountname;
         string protocol    = context->protocol;
@@ -573,8 +593,8 @@ string imotr::get_msg_state(const protocolname pname, const string user)
     string accountname   = conf->getourid(pname).nickname + "@" + conf->getourid(pname).server;
     string protocolname  = "jabber";
      
-    context = otrl_context_find(userstate, user.c_str(), accountname.c_str(), protocolname.c_str(), 
-                                0, NULL, NULL, NULL);
+    context = otrl_context_find(userstate, user.c_str(), accountname.c_str(), protocolname.c_str(),
+                                OTRL_INSTAG_BEST, 0, NULL, NULL, NULL);
     if (!context)
     {
         return _("No OTR");
@@ -600,8 +620,8 @@ string imotr::is_verified(const protocolname pname, const string user)
     string accountname   = conf->getourid(pname).nickname + "@" + conf->getourid(pname).server;
     string protocolname  = "jabber";
     
-    context = otrl_context_find(userstate, user.c_str(), accountname.c_str(), protocolname.c_str(), 
-                                0, NULL, NULL, NULL);
+    context = otrl_context_find(userstate, user.c_str(), accountname.c_str(), protocolname.c_str(),
+                                OTRL_INSTAG_BEST, 0, NULL, NULL, NULL);
     if (context == NULL)
     {
         return _("No OTR");
@@ -610,7 +630,7 @@ string imotr::is_verified(const protocolname pname, const string user)
     {
         return _("No Encryption");
     }
-    if (string(context->active_fingerprint->trust) == "yes")
+    if (context->active_fingerprint->trust && string(context->active_fingerprint->trust) == "yes")
     {
         return _("Verified");
     }
