@@ -320,7 +320,7 @@ manager. Compare it with the one of your server:
 
     openssl x509 -in server.crt -noout -fingerprint -sha256
 
-If it is right, set "Trust this certificate" to yes. From then on this one
+(the colons don't matter). If it is right, set "Trust this certificate" to yes. From then on this one
 certificate is accepted, but no other.
 
   "Allow no encryption" is for servers without TLS, e.g. on your own

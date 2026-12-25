@@ -317,7 +317,7 @@ vector<accountparam> jabberhook::getaccountparams() const {
     vector<accountparam> r;
 
     if(!acc.additional["certseen"].empty()) {
-	r.push_back(accountparam("certseen", _("Rejected certificate")));
+	r.push_back(accountparam("certseen", _("Certificate")));
 	r.push_back(accountparam("certtrust", _("Trust this certificate (yes/no)")));
     }
 
