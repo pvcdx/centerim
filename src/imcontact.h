@@ -14,6 +14,10 @@ enum protocolname {
     livejournal,
     gadu,
     infocard,
+    matrix,
+    mastodon,
+    telegram,
+    signalim,
 
     protocolname_size
 };

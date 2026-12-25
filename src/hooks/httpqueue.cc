@@ -37,6 +37,7 @@
 struct transfer {
     httprequest req;
     httpresponse resp;
+    std::function<void()> task;     /* used instead of a request by post() */
     unsigned long generation;
     CURL *easy;
     struct curl_slist *headers;
@@ -195,10 +196,11 @@ void httpqueue::worker::prepare(transfer &t) {
 }
 
 void httpqueue::worker::finish(const transferptr &t) {
-    curl_easy_cleanup(t->easy);
+    if(t->easy) curl_easy_cleanup(t->easy);
     t->easy = 0;
 
     std::lock_guard<std::mutex> guard(lock);
+    if(t->task) t->generation = generation; else
     if(t->generation != generation) return;
 
     finished.push_back(t);
@@ -290,7 +292,7 @@ void httpqueue::submit(const httprequest &r) {
     if(!conf->getbindhost().empty())
 	t->bindhost = "host!" + conf->getbindhost();
 
-    if(!w) w.reset(new worker);
+    start();
 
     {
 	std::lock_guard<std::mutex> guard(w->lock);
@@ -299,6 +301,16 @@ void httpqueue::submit(const httprequest &r) {
     }
 
     w->wakeup();
+}
+
+void httpqueue::start() {
+    if(!w) w.reset(new worker);
+}
+
+void httpqueue::post(const std::function<void()> &task) {
+    transferptr t(new transfer);
+    t->task = task;
+    w->finish(t);
 }
 
 void httpqueue::cancelall() {
@@ -336,6 +348,7 @@ void httpqueue::process() {
 	    self->finished.pop_front();
 	}
 
+	if(t->task) t->task(); else
 	if(t->req.done) t->req.done(t->resp);
     }
 }

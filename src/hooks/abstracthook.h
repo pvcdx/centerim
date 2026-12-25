@@ -34,7 +34,8 @@ struct hookcapab {
 	groupchatservices,
 	nochat,
 	acknowledgements,
-	pgp
+	pgp,
+	nopassword
     };
 };
 
@@ -44,6 +45,16 @@ struct servicetype {
 	registration,
 	groupchat
     };
+};
+
+/* a protocol specific setting in the account manager, kept among the
+ * additional parameters of the account */
+struct accountparam {
+    string key, label;
+    bool secret;
+
+    accountparam(const string &akey, const string &alabel, bool asecret = false)
+	: key(akey), label(alabel), secret(asecret) {}
 };
 
 class abstracthook {
@@ -115,6 +126,15 @@ class abstracthook {
 	virtual bool logged() const;
 	virtual bool isconnecting() const;
 	virtual bool enabled() const;
+
+	/* logging in goes on once the user has entered something, so the
+	 * connection must be left alone */
+	virtual bool waitinguser() const;
+
+	/* called once before the program exits */
+	virtual void shutdown();
+
+	virtual vector<accountparam> getaccountparams() const;
 
 	virtual bool send(const imevent &ev);
 

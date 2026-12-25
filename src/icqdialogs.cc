@@ -446,7 +446,7 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
 	    }
 	}
 
-	finished = !db.open(n, b, (void **) &i);
+	finished = !db.open(n, b, &i);
 
 	if(subj != fsuser)
 	    b += 2;
@@ -761,7 +761,7 @@ bool icqface::updatedetails(icqcontact *c, protocolname upname) {
 
     while(!finished) {
 	gendetails(db.gettree(), c);
-	finished = !db.open(n, b, (void **) &citem);
+	finished = !db.open(n, b, &citem);
 	if(finished) continue;
 
 	bi = c->getbasicinfo();
@@ -1727,7 +1727,7 @@ int icqface::groupmanager(const string &text, bool sel) {
 	    if(n == b) t.setcur(id);
 	}
 
-	fin = !db.open(n, b, (void **) &n);
+	fin = !db.open(n, b, &n);
 
 	if(!fin)
 	switch(b) {
@@ -1887,7 +1887,7 @@ void icqface::transfermonitor() {
 	    t.addleaff(cid, 0, it-transfers.begin(), " %s ", fitem.c_str());
 	}
 
-	fin = !db.open(np, b, (void **) &n);
+	fin = !db.open(np, b, &n);
 
 	if(!fin && !db.gettree()->menu.getaborted()) {
 	    it = transfers.end();
@@ -2073,7 +2073,7 @@ bool icqface::setljparams(imxmlevent *ev) {
 	t.addleaff(i, 0, 32, _(" Disallow comments : %s "), stryesno(ev->getfield("nocomments") == "1"));
 	t.addleaff(i, 0, 33, _(" Backdated entry : %s "), stryesno(ev->getfield("backdated") == "1"));
 
-	fin = !db.open(n, b, (void **) &n);
+	fin = !db.open(n, b, &n);
 
 	if(!fin) {
 	    if(b == 0) {

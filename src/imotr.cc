@@ -531,7 +531,7 @@ void imotr::dialog()
 
 
 
-	fin = !db.open(n, b, (void **) &citem) || (b == 1);
+	fin = !db.open(n, b, &citem) || (b == 1);
 
 	if(!fin && citem) 
     {

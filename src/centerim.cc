@@ -109,6 +109,9 @@ void centerim::exec() {
 
 	if(checkpasswords()) {
 	    mainloop();
+
+	    for(protocolname pname = icq; pname != protocolname_size; pname++)
+		gethook(pname).shutdown();
 	}
 
 	lst.save();
@@ -1535,7 +1538,11 @@ void centerim::exectimers() {
 		*
 		*/
 
-		if(!hook.logged()) {
+		if(hook.waitinguser()) {
+		    reconnect[pname] = reconnectInfo();
+		    reconnect[pname].timer = timer_current;
+
+		} else if(!hook.logged()) {
 		    reconnect[pname].timer = timer_current;
 
 		    if(reconnect[pname].period < 180)

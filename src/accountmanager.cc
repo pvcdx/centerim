@@ -114,6 +114,7 @@ void accountmanager::exec() {
 			break;
 		}
 
+		if(!capab.count(hookcapab::nopassword))
 		t.addleaff(n, 0, citem+5, capab.count(hookcapab::optionalpassword) ?
 		    _(" Password (optional) : %s ") : _(" Password : %s "),
 		    string(a.password.size(), '*').c_str());
@@ -134,6 +135,16 @@ void accountmanager::exec() {
 			t.addleaff(n, 0, citem+12, _(" NickServ password (optional) : %s "),
 			    string(a.additional["nickpass"].size(), '*').c_str());
 			break;
+		}
+
+		if(!a.empty()) {
+		    vector<accountparam> params = gethook(pname).getaccountparams();
+
+		    for(i = 0; i < params.size(); i++) {
+			const string &val = a.additional[params[i].key];
+			t.addleaff(n, 0, citem+30+i, " %s : %s ", params[i].label.c_str(),
+			    params[i].secret ? string(val.size(), '*').c_str() : val.c_str());
+		    }
 		}
 
 		if(!a.empty())
@@ -184,7 +195,7 @@ void accountmanager::exec() {
 	    }
 	}
 
-	fin = !db.open(n, b, (void **) &citem) || (b == 1);
+	fin = !db.open(n, b, &citem) || (b == 1);
 
 	if(!fin && citem) {
 	    action = citem-(citem/100)*100;
@@ -317,6 +328,18 @@ void accountmanager::exec() {
 			conf->setextstatus(a.pname, tmp, conf->getstatus(pname));
 		    }
 		    break;
+	    }
+
+	    if(action >= 30) {
+		vector<accountparam> params = hook.getaccountparams();
+
+		if(action-30 < params.size()) {
+		    const accountparam &p = params[action-30];
+
+		    tmp = face.inputstr(spname + " " + p.label + ": ", a.additional[p.key], p.secret ? '*' : 0);
+		    if(face.getlastinputkey() != KEY_ESC)
+			a.additional[p.key] = leadcut(trailcut(tmp));
+		}
 	    }
 
 	    if(action != 7) {

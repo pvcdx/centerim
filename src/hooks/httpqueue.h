@@ -64,6 +64,11 @@ class httpqueue {
 
 	void submit(const httprequest &r);
 
+	/* have a function called on the main thread as soon as it is idle.
+	 * may be used from any thread, but only after start() */
+	void post(const std::function<void()> &task);
+	void start();
+
 	/* drops every request. their callbacks will not be called */
 	void cancelall();
 

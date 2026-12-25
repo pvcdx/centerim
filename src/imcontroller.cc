@@ -93,7 +93,7 @@ bool imcontroller::regdialog(protocolname pname) {
 	    t.addleaff(i, 0, 8, _(" Server to use : %s "), rserver.c_str());
 	}
 
-	finished = !db.open(n, b, (void **) &i);
+	finished = !db.open(n, b, &i);
 
 	if(!finished)
 	switch(b) {

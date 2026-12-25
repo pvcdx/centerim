@@ -70,6 +70,7 @@ icqconf::icqconf() : showopenedchats(false), quote(false), dropauthreq(false),
     fsortmode = sort_by_status_and_activity;
 
     autoaway = autona = 0;
+    leftpanelwidth = logpanelheight = chatpanelheight = 0;
 
     hideoffline = antispam = makelog = askaway = logtimestamps =
 	logonline = emacs = proxyssl = proxyconnect = notitles =
@@ -127,7 +128,12 @@ icqconf::imserver icqconf::defservers[protocolname_size] = {
     { "jabber.org", 5222, 5223 },
     { "", 0, 0 },
     { "livejournal.com", 443, 0 },
-    { "appmsg.gadu-gadu.pl", 80 }
+    { "appmsg.gadu-gadu.pl", 80, 443 },
+    { "", 0, 0 },
+    { "matrix.org", 443, 443 },
+    { "mastodon.social", 443, 443 },
+    { "", 0, 0 },
+    { "", 0, 0 }
 };
 
 void icqconf::setourid(const imaccount &im) {
@@ -166,6 +172,8 @@ void icqconf::setourid(const imaccount &im) {
 #endif
 		break;
 
+	    case matrix:
+	    case mastodon:
 	    case yahoo:
 		if (i->additional.find("ssl") == i->additional.end())
 		    i->additional["ssl"] = "1";
@@ -623,7 +631,7 @@ void icqconf::loadmainconfig() {
 	    } else {
 		for(pname = icq; pname != protocolname_size; pname++) {
 		    buf = getprotocolname(pname);
-		    if(param.substr(0, buf.size()) == buf) {
+		    if(param.substr(0, buf.size()+1) == buf + "_") {
 			im = getourid(pname);
 			im.read(rbuf);
 			setourid(im);
@@ -795,6 +803,10 @@ void icqconf::loadcolors() {
 	    schemer.push(cp_clist_rss, "clist_rss    white/transparent   bold");
 	    schemer.push(cp_clist_lj, "clist_lj    cyan/transparent   bold");
 	    schemer.push(cp_clist_gadu, "clist_gg    blue/transparent   bold");
+	    schemer.push(cp_clist_matrix, "clist_matrix    green/transparent   bold");
+	    schemer.push(cp_clist_mastodon, "clist_mastodon    magenta/transparent   bold");
+	    schemer.push(cp_clist_telegram, "clist_telegram    cyan/transparent   bold");
+	    schemer.push(cp_clist_signal, "clist_signal    blue/transparent   bold");
 	    schemer.push(cp_clist_online, "clist_online   green/transparent   bold");
 	    schemer.push(cp_clist_offline, "clist_offline   red/transparent   bold");
 	    schemer.push(cp_clist_away, "clist_away   yellow/transparent   bold");
@@ -830,6 +842,10 @@ void icqconf::loadcolors() {
 	    schemer.push(cp_clist_rss, "clist_rss    white/blue   bold");
 	    schemer.push(cp_clist_lj, "clist_lj    cyan/blue   bold");
 	    schemer.push(cp_clist_gadu, "clist_gg    blue/blue   bold");
+	    schemer.push(cp_clist_matrix, "clist_matrix    green/blue   bold");
+	    schemer.push(cp_clist_mastodon, "clist_mastodon    magenta/blue   bold");
+	    schemer.push(cp_clist_telegram, "clist_telegram    cyan/blue   bold");
+	    schemer.push(cp_clist_signal, "clist_signal    white/blue");
 	    schemer.push(cp_clist_online, "clist_online   green/transparent   bold");
 	    schemer.push(cp_clist_offline, "clist_offline   red/transparent   bold");
 	    schemer.push(cp_clist_away, "clist_away   yellow/transparent   bold");
@@ -1345,7 +1361,8 @@ string icqconf::execaction(const string &name, const string &param) {
 
 string icqconf::getprotocolname(protocolname pname) const {
     static const string ptextnames[protocolname_size] = {
-	"icq", "yahoo", "msn", "aim", "irc", "jab", "rss", "lj", "gg", "infocard"
+	"icq", "yahoo", "msn", "aim", "irc", "jab", "rss", "lj", "gg", "infocard",
+	"matrix", "mastodon", "telegram", "signal"
     };
 
     return ptextnames[pname];
@@ -1362,6 +1379,10 @@ protocolname icqconf::getprotocolbyletter(char letter) const {
 	case 'r': return rss;
 	case 'l': return livejournal;
 	case 'g': return gadu;
+	case 'x': return matrix;
+	case 'd': return mastodon;
+	case 't': return telegram;
+	case 's': return signalim;
 	case '0':
 	case '1':
 	case '2':
@@ -1379,7 +1400,7 @@ protocolname icqconf::getprotocolbyletter(char letter) const {
 
 string icqconf::getprotocolprefix(protocolname pname) const {
     static const string pprefixes[protocolname_size] = {
-	"", "y", "m", "a", "i", "j", "r", "l", "g", "n"
+	"", "y", "m", "a", "i", "j", "r", "l", "g", "n", "x", "d", "t", "s"
     };
 
     return pprefixes[pname];
@@ -1427,6 +1448,10 @@ int icqconf::getprotcolor(protocolname pname) const {
 	case rss : return getcolor(cp_clist_rss);
 	case livejournal : return getcolor(cp_clist_lj);
 	case gadu : return getcolor(cp_clist_gadu);
+	case matrix : return getcolor(cp_clist_matrix);
+	case mastodon : return getcolor(cp_clist_mastodon);
+	case telegram : return getcolor(cp_clist_telegram);
+	case signalim : return getcolor(cp_clist_signal);
 	default : return getcolor(cp_main_text);
     }
 }
@@ -1694,7 +1719,7 @@ void icqconf::usage() const {
     cout << endl << _("Events sending options:") << endl;
     cout << _("  -s, --send <event type>  event type; can be msg, sms or url") << endl;
     cout << _("  -S, --status <status>    change the current IM status. Status; o, _, a, d, n, c, f, i") << endl;
-    cout << _("  -p, --proto <protocol>   protocol type; can be icq, yahoo, msn, aim, irc, jab, rss, lj, gg or infocard") << endl;
+    cout << _("  -p, --proto <protocol>   protocol type; can be icq, yahoo, msn, aim, irc, jab, rss, lj, gg, matrix, mastodon, telegram, signal or infocard") << endl;
 
     cout << _("  -t, --to <destination>   destination UIN or nick (depends on protocol)") << endl;
     cout << _("  -n, --number <phone#>    mobile number to send an event to (sms only)") << endl;

@@ -118,7 +118,11 @@ am_libhooks_a_OBJECTS = libhooks_a-abstracthook.$(OBJEXT) \
 	libhooks_a-jabberhook.$(OBJEXT) libhooks_a-irchook.$(OBJEXT) \
 	libhooks_a-gaduhook.$(OBJEXT) libhooks_a-icqhook.$(OBJEXT) \
 	libhooks_a-yahoohook.$(OBJEXT) libhooks_a-aimhook.$(OBJEXT) \
-	libhooks_a-msnhook.$(OBJEXT) libhooks_a-httpqueue.$(OBJEXT)
+	libhooks_a-msnhook.$(OBJEXT) libhooks_a-httpqueue.$(OBJEXT) \
+	libhooks_a-nethook.$(OBJEXT) libhooks_a-matrixhook.$(OBJEXT) \
+	libhooks_a-mastodonhook.$(OBJEXT) \
+	libhooks_a-telegramhook.$(OBJEXT) \
+	libhooks_a-signalhook.$(OBJEXT)
 libhooks_a_OBJECTS = $(am_libhooks_a_OBJECTS)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -143,8 +147,13 @@ am__depfiles_remade = ./$(DEPDIR)/libhooks_a-abstracthook.Po \
 	./$(DEPDIR)/libhooks_a-irchook.Po \
 	./$(DEPDIR)/libhooks_a-jabberhook.Po \
 	./$(DEPDIR)/libhooks_a-ljhook.Po \
+	./$(DEPDIR)/libhooks_a-mastodonhook.Po \
+	./$(DEPDIR)/libhooks_a-matrixhook.Po \
 	./$(DEPDIR)/libhooks_a-msnhook.Po \
+	./$(DEPDIR)/libhooks_a-nethook.Po \
 	./$(DEPDIR)/libhooks_a-rsshook.Po \
+	./$(DEPDIR)/libhooks_a-signalhook.Po \
+	./$(DEPDIR)/libhooks_a-telegramhook.Po \
 	./$(DEPDIR)/libhooks_a-yahoohook.Po
 am__mv = mv -f
 AM_V_lt = $(am__v_lt_@AM_V@)
@@ -347,10 +356,12 @@ AM_CXXFLAGS = -Wno-write-strings
 libhooks_a_CPPFLAGS = -I$(top_srcdir)/src -I$(top_srcdir)/src/hooks -I$(top_srcdir)/connwrap -I$(top_srcdir)/firetalk -I$(top_srcdir)/kkconsui -I$(top_srcdir)/kkconsui/include -I$(top_srcdir)/kkstrtext -I$(top_srcdir)/kksystr -I$(top_srcdir)/kksystr/include -I$(top_srcdir)/libicq2000 -I$(top_srcdir)/libicq2000/libicq2000 -I$(top_srcdir)/libjabber -I$(top_srcdir)/libmsn -I$(top_srcdir)/libyahoo2
 noinst_LIBRARIES = libhooks.a
 libhooks_a_SOURCES = abstracthook.cc rsshook.cc ljhook.cc jabberhook.cc irchook.cc \
-	gaduhook.cc icqhook.cc yahoohook.cc aimhook.cc msnhook.cc httpqueue.cc
+	gaduhook.cc icqhook.cc yahoohook.cc aimhook.cc msnhook.cc httpqueue.cc \
+	nethook.cc matrixhook.cc mastodonhook.cc telegramhook.cc signalhook.cc
 
 noinst_HEADERS = abstracthook.h rsshook.h ljhook.h jabberhook.h irchook.h \
-	gaduhook.h icqhook.h yahoohook.h aimhook.h msnhook.h httpqueue.h
+	gaduhook.h icqhook.h yahoohook.h aimhook.h msnhook.h httpqueue.h \
+	nethook.h matrixhook.h mastodonhook.h telegramhook.h signalhook.h
 
 all: all-am
 
@@ -408,8 +419,13 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-irchook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-jabberhook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-ljhook.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-mastodonhook.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-matrixhook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-msnhook.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-nethook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-rsshook.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-signalhook.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-telegramhook.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libhooks_a-yahoohook.Po@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
@@ -588,6 +604,76 @@ libhooks_a-httpqueue.obj: httpqueue.cc
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-httpqueue.obj `if test -f 'httpqueue.cc'; then $(CYGPATH_W) 'httpqueue.cc'; else $(CYGPATH_W) '$(srcdir)/httpqueue.cc'; fi`
 
+libhooks_a-nethook.o: nethook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-nethook.o -MD -MP -MF $(DEPDIR)/libhooks_a-nethook.Tpo -c -o libhooks_a-nethook.o `test -f 'nethook.cc' || echo '$(srcdir)/'`nethook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-nethook.Tpo $(DEPDIR)/libhooks_a-nethook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='nethook.cc' object='libhooks_a-nethook.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-nethook.o `test -f 'nethook.cc' || echo '$(srcdir)/'`nethook.cc
+
+libhooks_a-nethook.obj: nethook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-nethook.obj -MD -MP -MF $(DEPDIR)/libhooks_a-nethook.Tpo -c -o libhooks_a-nethook.obj `if test -f 'nethook.cc'; then $(CYGPATH_W) 'nethook.cc'; else $(CYGPATH_W) '$(srcdir)/nethook.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-nethook.Tpo $(DEPDIR)/libhooks_a-nethook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='nethook.cc' object='libhooks_a-nethook.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-nethook.obj `if test -f 'nethook.cc'; then $(CYGPATH_W) 'nethook.cc'; else $(CYGPATH_W) '$(srcdir)/nethook.cc'; fi`
+
+libhooks_a-matrixhook.o: matrixhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-matrixhook.o -MD -MP -MF $(DEPDIR)/libhooks_a-matrixhook.Tpo -c -o libhooks_a-matrixhook.o `test -f 'matrixhook.cc' || echo '$(srcdir)/'`matrixhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-matrixhook.Tpo $(DEPDIR)/libhooks_a-matrixhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='matrixhook.cc' object='libhooks_a-matrixhook.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-matrixhook.o `test -f 'matrixhook.cc' || echo '$(srcdir)/'`matrixhook.cc
+
+libhooks_a-matrixhook.obj: matrixhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-matrixhook.obj -MD -MP -MF $(DEPDIR)/libhooks_a-matrixhook.Tpo -c -o libhooks_a-matrixhook.obj `if test -f 'matrixhook.cc'; then $(CYGPATH_W) 'matrixhook.cc'; else $(CYGPATH_W) '$(srcdir)/matrixhook.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-matrixhook.Tpo $(DEPDIR)/libhooks_a-matrixhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='matrixhook.cc' object='libhooks_a-matrixhook.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-matrixhook.obj `if test -f 'matrixhook.cc'; then $(CYGPATH_W) 'matrixhook.cc'; else $(CYGPATH_W) '$(srcdir)/matrixhook.cc'; fi`
+
+libhooks_a-mastodonhook.o: mastodonhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-mastodonhook.o -MD -MP -MF $(DEPDIR)/libhooks_a-mastodonhook.Tpo -c -o libhooks_a-mastodonhook.o `test -f 'mastodonhook.cc' || echo '$(srcdir)/'`mastodonhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-mastodonhook.Tpo $(DEPDIR)/libhooks_a-mastodonhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='mastodonhook.cc' object='libhooks_a-mastodonhook.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-mastodonhook.o `test -f 'mastodonhook.cc' || echo '$(srcdir)/'`mastodonhook.cc
+
+libhooks_a-mastodonhook.obj: mastodonhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-mastodonhook.obj -MD -MP -MF $(DEPDIR)/libhooks_a-mastodonhook.Tpo -c -o libhooks_a-mastodonhook.obj `if test -f 'mastodonhook.cc'; then $(CYGPATH_W) 'mastodonhook.cc'; else $(CYGPATH_W) '$(srcdir)/mastodonhook.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-mastodonhook.Tpo $(DEPDIR)/libhooks_a-mastodonhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='mastodonhook.cc' object='libhooks_a-mastodonhook.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-mastodonhook.obj `if test -f 'mastodonhook.cc'; then $(CYGPATH_W) 'mastodonhook.cc'; else $(CYGPATH_W) '$(srcdir)/mastodonhook.cc'; fi`
+
+libhooks_a-telegramhook.o: telegramhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-telegramhook.o -MD -MP -MF $(DEPDIR)/libhooks_a-telegramhook.Tpo -c -o libhooks_a-telegramhook.o `test -f 'telegramhook.cc' || echo '$(srcdir)/'`telegramhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-telegramhook.Tpo $(DEPDIR)/libhooks_a-telegramhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='telegramhook.cc' object='libhooks_a-telegramhook.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-telegramhook.o `test -f 'telegramhook.cc' || echo '$(srcdir)/'`telegramhook.cc
+
+libhooks_a-telegramhook.obj: telegramhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-telegramhook.obj -MD -MP -MF $(DEPDIR)/libhooks_a-telegramhook.Tpo -c -o libhooks_a-telegramhook.obj `if test -f 'telegramhook.cc'; then $(CYGPATH_W) 'telegramhook.cc'; else $(CYGPATH_W) '$(srcdir)/telegramhook.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-telegramhook.Tpo $(DEPDIR)/libhooks_a-telegramhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='telegramhook.cc' object='libhooks_a-telegramhook.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-telegramhook.obj `if test -f 'telegramhook.cc'; then $(CYGPATH_W) 'telegramhook.cc'; else $(CYGPATH_W) '$(srcdir)/telegramhook.cc'; fi`
+
+libhooks_a-signalhook.o: signalhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-signalhook.o -MD -MP -MF $(DEPDIR)/libhooks_a-signalhook.Tpo -c -o libhooks_a-signalhook.o `test -f 'signalhook.cc' || echo '$(srcdir)/'`signalhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-signalhook.Tpo $(DEPDIR)/libhooks_a-signalhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='signalhook.cc' object='libhooks_a-signalhook.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-signalhook.o `test -f 'signalhook.cc' || echo '$(srcdir)/'`signalhook.cc
+
+libhooks_a-signalhook.obj: signalhook.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libhooks_a-signalhook.obj -MD -MP -MF $(DEPDIR)/libhooks_a-signalhook.Tpo -c -o libhooks_a-signalhook.obj `if test -f 'signalhook.cc'; then $(CYGPATH_W) 'signalhook.cc'; else $(CYGPATH_W) '$(srcdir)/signalhook.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libhooks_a-signalhook.Tpo $(DEPDIR)/libhooks_a-signalhook.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='signalhook.cc' object='libhooks_a-signalhook.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libhooks_a_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libhooks_a-signalhook.obj `if test -f 'signalhook.cc'; then $(CYGPATH_W) 'signalhook.cc'; else $(CYGPATH_W) '$(srcdir)/signalhook.cc'; fi`
+
 ID: $(am__tagged_files)
 	$(am__define_uniq_tagged_files); mkid -fID $$unique
 tags: tags-am
@@ -719,8 +805,13 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/libhooks_a-irchook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-jabberhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-ljhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-mastodonhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-matrixhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-msnhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-nethook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-rsshook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-signalhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-telegramhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-yahoohook.Po
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
@@ -775,8 +866,13 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/libhooks_a-irchook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-jabberhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-ljhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-mastodonhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-matrixhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-msnhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-nethook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-rsshook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-signalhook.Po
+	-rm -f ./$(DEPDIR)/libhooks_a-telegramhook.Po
 	-rm -f ./$(DEPDIR)/libhooks_a-yahoohook.Po
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic

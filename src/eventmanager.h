@@ -22,6 +22,13 @@ class imeventmanager {
 
 	void store(const imevent &ev);
 
+	/* put a message that the user sent from another device into the
+	 * history. it is not sent again */
+	void record(const imevent &ev);
+
+	/* keep a message to send it after the next login */
+	void postpone(const imevent &ev);
+
 	vector<imevent *> getevents(const imcontact &cont, time_t lastread) const;
 
 	void resend();

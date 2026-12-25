@@ -169,6 +169,18 @@ void imeventmanager::store(const imevent &cev) {
     }
 }
 
+void imeventmanager::record(const imevent &ev) {
+    if(clist.get(ev.getcontact())) {
+	eventwrite(ev, history);
+	logger.putevent(ev);
+	face.relaxedupdate();
+    }
+}
+
+void imeventmanager::postpone(const imevent &ev) {
+    eventwrite(ev, offline);
+}
+
 vector<imevent *> imeventmanager::getevents(const imcontact &cont, time_t lastread) const {
     ifstream fhist;
     imevent *rev;

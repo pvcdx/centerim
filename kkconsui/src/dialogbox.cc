@@ -84,6 +84,13 @@ textbrowser *dialogbox::getbrowser() {
     return browser;
 }
 
+bool dialogbox::open(int &menuitem, int &baritem, int *ref) {
+    void *p = 0;
+    bool ret = open(menuitem, baritem, &p);
+    *ref = (int) (long) p;
+    return ret;
+}
+
 bool dialogbox::open(int &menuitem, int &baritem, void **ref) {
     bool ret = false;
     list<keybarassociation>::iterator i;

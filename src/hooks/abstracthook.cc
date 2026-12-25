@@ -22,6 +22,13 @@
 *
 */
 
+/* the JSON library must come before anything that includes curses, because
+ * of the macros defined there */
+#include "matrixhook.h"
+#include "mastodonhook.h"
+#include "telegramhook.h"
+#include "signalhook.h"
+
 #include "abstracthook.h"
 
 #include "icqhook.h"
@@ -106,6 +113,17 @@ bool abstracthook::isconnecting() const {
 
 bool abstracthook::enabled() const {
     return false;
+}
+
+bool abstracthook::waitinguser() const {
+    return false;
+}
+
+void abstracthook::shutdown() {
+}
+
+vector<accountparam> abstracthook::getaccountparams() const {
+    return vector<accountparam>();
 }
 
 bool abstracthook::send(const imevent &ev) {
@@ -883,6 +901,18 @@ abstracthook &gethook(protocolname pname) {
 #endif
 #ifdef BUILD_MSN
 	case msn: return mhook;
+#endif
+#ifdef BUILD_MATRIX
+	case matrix: return mxhook;
+#endif
+#ifdef BUILD_MASTODON
+	case mastodon: return mdhook;
+#endif
+#ifdef BUILD_TELEGRAM
+	case telegram: return tghook;
+#endif
+#ifdef BUILD_SIGNAL
+	case signalim: return sghook;
 #endif
     }
 

@@ -67,6 +67,9 @@ class dialogbox {
 
         void redraw();
         bool open(int &menuitem, int &baritem, void **ref = 0);
+
+	/* for items that refer to numbers instead of objects */
+        bool open(int &menuitem, int &baritem, int *ref);
         bool open(int &menuitem);
         bool open();
         void close();
