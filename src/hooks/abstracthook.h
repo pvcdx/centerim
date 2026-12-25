@@ -63,6 +63,7 @@ class abstracthook {
 	    encUTF, encKOI, encUnknown
 	};
 
+    public:
 	enum logevent {
 	    logConnecting,
 	    logLogged,
@@ -73,6 +74,8 @@ class abstracthook {
 	    logContactRemove,
 	    logConfMembers
 	};
+
+    protected:
 
 	protocolname proto;
 	imstatus manualstatus;

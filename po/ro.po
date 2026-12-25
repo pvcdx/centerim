@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: centerim 4.8.3\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2010-11-23 20:17+0100\n"
+"POT-Creation-Date: 2026-12-25 22:53+0100\n"
 "PO-Revision-Date: 2002-09-10 22:43+0200\n"
 "Last-Translator: Ovidiu Ghineţ <oghinet@umfiasi.ro>\n"
 "Language-Team: Romanian <ro@li.org>\n"
@@ -17,231 +17,236 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/centerim.cc:138
+#: src/centerim.cc:144
 msgid "password: "
 msgstr "parolă: "
 
-#: src/centerim.cc:174
+#: src/centerim.cc:180
 #, fuzzy, c-format
 msgid "%s contact menu, %s status, %s general, %s/%s next/prev chat, %s quit"
 msgstr "F2/M meniu curent, F3/S schimbare status, F4/G meniu general, Q ieşire"
 
-#: src/centerim.cc:274
+#: src/centerim.cc:280
 #, c-format
 msgid "Ignore all events from %s?"
 msgstr "Ignoră evenimentele de la %s?"
 
-#: src/centerim.cc:278
+#: src/centerim.cc:284
 #, fuzzy, c-format
 msgid "Remove %s from the contact list as well?"
 msgstr "+ [aim] ştergem pe %s din contacte"
 
-#: src/centerim.cc:312
+#: src/centerim.cc:320
+#, fuzzy, c-format
+msgid "Are you sure you want to leave and remove %s?"
+msgstr "Sigur doriţi să-l ştergeţi pe %s?"
+
+#: src/centerim.cc:321
 #, c-format
 msgid "Are you sure want to remove %s?"
 msgstr "Sigur doriţi să-l ştergeţi pe %s?"
 
-#: src/centerim.cc:320
+#: src/centerim.cc:330
 msgid "New nickname to show: "
 msgstr "Noul nickname: "
 
-#: src/centerim.cc:329
+#: src/centerim.cc:339
 msgid "Select a group to move the user to"
 msgstr "Selectaţi un grup in care-l mutăm"
 
-#: src/centerim.cc:347
+#: src/centerim.cc:357
 msgid "+ cannot fetch away messages being offline"
 msgstr "+ fiind offline nu puteţi prelua mesaje robot"
 
-#: src/centerim.cc:427
+#: src/centerim.cc:437
 #, fuzzy
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! spaţiu pe disk mai mic de 10k, mergem offline"
 
-#: src/centerim.cc:460 src/accountmanager.cc:255
+#: src/centerim.cc:470 src/accountmanager.cc:266
 msgid "away message"
 msgstr "mesaj robot"
 
-#: src/centerim.cc:471
+#: src/centerim.cc:481
 #, c-format
 msgid "! support for %s was disabled at build time"
 msgstr ""
 
-#: src/centerim.cc:692 src/centerim.cc:747
+#: src/centerim.cc:702 src/centerim.cc:757
 #, fuzzy, c-format
 msgid "+ new mail arrived, %d messages"
 msgstr "+ [%02d:%02d:%02d] poştă nouă, %d mesaje"
 
-#: src/centerim.cc:694 src/centerim.cc:749
+#: src/centerim.cc:704 src/centerim.cc:759
 #, c-format
 msgid "+ [%02d:%02d:%02d] new mail arrived, %d messages"
 msgstr "+ [%02d:%02d:%02d] poştă nouă, %d mesaje"
 
-#: src/centerim.cc:697 src/centerim.cc:752
+#: src/centerim.cc:707 src/centerim.cc:762
 #, c-format
 msgid "+ last msg from %s"
 msgstr "+ ultimul mesaj de la %s"
 
-#: src/centerim.cc:796
+#: src/centerim.cc:806
 #, c-format
 msgid "+ the %s configuration was changed, reloaded"
 msgstr ""
 
-#: src/centerim.cc:854
+#: src/centerim.cc:864
 msgid "! another running copy of centerim detected"
 msgstr "! rulează incă o copie a centerim"
 
-#: src/centerim.cc:855
+#: src/centerim.cc:865
 #, c-format
 msgid "! this may cause problems. pid %lu"
 msgstr "! aceasta poate cauza probleme. pid %lu"
 
-#: src/centerim.cc:1008
+#: src/centerim.cc:1018
 msgid "Mobile number: "
 msgstr "Nr. mobil: "
 
-#: src/centerim.cc:1169
+#: src/centerim.cc:1179
 msgid "directory to save the file(s) to: "
 msgstr ""
 
-#: src/centerim.cc:1176
+#: src/centerim.cc:1186
 msgid "The specified directory is not writable"
 msgstr ""
 
-#: src/centerim.cc:1180
+#: src/centerim.cc:1190
 msgid "The specified directory does not exist"
 msgstr ""
 
-#: src/centerim.cc:1315
+#: src/centerim.cc:1325
 #, c-format
 msgid "+ no history items for %s"
 msgstr "+ arhiva lui %s este goală"
 
-#: src/centerim.cc:1341
+#: src/centerim.cc:1351
 #, c-format
 msgid "+ user %s is already on the list"
 msgstr "+ utilizatorul %s este deja în contacte"
 
-#: src/centerim.cc:1353
+#: src/centerim.cc:1363
 msgid "Select a group to add the user to"
 msgstr "Selectaţi grupul in care-l adaugăm"
 
-#: src/centerim.cc:1385
+#: src/centerim.cc:1395
 #, c-format
 msgid "+ %s has been added to the list"
 msgstr "+ %s a fost adăugat la contacte"
 
-#: src/centerim.cc:1457
+#: src/centerim.cc:1467
 msgid "+ the user is back"
 msgstr "+ utilizatorul a revenit"
 
-#: src/centerim.cc:1473
+#: src/centerim.cc:1483
 #, c-format
 msgid "+ [%s] status restored"
 msgstr "+ [%s] status restored"
 
-#: src/centerim.cc:1488
+#: src/centerim.cc:1498
 #, c-format
 msgid "+ [%s] automatically set %s"
 msgstr "+ [%s] setăm automat %s"
 
-#: src/centerim.cc:1490
+#: src/centerim.cc:1500
 msgid "away"
 msgstr "away"
 
-#: src/centerim.cc:1490
+#: src/centerim.cc:1500
 msgid "n/a"
 msgstr "n/a"
 
-#: src/centerim.cc:1654
+#: src/centerim.cc:1668
 msgid "+ Set N/A after screen detach"
 msgstr ""
 
-#: src/centerim.cc:1662
+#: src/centerim.cc:1676
 msgid "! Screen socket path doesn't exist!"
 msgstr ""
 
-#: src/centerim.cc:1663
+#: src/centerim.cc:1677
 msgid "! Correct path or disable screen auto presence change"
 msgstr ""
 
-#: src/centerim.cc:1697
+#: src/centerim.cc:1711
 msgid "! free disk space is less than 10k, going offline"
 msgstr "! spaţiu pe disk mai mic de 10k, mergem offline"
 
-#: src/centerim.cc:1698
+#: src/centerim.cc:1712
 msgid "! otherwise we can lose events and configuration"
 msgstr "! altfel am putea pierdem evenimente si configuraţii"
 
-#: src/centerim.cc:1751
+#: src/centerim.cc:1765
 #, fuzzy
 msgid "Invite to conference.."
 msgstr "Ne auto-alăturăm la conferinţă"
 
-#: src/centerim.cc:1772
+#: src/centerim.cc:1786
 #, fuzzy
 msgid "Select contacts to move"
 msgstr "Selectează contactele de adăugat la listă"
 
-#: src/centerim.cc:1774
+#: src/centerim.cc:1788
 msgid "Mass move selected users to.."
 msgstr ""
 
-#: src/hooks/rsshook.cc:317
+#: src/hooks/rsshook.cc:203
 msgid "couldn't fetch"
 msgstr ""
 
-#: src/hooks/rsshook.cc:349
+#: src/hooks/rsshook.cc:235
 msgid "wrong XML"
 msgstr ""
 
-#: src/hooks/rsshook.cc:353
+#: src/hooks/rsshook.cc:239
 msgid "no <rss> or <feed> tag found"
 msgstr ""
 
-#: src/hooks/rsshook.cc:362
+#: src/hooks/rsshook.cc:248
 msgid "no <channel> or <entry> tag found"
 msgstr ""
 
-#: src/hooks/rsshook.cc:368
+#: src/hooks/rsshook.cc:254
 #, fuzzy
 msgid "wrong <channel> or <feed> tag"
 msgstr "Pe canalele: "
 
-#: src/hooks/rsshook.cc:380
+#: src/hooks/rsshook.cc:266
 msgid "success"
 msgstr ""
 
-#: src/hooks/rsshook.cc:400
+#: src/hooks/rsshook.cc:286
 #, fuzzy
 msgid "Title: "
 msgstr "Titlu"
 
-#: src/hooks/rsshook.cc:401
+#: src/hooks/rsshook.cc:287
 msgid "Published on: "
 msgstr ""
 
-#: src/hooks/rsshook.cc:402
+#: src/hooks/rsshook.cc:288
 #, fuzzy
 msgid "Category: "
 msgstr "Oraş: "
 
-#: src/hooks/rsshook.cc:403
+#: src/hooks/rsshook.cc:289
 #, fuzzy
 msgid "Author: "
 msgstr "* Autorizare : "
 
-#: src/hooks/rsshook.cc:405
+#: src/hooks/rsshook.cc:291
 #, fuzzy
 msgid "Description: "
 msgstr "Funcţie: "
 
-#: src/hooks/rsshook.cc:407
+#: src/hooks/rsshook.cc:293
 #, fuzzy
 msgid "Link: "
 msgstr "uin: "
 
-#: src/hooks/rsshook.cc:408
+#: src/hooks/rsshook.cc:294
 #, fuzzy
 msgid "Comments: "
 msgstr "comentariu: "
@@ -443,7 +448,7 @@ msgid "+ [jab] unregistering from the %s agent"
 msgstr "+ [aim] ştergem pe %s din contacte"
 
 #: src/hooks/jabberhook.cc:764 src/hooks/icqhook.cc:1327
-#: src/hooks/gaduhook.cc:402 src/hooks/irchook.cc:632
+#: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 msgid "Away message:"
 msgstr "Mesaj robot:"
 
@@ -584,27 +589,27 @@ msgstr "+ [icq] nu pot prelua mesajul robot de la %s, %s"
 msgid "Random Chat User"
 msgstr "Random Chat User"
 
-#: src/hooks/gaduhook.cc:161
+#: src/hooks/gaduhook.cc:160
 #, fuzzy
 msgid "+ [gg] connection failed"
 msgstr "+ [msn] conexiune de la %s"
 
-#: src/hooks/gaduhook.cc:164
+#: src/hooks/gaduhook.cc:163
 #, fuzzy, c-format
 msgid "+ [gg] cannot resolve %s"
 msgstr "+ [yahoo] conectare imposibilă: "
 
-#: src/hooks/gaduhook.cc:218
+#: src/hooks/gaduhook.cc:217
 #, fuzzy
 msgid "+ [gg] connection to the server failed"
 msgstr "+ [aim] conectare la server"
 
-#: src/hooks/gaduhook.cc:291
+#: src/hooks/gaduhook.cc:290
 #, fuzzy
 msgid "+ [gg] connection lost"
 msgstr "+ [msn] conexiune de la %s"
 
-#: src/hooks/gaduhook.cc:404
+#: src/hooks/gaduhook.cc:403
 #, fuzzy, c-format
 msgid "+ [gg] no away message from %s, %s"
 msgstr "+ [icq] nu pot prelua mesajul robot de la %s, %s"
@@ -706,41 +711,36 @@ msgstr ""
 msgid "%s has deopped us."
 msgstr ""
 
-#: src/hooks/ljhook.cc:416 src/hooks/ljhook.cc:741
+#: src/hooks/ljhook.cc:342 src/hooks/ljhook.cc:622
 #, fuzzy
 msgid "+ [lj] user lookup finished"
 msgstr "+ [icq] căutarea în pagini albe s-a incheiat, %d rezultate"
 
-#: src/hooks/ljhook.cc:511
-#, fuzzy
-msgid "cannot connect"
-msgstr "+ [yahoo] conectare imposibilă: "
-
-#: src/hooks/ljhook.cc:512
+#: src/hooks/ljhook.cc:393
 #, fuzzy, c-format
 msgid "+ [lj] HTTP failed: %s"
 msgstr "+ [aim] conectare eşuată: %s"
 
-#: src/hooks/ljhook.cc:567
+#: src/hooks/ljhook.cc:448
 msgid "Message from the server: "
 msgstr ""
 
-#: src/hooks/ljhook.cc:572
+#: src/hooks/ljhook.cc:453
 #, fuzzy, c-format
 msgid "+ [lj] login failed: %s"
 msgstr "+ [aim] conectare eşuată: %s"
 
-#: src/hooks/ljhook.cc:576
+#: src/hooks/ljhook.cc:457
 #, c-format
 msgid "+ [lj] posted successully, the id is %s"
 msgstr ""
 
-#: src/hooks/ljhook.cc:578
+#: src/hooks/ljhook.cc:459
 #, fuzzy, c-format
 msgid "+ [lj] post error: %s"
 msgstr "+ [yahoo] eroare: %s"
 
-#: src/hooks/ljhook.cc:677
+#: src/hooks/ljhook.cc:558
 #, fuzzy, c-format
 msgid ""
 "The user %s (%s) has added you to his/her friend list\n"
@@ -748,7 +748,7 @@ msgid ""
 "Journal address: %s"
 msgstr "Utilizatorul v-a adăugat la contactele lui/ei"
 
-#: src/hooks/ljhook.cc:687
+#: src/hooks/ljhook.cc:568
 #, fuzzy, c-format
 msgid ""
 "The user %s has removed you from his/her friend list\n"
@@ -756,19 +756,19 @@ msgid ""
 "Journal address: %s"
 msgstr "Utilizatorul %s v-ă invită la conferinţa %s, subiectul este: %s"
 
-#: src/hooks/ljhook.cc:713
+#: src/hooks/ljhook.cc:594
 msgid "+ [lj] error deleting friend"
 msgstr ""
 
-#: src/hooks/ljhook.cc:715
+#: src/hooks/ljhook.cc:596
 msgid "+ [lj] the user has been removed from your friend list"
 msgstr ""
 
-#: src/hooks/ljhook.cc:720
+#: src/hooks/ljhook.cc:601
 msgid "+ [lj] couldn't add friend"
 msgstr ""
 
-#: src/hooks/ljhook.cc:722
+#: src/hooks/ljhook.cc:603
 #, fuzzy, c-format
 msgid "+ [lj] %s was added to friends"
 msgstr "+ %s a fost adăugat la contacte"
@@ -799,46 +799,380 @@ msgstr "+ [yahoo] conectare imposibilă: "
 msgid "verify the hostname and port"
 msgstr "verificaţi host-ul şi portul introdus"
 
-#: src/hooks/abstracthook.cc:355
+#: src/hooks/abstracthook.cc:373
 #, fuzzy
 msgid "connecting to the server"
 msgstr "+ [aim] conectare la server"
 
-#: src/hooks/abstracthook.cc:356
+#: src/hooks/abstracthook.cc:374
 #, fuzzy
 msgid "logged in"
 msgstr "+ [aim] conectat"
 
-#: src/hooks/abstracthook.cc:357
+#: src/hooks/abstracthook.cc:375
 #, fuzzy, c-format
 msgid "search finished, %d found"
 msgstr "+ [icq] căutarea în pagini albe s-a incheiat, %d rezultate"
 
-#: src/hooks/abstracthook.cc:358
+#: src/hooks/abstracthook.cc:376
 #, fuzzy
 msgid "password was changed successfully"
 msgstr "+ [aim] parolă schimbată cu succes"
 
-#: src/hooks/abstracthook.cc:359
+#: src/hooks/abstracthook.cc:377
 #, fuzzy
 msgid "disconnected"
 msgstr "Deconectat"
 
-#: src/hooks/abstracthook.cc:360
+#: src/hooks/abstracthook.cc:378
 #, fuzzy, c-format
 msgid "adding %s to the contacts"
 msgstr "+ [aim] adăugăm pe %s la contacte"
 
-#: src/hooks/abstracthook.cc:361
+#: src/hooks/abstracthook.cc:379
 #, fuzzy, c-format
 msgid "removing %s from the contacts"
 msgstr "+ [msn] ştergem pe %s din contacte"
 
-#: src/hooks/abstracthook.cc:362
+#: src/hooks/abstracthook.cc:380
 #, fuzzy, c-format
 msgid "members list fetching finished, %d found"
 msgstr ""
 "+ [irc] preluarea listei membrilor canalului s-a încheiat, %d rezultate"
+
+#: src/hooks/matrixhook.cc:45
+msgid "Access token (optional)"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:73
+msgid "the session has expired, logging in again"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:237
+msgid "password or access token missing, see \"Accounts\""
+msgstr ""
+
+#: src/hooks/matrixhook.cc:260 src/hooks/matrixhook.cc:266
+#: src/hooks/matrixhook.cc:283 src/hooks/mastodonhook.cc:285
+#: src/hooks/telegramhook.cc:336 src/hooks/telegramhook.cc:352
+#, fuzzy
+msgid "login failed: "
+msgstr "+ [aim] conectare eşuată: %s"
+
+#: src/hooks/matrixhook.cc:263
+msgid "there is no Matrix server at this address"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:336 src/hooks/mastodonhook.cc:327
+#: src/hooks/mastodonhook.cc:375
+#, fuzzy
+msgid "connection lost: "
+msgstr "+ [msn] conexiune de la %s"
+
+#: src/hooks/matrixhook.cc:492
+msgid "some older messages were skipped in "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:526
+msgid "[an encrypted message, CenterIM cannot read it]"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:530
+msgid "This room was replaced by another one: "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:552 src/hooks/telegramhook.cc:624
+#: src/hooks/signalhook.cc:419 src/hooks/signalhook.cc:447
+msgid "[edited] "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:557
+msgid "image"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:558 src/hooks/telegramhook.cc:645
+msgid "video"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:559 src/hooks/telegramhook.cc:650
+msgid "audio"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:560 src/hooks/telegramhook.cc:649
+#: src/hooks/signalhook.cc:485
+#, fuzzy
+msgid "file"
+msgstr " Fişiere "
+
+#: src/hooks/matrixhook.cc:562 src/hooks/telegramhook.cc:651
+msgid "sticker"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:593
+msgid "wants to chat with you"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:593
+msgid "invites you to the room "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:674
+msgid ""
+"The message was NOT sent: this room is encrypted, and CenterIM does not "
+"support encrypted rooms yet."
+msgstr ""
+
+#: src/hooks/matrixhook.cc:745 src/hooks/mastodonhook.cc:667
+#: src/hooks/telegramhook.cc:198 src/hooks/telegramhook.cc:714
+#: src/hooks/signalhook.cc:563
+#, fuzzy
+msgid "The message was NOT delivered: "
+msgstr "mesajul a fost: "
+
+#: src/hooks/matrixhook.cc:891
+msgid "created the private room "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:894
+msgid "cannot create the room: "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:900
+#, fuzzy
+msgid "cannot join "
+msgstr "+ [yahoo] conectare imposibilă: "
+
+#: src/hooks/matrixhook.cc:931
+msgid "cannot leave the room: "
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:56 src/hooks/telegramhook.cc:52
+#, fuzzy
+msgid "Login code"
+msgstr "Cod poştal"
+
+#: src/hooks/mastodonhook.cc:57
+msgid "Access token (instead of the code)"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:211 src/hooks/mastodonhook.cc:269
+msgid "Home timeline"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:212
+msgid ""
+"To log in, open this address in a web browser and allow the access. Then "
+"enter the code you get as the \"Login code\" under \"Accounts\" in the main "
+"menu."
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:213
+msgid "login code needed, see the home timeline"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:236 src/hooks/telegramhook.cc:403
+msgid "the login code was not accepted: "
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:249
+msgid "the access is no longer valid: "
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:287
+msgid "there is no Mastodon server at this address"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:334
+msgid "some older posts were skipped"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:344
+msgid "boosted"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:414
+msgid "mentioned you in public:"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:420
+msgid "follows you now"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:423
+msgid "wants to follow you"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:429
+msgid "boosted your post"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:429
+msgid "likes your post"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:550
+msgid ""
+"Unknown command, nothing was posted. There are /reply <number> <text>, /"
+"boost <number> and /fav <number>."
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:555
+msgid ""
+"Nothing was posted: the number of a post is needed, as shown in the "
+"brackets, and a text for /reply."
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:693
+msgid "the only channel is #home, the home timeline"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:53
+msgid "API ID (from my.telegram.org)"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:54
+msgid "API hash (from my.telegram.org)"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:55
+msgid "TDLib library file (optional)"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:94
+msgid "this version of TDLib is too old"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:275
+msgid "API ID and hash are missing, see https://my.telegram.org"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:280
+msgid "the TDLib library is needed, see the README"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:346
+msgid "the login has to be your phone number with the country code"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:359
+msgid "this phone number has no Telegram account"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:363
+msgid "please log in with the official application first"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:370
+msgid "the session was ended from another device"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:375
+#, fuzzy
+msgid "connection lost"
+msgstr "+ [msn] conexiune de la %s"
+
+#: src/hooks/telegramhook.cc:388
+msgid "login code sent, enter it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/telegramhook.cc:389
+msgid "password needed, enter it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/telegramhook.cc:403
+#, fuzzy
+msgid "the password was not accepted: "
+msgstr "Verifică parola introdusă: "
+
+#: src/hooks/telegramhook.cc:600
+msgid "forwarded"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:644
+msgid "photo"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:646
+#, fuzzy
+msgid "animation"
+msgstr "notificare"
+
+#: src/hooks/telegramhook.cc:647
+#, fuzzy
+msgid "voice message"
+msgstr "mesaj"
+
+#: src/hooks/telegramhook.cc:648
+#, fuzzy
+msgid "video message"
+msgstr "mesaj"
+
+#: src/hooks/telegramhook.cc:654
+msgid "call"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:656
+#, fuzzy
+msgid "location"
+msgstr "Locaţie"
+
+#: src/hooks/telegramhook.cc:659
+#, fuzzy
+msgid "contact"
+msgstr "Mută la contacte"
+
+#: src/hooks/telegramhook.cc:663
+msgid "poll"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:934
+msgid "local data deleted. end the session in the official application"
+msgstr ""
+
+#: src/hooks/signalhook.cc:52
+msgid "signal-cli program (optional)"
+msgstr ""
+
+#: src/hooks/signalhook.cc:53
+msgid "Send read receipts (yes/no)"
+msgstr ""
+
+#: src/hooks/signalhook.cc:149
+msgid "signal-cli has ended"
+msgstr ""
+
+#: src/hooks/signalhook.cc:155 src/hooks/signalhook.cc:299
+msgid "signal-cli has to be installed and linked, see the README"
+msgstr ""
+
+#: src/hooks/signalhook.cc:278
+msgid "cannot start signal-cli: "
+msgstr ""
+
+#: src/hooks/signalhook.cc:423
+msgid "is calling you. CenterIM cannot take calls, use your phone."
+msgstr ""
+
+#: src/hooks/signalhook.cc:473
+msgid "[reaction] "
+msgstr ""
+
+#: src/hooks/signalhook.cc:476
+#, fuzzy
+msgid "[a message was deleted]"
+msgstr "mesajul a fost: "
+
+#: src/hooks/signalhook.cc:477
+msgid "[sticker]"
+msgstr ""
+
+#: src/hooks/signalhook.cc:601
+msgid "a group can only be joined by its https://signal.group/ link"
+msgstr ""
+
+#: src/hooks/signalhook.cc:614
+msgid "does not use Signal"
+msgstr ""
 
 #: src/icqcontact.cc:825
 msgid "The user has a birthday today"
@@ -998,7 +1332,7 @@ msgstr "şterge"
 
 #: src/icqdialogs.cc:229 src/icqdialogs.cc:234 src/icqdialogs.cc:239
 #: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:2040
-#: src/accountmanager.cc:69 src/imcontroller.cc:72 src/imotr.cc:445
+#: src/accountmanager.cc:69 src/imcontroller.cc:72 src/imotr.cc:465
 msgid "Change"
 msgstr "Schimbă"
 
@@ -1423,7 +1757,7 @@ msgid " %s: details "
 msgstr " %s: detalii "
 
 #: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:1705
-#: src/accountmanager.cc:69 src/imotr.cc:445
+#: src/accountmanager.cc:69 src/imotr.cc:465
 msgid "Done"
 msgstr "Gata"
 
@@ -2253,7 +2587,7 @@ msgstr "%s este offline"
 msgid "changed our %s status to %s from %s"
 msgstr "ne-am schimbat statutul %s din %s in %s"
 
-#: src/accountmanager.cc:63 src/imotr.cc:439
+#: src/accountmanager.cc:63 src/imotr.cc:459
 msgid " IM account manager "
 msgstr " IM manager conturi "
 
@@ -2277,105 +2611,105 @@ msgstr " UIN : %s "
 msgid " Login : %s "
 msgstr " Login : %s "
 
-#: src/accountmanager.cc:118
+#: src/accountmanager.cc:119
 #, fuzzy, c-format
 msgid " Password (optional) : %s "
 msgstr " Parolă de setat : %s "
 
-#: src/accountmanager.cc:118
+#: src/accountmanager.cc:119
 #, c-format
 msgid " Password : %s "
 msgstr " Parolă : %s "
 
-#: src/accountmanager.cc:124
+#: src/accountmanager.cc:125
 #, fuzzy, c-format
 msgid " Priority : %s "
 msgstr " Oraş : %s "
 
-#: src/accountmanager.cc:129
+#: src/accountmanager.cc:130
 #, fuzzy, c-format
 msgid " Import friend list : %s "
 msgstr " Departament : %s "
 
-#: src/accountmanager.cc:134
+#: src/accountmanager.cc:135
 #, fuzzy, c-format
 msgid " NickServ password (optional) : %s "
 msgstr " Parolă de setat : %s "
 
-#: src/accountmanager.cc:141
+#: src/accountmanager.cc:152
 #, fuzzy, c-format
 msgid " Request receipts: %s "
 msgstr " Aranjează contactele in grupuri : %s "
 
-#: src/accountmanager.cc:146
+#: src/accountmanager.cc:157
 #, fuzzy, c-format
 msgid " Send OS info: %s "
 msgstr " Aranjează contactele in grupuri : %s "
 
-#: src/accountmanager.cc:150
+#: src/accountmanager.cc:161
 msgid " Register "
 msgstr " Înregistrează "
 
-#: src/accountmanager.cc:155
+#: src/accountmanager.cc:166
 #, fuzzy, c-format
 msgid " OpenPGP key: %s "
 msgstr " Gen : %s "
 
-#: src/accountmanager.cc:160
+#: src/accountmanager.cc:171
 #, fuzzy, c-format
 msgid " Key passphrase: %s "
 msgstr " Cuvinte cheie "
 
-#: src/accountmanager.cc:168
+#: src/accountmanager.cc:179
 #, fuzzy
 msgid " Change nickname "
 msgstr " Nickname "
 
-#: src/accountmanager.cc:169
+#: src/accountmanager.cc:180
 msgid " Update user details "
 msgstr " Editează detalii "
 
-#: src/accountmanager.cc:172
+#: src/accountmanager.cc:183
 msgid " Set away message "
 msgstr " Setează mesajul robot "
 
-#: src/accountmanager.cc:178
+#: src/accountmanager.cc:189
 msgid " Set external status "
 msgstr ""
 
-#: src/accountmanager.cc:181
+#: src/accountmanager.cc:192
 msgid " Drop "
 msgstr " Renunţă "
 
-#: src/accountmanager.cc:200
+#: src/accountmanager.cc:211
 msgid " user name: "
 msgstr " nume utilizator: "
 
-#: src/accountmanager.cc:205
+#: src/accountmanager.cc:216
 msgid " uin: "
 msgstr "uin: "
 
-#: src/accountmanager.cc:210 src/accountmanager.cc:266
+#: src/accountmanager.cc:221 src/accountmanager.cc:277
 msgid " password: "
 msgstr " parolă: "
 
-#: src/accountmanager.cc:218
+#: src/accountmanager.cc:229
 msgid "Drop the account information first!"
 msgstr "Renunţă la informaţiile contului mai întăi!"
 
-#: src/accountmanager.cc:232
+#: src/accountmanager.cc:243
 msgid "You have to disconnect the service first!"
 msgstr "Trebuie să te deconectezi mai întăi!"
 
-#: src/accountmanager.cc:241
+#: src/accountmanager.cc:252
 msgid " server address: "
 msgstr " adresă server: "
 
-#: src/accountmanager.cc:285
+#: src/accountmanager.cc:296
 msgid " priority: "
 msgstr ""
 
-#: src/accountmanager.cc:299
+#: src/accountmanager.cc:310
 msgid "PGP key passphrase: "
 msgstr ""
 
@@ -2504,179 +2838,179 @@ msgstr "Trebuie să fii conectat la reţeaua ICQ pt a edita detaliile"
 msgid "registration is not supported"
 msgstr "înregistrarea nu este suportată"
 
-#: src/icqconf.cc:208
+#: src/icqconf.cc:218
 #, c-format
 msgid "I do really enjoy the default %s away message of %s %s."
 msgstr "Îmi place la nebunie mesajul robot pentru %s al %s %s."
 
-#: src/icqconf.cc:1080
+#: src/icqconf.cc:1098
 msgid "+ ERROR: captcha disabled: no questions found!"
 msgstr ""
 
-#: src/icqconf.cc:1340
+#: src/icqconf.cc:1358
 #, c-format
 msgid "+ launched the %s action command"
 msgstr ""
 
-#: src/icqconf.cc:1545
+#: src/icqconf.cc:1572
 msgid "event sending error: not enough parameters"
 msgstr "eroare eveniment: parametrii insuficienţi"
 
-#: src/icqconf.cc:1556
+#: src/icqconf.cc:1583
 msgid "event sending error: only UINs are allowed with icq protocol"
 msgstr "eroare eveniment: icq permite doar UIN-uri"
 
-#: src/icqconf.cc:1571
+#: src/icqconf.cc:1598
 msgid "event sending error: unknown IM type"
 msgstr "eroare eveniment: IM necunoscut"
 
-#: src/icqconf.cc:1593
+#: src/icqconf.cc:1620
 msgid "event sending error: unknown event type"
 msgstr "eroare eveniment: eveniment necunoscut"
 
-#: src/icqconf.cc:1610
+#: src/icqconf.cc:1637
 #, c-format
 msgid "%s to %s has been put to the queue"
 msgstr "%s pentru %s a fost pus la poştă"
 
-#: src/icqconf.cc:1616
+#: src/icqconf.cc:1643
 #, fuzzy
 msgid "event sending error: error creating directory for the contact"
 msgstr "eroare eveniment: parametrii insuficienţi"
 
-#: src/icqconf.cc:1663
+#: src/icqconf.cc:1690
 msgid "unknown status character was given"
 msgstr "caracter necunoscut pt. schimbarea statulului"
 
-#: src/icqconf.cc:1666
+#: src/icqconf.cc:1693
 msgid "unknown IM type"
 msgstr "IM necunoscut"
 
-#: src/icqconf.cc:1669
+#: src/icqconf.cc:1696
 msgid "status change error: "
 msgstr "eroare schimbare statut: "
 
-#: src/icqconf.cc:1680
+#: src/icqconf.cc:1707
 #, fuzzy
 msgid "Usage: "
 msgstr "Vârstă: "
 
-#: src/icqconf.cc:1680
+#: src/icqconf.cc:1707
 msgid " [OPTION]..."
 msgstr ""
 
-#: src/icqconf.cc:1682
+#: src/icqconf.cc:1709
 #, fuzzy
 msgid "General options:"
 msgstr "General Chat"
 
-#: src/icqconf.cc:1683
+#: src/icqconf.cc:1710
 msgid ""
 "  --ascii, -a              use ASCII characters for windows and UI controls"
 msgstr ""
 
-#: src/icqconf.cc:1684
+#: src/icqconf.cc:1711
 msgid "  --basedir, -b <path>     set a custom base directory"
 msgstr ""
 
-#: src/icqconf.cc:1685
+#: src/icqconf.cc:1712
 msgid "  --bind, -B <host/ip>     bind a custom local IP"
 msgstr ""
 
-#: src/icqconf.cc:1686
+#: src/icqconf.cc:1713
 msgid "  --no-xtitles, -T         disable xterm titles"
 msgstr ""
 
-#: src/icqconf.cc:1687
+#: src/icqconf.cc:1714
 msgid ""
 "  --offline, -o            set all protocols status to offline upon start"
 msgstr ""
 
-#: src/icqconf.cc:1688
+#: src/icqconf.cc:1715
 msgid "  --debug, -d              enables debug info logging"
 msgstr ""
 
-#: src/icqconf.cc:1689
+#: src/icqconf.cc:1716
 #, fuzzy
 msgid "  --help                   display this stuff"
 msgstr " Schimbă statului                    s"
 
-#: src/icqconf.cc:1690
+#: src/icqconf.cc:1717
 msgid "  --version, -v            show the program version info"
 msgstr ""
 
-#: src/icqconf.cc:1692
+#: src/icqconf.cc:1719
 #, fuzzy
 msgid "Events sending options:"
 msgstr " Opţiuni configurare centerim"
 
-#: src/icqconf.cc:1693
+#: src/icqconf.cc:1720
 msgid "  -s, --send <event type>  event type; can be msg, sms or url"
 msgstr ""
 
-#: src/icqconf.cc:1694
+#: src/icqconf.cc:1721
 msgid ""
 "  -S, --status <status>    change the current IM status. Status; o, _, a, d, "
 "n, c, f, i"
 msgstr ""
 
-#: src/icqconf.cc:1695
+#: src/icqconf.cc:1722
 msgid ""
 "  -p, --proto <protocol>   protocol type; can be icq, yahoo, msn, aim, irc, "
-"jab, rss, lj, gg or infocard"
+"jab, rss, lj, gg, matrix, mastodon, telegram, signal or infocard"
 msgstr ""
 
-#: src/icqconf.cc:1697
+#: src/icqconf.cc:1724
 msgid ""
 "  -t, --to <destination>   destination UIN or nick (depends on protocol)"
 msgstr ""
 
-#: src/icqconf.cc:1698
+#: src/icqconf.cc:1725
 msgid "  -n, --number <phone#>    mobile number to send an event to (sms only)"
 msgstr ""
 
-#: src/icqconf.cc:1700
+#: src/icqconf.cc:1727
 msgid "Report bugs to http://bugzilla.centerim.org/."
 msgstr ""
 
-#: src/imevents.cc:297
+#: src/imevents.cc:299
 msgid "Empty authorization request message"
 msgstr "Cerere de autorizare fară conţinut"
 
-#: src/imevents.cc:321
+#: src/imevents.cc:323
 msgid "* Authorization request : "
 msgstr "* Cerere autorizare : "
 
-#: src/imevents.cc:322
+#: src/imevents.cc:324
 msgid "* Authorization : "
 msgstr "* Autorizare : "
 
-#: src/imevents.cc:381
+#: src/imevents.cc:383
 msgid "* SMS : "
 msgstr "* SMS : "
 
-#: src/imevents.cc:517
+#: src/imevents.cc:519
 #, fuzzy
 msgid "* Contacts : "
 msgstr " Contacte "
 
-#: src/imevents.cc:522
+#: src/imevents.cc:524
 msgid "<no nick>"
 msgstr ""
 
-#: src/imevents.cc:604
+#: src/imevents.cc:606
 msgid "* File transfer"
 msgstr ""
 
-#: src/impgp.cc:73
+#: src/impgp.cc:85
 msgid "PGP passphrase required: "
 msgstr ""
 
-#: src/impgp.cc:76
+#: src/impgp.cc:88
 msgid "incorrect PGP passphrase"
 msgstr ""
 
-#: src/impgp.cc:127
+#: src/impgp.cc:134
 msgid "PGP sign error: "
 msgstr ""
 
@@ -2693,210 +3027,211 @@ msgstr ""
 msgid "\" not found"
 msgstr "nealăturat"
 
-#: src/imotr.cc:114
-msgid "Error"
+#: src/imotr.cc:120
+msgid "[OTR] Received unknown fingerprint from \""
 msgstr ""
 
-#: src/imotr.cc:116
-msgid "Warning"
+#: src/imotr.cc:121
+msgid "      You can verify it in the OTR options."
 msgstr ""
 
-#: src/imotr.cc:118 src/icqface.cc:1456 src/icqface.cc:1460
-#: src/icqface.cc:1466 src/icqface.cc:1472
-msgid "Info"
-msgstr "Info"
+#: src/imotr.cc:144
+msgid "[OTR] Connection is now secure..."
+msgstr ""
 
-#: src/imotr.cc:122 src/imotr.cc:315
+#: src/imotr.cc:153
+msgid "[OTR] Connection is insecure..."
+msgstr ""
+
+#: src/imotr.cc:202
+msgid ""
+"[OTR] The other side wants to verify you with a secret, which is not "
+"supported"
+msgstr ""
+
+#: src/imotr.cc:216
+msgid "[OTR] Encryption is required, the message was not sent"
+msgstr ""
+
+#: src/imotr.cc:219
+msgid "[OTR] Error while encrypting, the message was not sent"
+msgstr ""
+
+#: src/imotr.cc:222
+msgid "[OTR] The other side ended the secure session, the message was not sent"
+msgstr ""
+
+#: src/imotr.cc:225
+msgid "[OTR] Error setting up the secure session: "
+msgstr ""
+
+#: src/imotr.cc:228
+msgid ""
+"[OTR] Received an encrypted message outside a secure session, it cannot be "
+"read"
+msgstr ""
+
+#: src/imotr.cc:232
+msgid "[OTR] Received an unreadable encrypted message"
+msgstr ""
+
+#: src/imotr.cc:235
+msgid "[OTR] Error reported by the other side: "
+msgstr ""
+
+#: src/imotr.cc:238
+msgid "[OTR] Warning: the following message was NOT encrypted: "
+msgstr ""
+
+#: src/imotr.cc:334
+msgid "[OTR] Error while encrypting message... no message sent!"
+msgstr ""
+
+#: src/imotr.cc:335
 #, fuzzy
 msgid "      accountname: "
 msgstr " IM manager conturi "
 
-#: src/imotr.cc:123
-#, fuzzy
-msgid "      protocol:    "
-msgstr " Funcţie : %s "
-
-#: src/imotr.cc:124
-#, fuzzy
-msgid "      username:    "
-msgstr " nume utilizator: "
-
-#: src/imotr.cc:125
-msgid "      title:       "
-msgstr ""
-
-#: src/imotr.cc:126
-msgid "      primary:     "
-msgstr ""
-
-#: src/imotr.cc:127
-msgid "      secondary:   "
-msgstr ""
-
-#: src/imotr.cc:181
-msgid "[OTR] Received unknown fingerprint from \""
-msgstr ""
-
-#: src/imotr.cc:182
-msgid "      You can verify it in the OTR options."
-msgstr ""
-
-#: src/imotr.cc:205
-msgid "[OTR] Connection is now secure..."
-msgstr ""
-
-#: src/imotr.cc:214
-msgid "[OTR] Connection is insecure..."
-msgstr ""
-
-#: src/imotr.cc:232
-msgid "[OTR] Log: "
-msgstr ""
-
-#: src/imotr.cc:314
-msgid "[OTR] Error while encrypting message... no message sent!"
-msgstr ""
-
-#: src/imotr.cc:316
+#: src/imotr.cc:336
 msgid "      recipient:   "
 msgstr ""
 
-#: src/imotr.cc:378 src/imotr.cc:397
+#: src/imotr.cc:398 src/imotr.cc:417
 msgid "[OTR] Error: At the moment, only jabber is supported"
 msgstr ""
 
-#: src/imotr.cc:386
+#: src/imotr.cc:406
 msgid "[OTR] Trying to start a secure session with \""
 msgstr ""
 
-#: src/imotr.cc:405
+#: src/imotr.cc:425
 msgid "[OTR] Ending secure session with \""
 msgstr ""
 
-#: src/imotr.cc:413
+#: src/imotr.cc:433
 #, fuzzy
 msgid "yes/no"
 msgstr "da"
 
-#: src/imotr.cc:413 src/imotr.cc:414 src/imotr.cc:416 src/imotr.cc:420
-#: src/icqface.cc:47 src/icqface.cc:122
+#: src/imotr.cc:433 src/imotr.cc:434 src/imotr.cc:436 src/icqface.cc:47
+#: src/icqface.cc:122
 msgid "no"
 msgstr "nu"
 
-#: src/imotr.cc:414 src/imotr.cc:419 src/icqface.cc:47
+#: src/imotr.cc:434 src/imotr.cc:439 src/icqface.cc:47
 msgid "yes"
 msgstr "da"
 
-#: src/imotr.cc:416
+#: src/imotr.cc:436
 msgid " Please type 'yes' or 'no': "
 msgstr ""
 
-#: src/imotr.cc:462
+#: src/imotr.cc:482
 msgid " Private keys "
 msgstr ""
 
-#: src/imotr.cc:470
+#: src/imotr.cc:490
 msgid "Error calculating Fingerprint"
 msgstr ""
 
-#: src/imotr.cc:472
+#: src/imotr.cc:492
 #, fuzzy
 msgid " Account: "
 msgstr " Conturi.."
 
-#: src/imotr.cc:473
+#: src/imotr.cc:493
 #, fuzzy
 msgid " Protocol:    "
 msgstr " Funcţie : %s "
 
-#: src/imotr.cc:474 src/imotr.cc:498
+#: src/imotr.cc:494 src/imotr.cc:518
 msgid " Fingerprint: "
 msgstr ""
 
-#: src/imotr.cc:475 src/imotr.cc:501
+#: src/imotr.cc:495 src/imotr.cc:521
 msgid " Forget key "
 msgstr ""
 
-#: src/imotr.cc:481
+#: src/imotr.cc:501
 msgid " Public keys "
 msgstr ""
 
-#: src/imotr.cc:488
+#: src/imotr.cc:508
 #, fuzzy
 msgid " User: "
 msgstr "Vârstă: "
 
-#: src/imotr.cc:489
+#: src/imotr.cc:509
 #, fuzzy
 msgid " Protocol: "
 msgstr " Funcţie : %s "
 
-#: src/imotr.cc:490
+#: src/imotr.cc:510
 #, fuzzy
 msgid " Account:  "
 msgstr " Conturi.."
 
-#: src/imotr.cc:495
+#: src/imotr.cc:515
 #, fuzzy
 msgid "Yes"
 msgstr "da"
 
-#: src/imotr.cc:495
+#: src/imotr.cc:515
 #, fuzzy
 msgid "No"
 msgstr "Noi"
 
-#: src/imotr.cc:499
+#: src/imotr.cc:519
 #, fuzzy
 msgid " Verified: "
 msgstr " Caută profile "
 
-#: src/imotr.cc:507
+#: src/imotr.cc:527
 msgid " Active fingerprint: "
 msgstr ""
 
-#: src/imotr.cc:523 src/imotr.cc:543
+#: src/imotr.cc:543 src/imotr.cc:563
 msgid "Do you want to forget the selected key?"
 msgstr ""
 
-#: src/imotr.cc:536
+#: src/imotr.cc:556
 msgid "Do you want verify the selected key?"
 msgstr ""
 
-#: src/imotr.cc:570 src/imotr.cc:597
+#: src/imotr.cc:590 src/imotr.cc:617
 msgid "No Jabber"
 msgstr ""
 
-#: src/imotr.cc:580 src/imotr.cc:607
+#: src/imotr.cc:600 src/imotr.cc:627
 msgid "No OTR"
 msgstr ""
 
-#: src/imotr.cc:585
+#: src/imotr.cc:605
 msgid "Plaintext"
 msgstr ""
 
-#: src/imotr.cc:586
+#: src/imotr.cc:606
 msgid "Encrypted"
 msgstr ""
 
-#: src/imotr.cc:587
+#: src/imotr.cc:607
 msgid "Finished"
 msgstr "Terminat"
 
-#: src/imotr.cc:588
+#: src/imotr.cc:608
 #, fuzzy
 msgid "Unknown"
 msgstr "IM necunoscut"
 
-#: src/imotr.cc:611
+#: src/imotr.cc:631
 msgid "No Encryption"
 msgstr ""
 
-#: src/imotr.cc:615
+#: src/imotr.cc:635
 msgid "Verified"
 msgstr ""
 
-#: src/imotr.cc:617
+#: src/imotr.cc:637
 msgid "Unverified"
 msgstr ""
 
@@ -3470,6 +3805,11 @@ msgstr "F2 pt URL-uri, ESC inchide"
 msgid "user info for %s"
 msgstr "Informaţii utilizator"
 
+#: src/icqface.cc:1456 src/icqface.cc:1460 src/icqface.cc:1466
+#: src/icqface.cc:1472
+msgid "Info"
+msgstr "Info"
+
 #: src/icqface.cc:1456
 msgid "Check"
 msgstr ""
@@ -3700,6 +4040,14 @@ msgstr "S caută, L din nou, ESC anulează"
 #: src/icqface.cc:3348
 msgid "search for: "
 msgstr "caută: "
+
+#, fuzzy
+#~ msgid "      protocol:    "
+#~ msgstr " Funcţie : %s "
+
+#, fuzzy
+#~ msgid "      username:    "
+#~ msgstr " nume utilizator: "
 
 #, fuzzy
 #~ msgid "+ [yahoo] rejected by %s: %s"

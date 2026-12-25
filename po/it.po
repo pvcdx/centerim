@@ -9,23 +9,23 @@ msgstr ""
 "Project-Id-Version: centerim 3.13.3\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2010-11-23 20:17+0100\n"
+"POT-Creation-Date: 2026-12-25 22:53+0100\n"
 "PO-Revision-Date: 2001-07-08 05:03+02:00\n"
 "Last-Translator: Stéphane Bisinger <stephane.bisinger@gmail.com>\n"
 "Language-Team: Italiano <it@li.org>\n"
-"Language: \n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 # src/centerim.cc:65 src/icqdialogs.cc:87
-#: src/centerim.cc:138
+#: src/centerim.cc:144
 #, fuzzy
 msgid "password: "
 msgstr "Password: "
 
 # src/centerim.cc:201
-#: src/centerim.cc:174
+#: src/centerim.cc:180
 #, c-format
 msgid "%s contact menu, %s status, %s general, %s/%s next/prev chat, %s quit"
 msgstr ""
@@ -33,247 +33,253 @@ msgstr ""
 "prec/succ, %s esci"
 
 # src/centerim.cc:241
-#: src/centerim.cc:274
+#: src/centerim.cc:280
 #, c-format
 msgid "Ignore all events from %s?"
 msgstr "Ignorare tutti gli eventi provenienti da %s?"
 
 # src/icqhook.cc:73
-#: src/centerim.cc:278
+#: src/centerim.cc:284
 #, c-format
 msgid "Remove %s from the contact list as well?"
 msgstr "Rimuovere %s anche dalla lista dei contatti?"
 
 # src/centerim.cc:285
-#: src/centerim.cc:312
+#: src/centerim.cc:320
+#, fuzzy, c-format
+msgid "Are you sure you want to leave and remove %s?"
+msgstr "Sei sicuro di voler eliminare %s?"
+
+# src/centerim.cc:285
+#: src/centerim.cc:321
 #, c-format
 msgid "Are you sure want to remove %s?"
 msgstr "Sei sicuro di voler eliminare %s?"
 
 # src/centerim.cc:292
-#: src/centerim.cc:320
+#: src/centerim.cc:330
 msgid "New nickname to show: "
 msgstr "Nuovo nick da mostrare: "
 
-#: src/centerim.cc:329
+#: src/centerim.cc:339
 msgid "Select a group to move the user to"
 msgstr "Seleziona un gruppo in cui spostare l'utente"
 
-#: src/centerim.cc:347
+#: src/centerim.cc:357
 msgid "+ cannot fetch away messages being offline"
 msgstr "+ impossibile recuperare il messaggio di away quando non si è connessi"
 
-#: src/centerim.cc:427
+#: src/centerim.cc:437
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! impossibile connettersi, lo spazio libero su disco è inferiore a 10k"
 
 # src/icqface.cc:598 src/icqface.cc:655
-#: src/centerim.cc:460 src/accountmanager.cc:255
+#: src/centerim.cc:470 src/accountmanager.cc:266
 msgid "away message"
 msgstr "messaggio di away"
 
-#: src/centerim.cc:471
+#: src/centerim.cc:481
 #, c-format
 msgid "! support for %s was disabled at build time"
 msgstr "! il supporto per %s è stato disabilitato alla compilazione"
 
 # src/centerim.cc:549
-#: src/centerim.cc:692 src/centerim.cc:747
+#: src/centerim.cc:702 src/centerim.cc:757
 #, c-format
 msgid "+ new mail arrived, %d messages"
 msgstr "+ è arrivata nuova posta, %d messaggi"
 
 # src/centerim.cc:549
-#: src/centerim.cc:694 src/centerim.cc:749
+#: src/centerim.cc:704 src/centerim.cc:759
 #, c-format
 msgid "+ [%02d:%02d:%02d] new mail arrived, %d messages"
 msgstr "+ [%02d:%02d:%02d] è arrivata nuova posta, %d messaggi"
 
 # src/centerim.cc:550
-#: src/centerim.cc:697 src/centerim.cc:752
+#: src/centerim.cc:707 src/centerim.cc:762
 #, c-format
 msgid "+ last msg from %s"
 msgstr "+ ultimo messaggio da %s"
 
-#: src/centerim.cc:796
+#: src/centerim.cc:806
 #, c-format
 msgid "+ the %s configuration was changed, reloaded"
 msgstr "+ il file di configurazione %s è stato modificato"
 
-#: src/centerim.cc:854
+#: src/centerim.cc:864
 msgid "! another running copy of centerim detected"
 msgstr "! rilevata un'altra copia di centerim in esecuzione"
 
-#: src/centerim.cc:855
+#: src/centerim.cc:865
 #, c-format
 msgid "! this may cause problems. pid %lu"
 msgstr "! questo potrebbe causare problemi. pid %lu"
 
 # src/icqdialogs.cc:561
-#: src/centerim.cc:1008
+#: src/centerim.cc:1018
 msgid "Mobile number: "
 msgstr "Numero di cellulare: "
 
-#: src/centerim.cc:1169
+#: src/centerim.cc:1179
 msgid "directory to save the file(s) to: "
 msgstr "Cartella in cui salvare i files: "
 
-#: src/centerim.cc:1176
+#: src/centerim.cc:1186
 msgid "The specified directory is not writable"
 msgstr "La cartella specificata non è scrivibile"
 
-#: src/centerim.cc:1180
+#: src/centerim.cc:1190
 msgid "The specified directory does not exist"
 msgstr "La cartella specificata non esiste"
 
 # src/icqface.cc:1613
-#: src/centerim.cc:1315
+#: src/centerim.cc:1325
 #, c-format
 msgid "+ no history items for %s"
 msgstr "+ nessuna conversazione salvata per %s"
 
 # src/icqface.cc:1151
-#: src/centerim.cc:1341
+#: src/centerim.cc:1351
 #, c-format
 msgid "+ user %s is already on the list"
 msgstr "+ l'utente %s è già in lista"
 
 # src/icqface.cc:1682
-#: src/centerim.cc:1353
+#: src/centerim.cc:1363
 msgid "Select a group to add the user to"
 msgstr "Seleziona il gruppo a cui aggiungere l'utente"
 
 # src/icqface.cc:1151
-#: src/centerim.cc:1385
+#: src/centerim.cc:1395
 #, c-format
 msgid "+ %s has been added to the list"
 msgstr "+ %s è stato aggiunto alla lista"
 
 # src/icqhook.cc:594
-#: src/centerim.cc:1457
+#: src/centerim.cc:1467
 msgid "+ the user is back"
 msgstr "+ l'utente è tornato"
 
-#: src/centerim.cc:1473
+#: src/centerim.cc:1483
 #, c-format
 msgid "+ [%s] status restored"
 msgstr "+ [%s] stato ripristinato"
 
 # src/icqhook.cc:587
-#: src/centerim.cc:1488
+#: src/centerim.cc:1498
 #, c-format
 msgid "+ [%s] automatically set %s"
 msgstr "+ [%s] impostato automaticamente in %s"
 
 # src/icqface.cc:874
-#: src/centerim.cc:1490
+#: src/centerim.cc:1500
 #, fuzzy
 msgid "away"
 msgstr "Assente"
 
-#: src/centerim.cc:1490
+#: src/centerim.cc:1500
 msgid "n/a"
 msgstr "Non disponibile"
 
-#: src/centerim.cc:1654
+#: src/centerim.cc:1668
 msgid "+ Set N/A after screen detach"
 msgstr ""
 "+ Stato impostato su Non Disponibile dopo aver effettuato il detach di screen"
 
-#: src/centerim.cc:1662
+#: src/centerim.cc:1676
 msgid "! Screen socket path doesn't exist!"
 msgstr "! Il percorso alla socket di screen non esiste!"
 
-#: src/centerim.cc:1663
+#: src/centerim.cc:1677
 msgid "! Correct path or disable screen auto presence change"
 msgstr ""
 "! Correggere il percorso o disabilitare il cambio automatico di stato con "
 "screen"
 
-#: src/centerim.cc:1697
+#: src/centerim.cc:1711
 msgid "! free disk space is less than 10k, going offline"
 msgstr ""
 
-#: src/centerim.cc:1698
+#: src/centerim.cc:1712
 msgid "! otherwise we can lose events and configuration"
 msgstr ""
 
-#: src/centerim.cc:1751
+#: src/centerim.cc:1765
 msgid "Invite to conference.."
 msgstr ""
 
 # src/icqface.cc:1682
-#: src/centerim.cc:1772
+#: src/centerim.cc:1786
 #, fuzzy
 msgid "Select contacts to move"
 msgstr "Seleziona i contatti da aggiungere alla lista"
 
-#: src/centerim.cc:1774
+#: src/centerim.cc:1788
 msgid "Mass move selected users to.."
 msgstr ""
 
-#: src/hooks/rsshook.cc:317
+#: src/hooks/rsshook.cc:203
 msgid "couldn't fetch"
 msgstr ""
 
-#: src/hooks/rsshook.cc:349
+#: src/hooks/rsshook.cc:235
 msgid "wrong XML"
 msgstr ""
 
-#: src/hooks/rsshook.cc:353
+#: src/hooks/rsshook.cc:239
 msgid "no <rss> or <feed> tag found"
 msgstr ""
 
-#: src/hooks/rsshook.cc:362
+#: src/hooks/rsshook.cc:248
 msgid "no <channel> or <entry> tag found"
 msgstr ""
 
 # src/icqface.cc:22 src/icqface.cc:28
-#: src/hooks/rsshook.cc:368
+#: src/hooks/rsshook.cc:254
 #, fuzzy
 msgid "wrong <channel> or <feed> tag"
 msgstr "non cambiare"
 
-#: src/hooks/rsshook.cc:380
+#: src/hooks/rsshook.cc:266
 msgid "success"
 msgstr ""
 
 # src/icqface.cc:651
-#: src/hooks/rsshook.cc:400
+#: src/hooks/rsshook.cc:286
 #, fuzzy
 msgid "Title: "
 msgstr "Titolo"
 
-#: src/hooks/rsshook.cc:401
+#: src/hooks/rsshook.cc:287
 msgid "Published on: "
 msgstr ""
 
 # src/icqdialogs.cc:372 src/icqdialogs.cc:381
-#: src/hooks/rsshook.cc:402
+#: src/hooks/rsshook.cc:288
 #, fuzzy
 msgid "Category: "
 msgstr "Città: "
 
 # src/icqface.cc:1187
-#: src/hooks/rsshook.cc:403
+#: src/hooks/rsshook.cc:289
 #, fuzzy
 msgid "Author: "
 msgstr "Richiesta autorizzazione da %lu"
 
 # src/icqdialogs.cc:388
-#: src/hooks/rsshook.cc:405
+#: src/hooks/rsshook.cc:291
 #, fuzzy
 msgid "Description: "
 msgstr "Posizione: "
 
 # src/icqdialogs.cc:45
-#: src/hooks/rsshook.cc:407
+#: src/hooks/rsshook.cc:293
 #, fuzzy
 msgid "Link: "
 msgstr "nuovo uin"
 
 # src/icqdialogs.cc:568
-#: src/hooks/rsshook.cc:408
+#: src/hooks/rsshook.cc:294
 #, fuzzy
 msgid "Comments: "
 msgstr "commento: "
@@ -502,7 +508,7 @@ msgstr "+ connessione al server icq"
 
 # src/icqface.cc:598 src/icqface.cc:655
 #: src/hooks/jabberhook.cc:764 src/hooks/icqhook.cc:1327
-#: src/hooks/gaduhook.cc:402 src/hooks/irchook.cc:632
+#: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 #, fuzzy
 msgid "Away message:"
 msgstr "homepage"
@@ -672,31 +678,31 @@ msgid "Random Chat User"
 msgstr ""
 
 # src/icqhook.cc:73
-#: src/hooks/gaduhook.cc:161
+#: src/hooks/gaduhook.cc:160
 #, fuzzy
 msgid "+ [gg] connection failed"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:73
-#: src/hooks/gaduhook.cc:164
+#: src/hooks/gaduhook.cc:163
 #, fuzzy, c-format
 msgid "+ [gg] cannot resolve %s"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:73
-#: src/hooks/gaduhook.cc:218
+#: src/hooks/gaduhook.cc:217
 #, fuzzy
 msgid "+ [gg] connection to the server failed"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:73
-#: src/hooks/gaduhook.cc:291
+#: src/hooks/gaduhook.cc:290
 #, fuzzy
 msgid "+ [gg] connection lost"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:73
-#: src/hooks/gaduhook.cc:404
+#: src/hooks/gaduhook.cc:403
 #, fuzzy, c-format
 msgid "+ [gg] no away message from %s, %s"
 msgstr "+ connessione al server icq"
@@ -811,45 +817,39 @@ msgstr ""
 msgid "%s has deopped us."
 msgstr ""
 
-#: src/hooks/ljhook.cc:416 src/hooks/ljhook.cc:741
+#: src/hooks/ljhook.cc:342 src/hooks/ljhook.cc:622
 msgid "+ [lj] user lookup finished"
 msgstr ""
 
 # src/icqhook.cc:73
-#: src/hooks/ljhook.cc:511
-#, fuzzy
-msgid "cannot connect"
-msgstr "+ connessione al server icq"
-
-# src/icqhook.cc:73
-#: src/hooks/ljhook.cc:512
+#: src/hooks/ljhook.cc:393
 #, fuzzy, c-format
 msgid "+ [lj] HTTP failed: %s"
 msgstr "+ connessione al server icq"
 
-#: src/hooks/ljhook.cc:567
+#: src/hooks/ljhook.cc:448
 msgid "Message from the server: "
 msgstr ""
 
 # src/icqhook.cc:73
-#: src/hooks/ljhook.cc:572
+#: src/hooks/ljhook.cc:453
 #, fuzzy, c-format
 msgid "+ [lj] login failed: %s"
 msgstr "+ connessione al server icq"
 
-#: src/hooks/ljhook.cc:576
+#: src/hooks/ljhook.cc:457
 #, c-format
 msgid "+ [lj] posted successully, the id is %s"
 msgstr ""
 
 # src/icqhook.cc:73
-#: src/hooks/ljhook.cc:578
+#: src/hooks/ljhook.cc:459
 #, fuzzy, c-format
 msgid "+ [lj] post error: %s"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:245
-#: src/hooks/ljhook.cc:677
+#: src/hooks/ljhook.cc:558
 #, fuzzy, c-format
 msgid ""
 "The user %s (%s) has added you to his/her friend list\n"
@@ -858,7 +858,7 @@ msgid ""
 msgstr "sei stato aggiunto alla sua lista di contatti"
 
 # src/icqhook.cc:245
-#: src/hooks/ljhook.cc:687
+#: src/hooks/ljhook.cc:568
 #, fuzzy, c-format
 msgid ""
 "The user %s has removed you from his/her friend list\n"
@@ -866,20 +866,20 @@ msgid ""
 "Journal address: %s"
 msgstr "sei stato aggiunto alla sua lista di contatti"
 
-#: src/hooks/ljhook.cc:713
+#: src/hooks/ljhook.cc:594
 msgid "+ [lj] error deleting friend"
 msgstr ""
 
-#: src/hooks/ljhook.cc:715
+#: src/hooks/ljhook.cc:596
 msgid "+ [lj] the user has been removed from your friend list"
 msgstr ""
 
-#: src/hooks/ljhook.cc:720
+#: src/hooks/ljhook.cc:601
 msgid "+ [lj] couldn't add friend"
 msgstr ""
 
 # src/icqface.cc:1151
-#: src/hooks/ljhook.cc:722
+#: src/hooks/ljhook.cc:603
 #, fuzzy, c-format
 msgid "+ [lj] %s was added to friends"
 msgstr "+ %lu è stato aggiunto alla lista"
@@ -912,50 +912,398 @@ msgid "verify the hostname and port"
 msgstr ""
 
 # src/icqhook.cc:73
-#: src/hooks/abstracthook.cc:355
+#: src/hooks/abstracthook.cc:373
 #, fuzzy
 msgid "connecting to the server"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:123
-#: src/hooks/abstracthook.cc:356
+#: src/hooks/abstracthook.cc:374
 #, fuzzy
 msgid "logged in"
 msgstr "+ connesso a"
 
 # src/icqhook.cc:73
-#: src/hooks/abstracthook.cc:357
+#: src/hooks/abstracthook.cc:375
 #, fuzzy, c-format
 msgid "search finished, %d found"
 msgstr "+ connessione al server icq"
 
-#: src/hooks/abstracthook.cc:358
+#: src/hooks/abstracthook.cc:376
 msgid "password was changed successfully"
 msgstr ""
 
 # src/centerim.cc:169
-#: src/hooks/abstracthook.cc:359
+#: src/hooks/abstracthook.cc:377
 #, fuzzy
 msgid "disconnected"
 msgstr "Scollegato"
 
 # src/icqhook.cc:73
-#: src/hooks/abstracthook.cc:360
+#: src/hooks/abstracthook.cc:378
 #, fuzzy, c-format
 msgid "adding %s to the contacts"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:73
-#: src/hooks/abstracthook.cc:361
+#: src/hooks/abstracthook.cc:379
 #, fuzzy, c-format
 msgid "removing %s from the contacts"
 msgstr "+ connessione al server icq"
 
 # src/icqhook.cc:73
-#: src/hooks/abstracthook.cc:362
+#: src/hooks/abstracthook.cc:380
 #, fuzzy, c-format
 msgid "members list fetching finished, %d found"
 msgstr "+ connessione al server icq"
+
+#: src/hooks/matrixhook.cc:45
+msgid "Access token (optional)"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:73
+msgid "the session has expired, logging in again"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:237
+msgid "password or access token missing, see \"Accounts\""
+msgstr ""
+
+# src/icqhook.cc:73
+#: src/hooks/matrixhook.cc:260 src/hooks/matrixhook.cc:266
+#: src/hooks/matrixhook.cc:283 src/hooks/mastodonhook.cc:285
+#: src/hooks/telegramhook.cc:336 src/hooks/telegramhook.cc:352
+#, fuzzy
+msgid "login failed: "
+msgstr "+ connessione al server icq"
+
+#: src/hooks/matrixhook.cc:263
+msgid "there is no Matrix server at this address"
+msgstr ""
+
+# src/icqhook.cc:73
+#: src/hooks/matrixhook.cc:336 src/hooks/mastodonhook.cc:327
+#: src/hooks/mastodonhook.cc:375
+#, fuzzy
+msgid "connection lost: "
+msgstr "+ connessione al server icq"
+
+#: src/hooks/matrixhook.cc:492
+msgid "some older messages were skipped in "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:526
+msgid "[an encrypted message, CenterIM cannot read it]"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:530
+msgid "This room was replaced by another one: "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:552 src/hooks/telegramhook.cc:624
+#: src/hooks/signalhook.cc:419 src/hooks/signalhook.cc:447
+msgid "[edited] "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:557
+msgid "image"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:558 src/hooks/telegramhook.cc:645
+msgid "video"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:559 src/hooks/telegramhook.cc:650
+msgid "audio"
+msgstr ""
+
+# src/icqdialogs.cc:548
+#: src/hooks/matrixhook.cc:560 src/hooks/telegramhook.cc:649
+#: src/hooks/signalhook.cc:485
+#, fuzzy
+msgid "file"
+msgstr " Files "
+
+#: src/hooks/matrixhook.cc:562 src/hooks/telegramhook.cc:651
+msgid "sticker"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:593
+msgid "wants to chat with you"
+msgstr ""
+
+#: src/hooks/matrixhook.cc:593
+msgid "invites you to the room "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:674
+msgid ""
+"The message was NOT sent: this room is encrypted, and CenterIM does not "
+"support encrypted rooms yet."
+msgstr ""
+
+# src/icqface.cc:598 src/icqface.cc:655
+#: src/hooks/matrixhook.cc:745 src/hooks/mastodonhook.cc:667
+#: src/hooks/telegramhook.cc:198 src/hooks/telegramhook.cc:714
+#: src/hooks/signalhook.cc:563
+#, fuzzy
+msgid "The message was NOT delivered: "
+msgstr "homepage"
+
+#: src/hooks/matrixhook.cc:891
+msgid "created the private room "
+msgstr ""
+
+#: src/hooks/matrixhook.cc:894
+msgid "cannot create the room: "
+msgstr ""
+
+# src/icqhook.cc:73
+#: src/hooks/matrixhook.cc:900
+#, fuzzy
+msgid "cannot join "
+msgstr "+ connessione al server icq"
+
+#: src/hooks/matrixhook.cc:931
+msgid "cannot leave the room: "
+msgstr ""
+
+# src/icqface.cc:594 src/icqface.cc:646
+#: src/hooks/mastodonhook.cc:56 src/hooks/telegramhook.cc:52
+#, fuzzy
+msgid "Login code"
+msgstr "CAP"
+
+#: src/hooks/mastodonhook.cc:57
+msgid "Access token (instead of the code)"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:211 src/hooks/mastodonhook.cc:269
+msgid "Home timeline"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:212
+msgid ""
+"To log in, open this address in a web browser and allow the access. Then "
+"enter the code you get as the \"Login code\" under \"Accounts\" in the main "
+"menu."
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:213
+msgid "login code needed, see the home timeline"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:236 src/hooks/telegramhook.cc:403
+msgid "the login code was not accepted: "
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:249
+msgid "the access is no longer valid: "
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:287
+msgid "there is no Mastodon server at this address"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:334
+msgid "some older posts were skipped"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:344
+msgid "boosted"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:414
+msgid "mentioned you in public:"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:420
+msgid "follows you now"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:423
+msgid "wants to follow you"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:429
+msgid "boosted your post"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:429
+msgid "likes your post"
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:550
+msgid ""
+"Unknown command, nothing was posted. There are /reply <number> <text>, /"
+"boost <number> and /fav <number>."
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:555
+msgid ""
+"Nothing was posted: the number of a post is needed, as shown in the "
+"brackets, and a text for /reply."
+msgstr ""
+
+#: src/hooks/mastodonhook.cc:693
+msgid "the only channel is #home, the home timeline"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:53
+msgid "API ID (from my.telegram.org)"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:54
+msgid "API hash (from my.telegram.org)"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:55
+msgid "TDLib library file (optional)"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:94
+msgid "this version of TDLib is too old"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:275
+msgid "API ID and hash are missing, see https://my.telegram.org"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:280
+msgid "the TDLib library is needed, see the README"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:346
+msgid "the login has to be your phone number with the country code"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:359
+msgid "this phone number has no Telegram account"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:363
+msgid "please log in with the official application first"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:370
+msgid "the session was ended from another device"
+msgstr ""
+
+# src/icqhook.cc:73
+#: src/hooks/telegramhook.cc:375
+#, fuzzy
+msgid "connection lost"
+msgstr "+ connessione al server icq"
+
+#: src/hooks/telegramhook.cc:388
+msgid "login code sent, enter it under \"Accounts\""
+msgstr ""
+
+#: src/hooks/telegramhook.cc:389
+msgid "password needed, enter it under \"Accounts\""
+msgstr ""
+
+# src/icqdialogs.cc:88
+#: src/hooks/telegramhook.cc:403
+#, fuzzy
+msgid "the password was not accepted: "
+msgstr "Controlla la password immessa: "
+
+#: src/hooks/telegramhook.cc:600
+msgid "forwarded"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:644
+msgid "photo"
+msgstr ""
+
+# src/icqface.cc:593 src/icqface.cc:645
+#: src/hooks/telegramhook.cc:646
+#, fuzzy
+msgid "animation"
+msgstr "Posizione"
+
+# src/icqface.cc:598 src/icqface.cc:655
+#: src/hooks/telegramhook.cc:647
+#, fuzzy
+msgid "voice message"
+msgstr "homepage"
+
+# src/icqface.cc:598 src/icqface.cc:655
+#: src/hooks/telegramhook.cc:648
+#, fuzzy
+msgid "video message"
+msgstr "homepage"
+
+#: src/hooks/telegramhook.cc:654
+msgid "call"
+msgstr ""
+
+# src/icqface.cc:593 src/icqface.cc:645
+#: src/hooks/telegramhook.cc:656
+#, fuzzy
+msgid "location"
+msgstr "Posizione"
+
+# src/icqface.cc:1656
+#: src/hooks/telegramhook.cc:659
+#, fuzzy
+msgid "contact"
+msgstr "Vai ai contatti"
+
+#: src/hooks/telegramhook.cc:663
+msgid "poll"
+msgstr ""
+
+#: src/hooks/telegramhook.cc:934
+msgid "local data deleted. end the session in the official application"
+msgstr ""
+
+#: src/hooks/signalhook.cc:52
+msgid "signal-cli program (optional)"
+msgstr ""
+
+#: src/hooks/signalhook.cc:53
+msgid "Send read receipts (yes/no)"
+msgstr ""
+
+#: src/hooks/signalhook.cc:149
+msgid "signal-cli has ended"
+msgstr ""
+
+#: src/hooks/signalhook.cc:155 src/hooks/signalhook.cc:299
+msgid "signal-cli has to be installed and linked, see the README"
+msgstr ""
+
+#: src/hooks/signalhook.cc:278
+msgid "cannot start signal-cli: "
+msgstr ""
+
+#: src/hooks/signalhook.cc:423
+msgid "is calling you. CenterIM cannot take calls, use your phone."
+msgstr ""
+
+#: src/hooks/signalhook.cc:473
+msgid "[reaction] "
+msgstr ""
+
+# src/icqface.cc:598 src/icqface.cc:655
+#: src/hooks/signalhook.cc:476
+#, fuzzy
+msgid "[a message was deleted]"
+msgstr "homepage"
+
+#: src/hooks/signalhook.cc:477
+msgid "[sticker]"
+msgstr ""
+
+#: src/hooks/signalhook.cc:601
+msgid "a group can only be joined by its https://signal.group/ link"
+msgstr ""
+
+#: src/hooks/signalhook.cc:614
+msgid "does not use Signal"
+msgstr ""
 
 #: src/icqcontact.cc:825
 msgid "The user has a birthday today"
@@ -1140,7 +1488,7 @@ msgstr "Cellulare"
 # src/icqdialogs.cc:609
 #: src/icqdialogs.cc:229 src/icqdialogs.cc:234 src/icqdialogs.cc:239
 #: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:2040
-#: src/accountmanager.cc:69 src/imcontroller.cc:72 src/imotr.cc:445
+#: src/accountmanager.cc:69 src/imcontroller.cc:72 src/imotr.cc:465
 msgid "Change"
 msgstr "Cambia"
 
@@ -1657,7 +2005,7 @@ msgstr " I dettagli ICQ di %s "
 # src/icqdialogs.cc:609 src/icqface.cc:1314 src/icqface.cc:1394
 # src/icqface.cc:1440
 #: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:1705
-#: src/accountmanager.cc:69 src/imotr.cc:445
+#: src/accountmanager.cc:69 src/imotr.cc:465
 msgid "Done"
 msgstr "Fatto"
 
@@ -2624,7 +2972,7 @@ msgstr ""
 msgid "changed our %s status to %s from %s"
 msgstr ""
 
-#: src/accountmanager.cc:63 src/imotr.cc:439
+#: src/accountmanager.cc:63 src/imotr.cc:459
 msgid " IM account manager "
 msgstr ""
 
@@ -2653,128 +3001,128 @@ msgid " Login : %s "
 msgstr " Telefono : %s "
 
 # src/icqdialogs.cc:54
-#: src/accountmanager.cc:118
+#: src/accountmanager.cc:119
 #, fuzzy, c-format
 msgid " Password (optional) : %s "
 msgstr " Password da impostare : %s "
 
 # src/icqdialogs.cc:62
-#: src/accountmanager.cc:118
+#: src/accountmanager.cc:119
 #, c-format
 msgid " Password : %s "
 msgstr " Password : %s "
 
 # src/icqdialogs.cc:258 src/icqdialogs.cc:267
-#: src/accountmanager.cc:124
+#: src/accountmanager.cc:125
 #, fuzzy, c-format
 msgid " Priority : %s "
 msgstr " Città : %s "
 
 # src/icqdialogs.cc:272
-#: src/accountmanager.cc:129
+#: src/accountmanager.cc:130
 #, fuzzy, c-format
 msgid " Import friend list : %s "
 msgstr " Dipartimento : %s "
 
 # src/icqdialogs.cc:54
-#: src/accountmanager.cc:134
+#: src/accountmanager.cc:135
 #, fuzzy, c-format
 msgid " NickServ password (optional) : %s "
 msgstr " Password da impostare : %s "
 
 # src/icqdialogs.cc:259 src/icqdialogs.cc:268
-#: src/accountmanager.cc:141
+#: src/accountmanager.cc:152
 #, fuzzy, c-format
 msgid " Request receipts: %s "
 msgstr " Stato (Regione) : %s "
 
 # src/icqdialogs.cc:259 src/icqdialogs.cc:268
-#: src/accountmanager.cc:146
+#: src/accountmanager.cc:157
 #, fuzzy, c-format
 msgid " Send OS info: %s "
 msgstr " Stato (Regione) : %s "
 
-#: src/accountmanager.cc:150
+#: src/accountmanager.cc:161
 msgid " Register "
 msgstr ""
 
 # src/icqdialogs.cc:254
-#: src/accountmanager.cc:155
+#: src/accountmanager.cc:166
 #, fuzzy, c-format
 msgid " OpenPGP key: %s "
 msgstr " Sesso : %s "
 
 # src/icqdialogs.cc:244
-#: src/accountmanager.cc:160
+#: src/accountmanager.cc:171
 #, fuzzy, c-format
 msgid " Key passphrase: %s "
 msgstr " Work "
 
 # src/icqdialogs.cc:201 src/icqdialogs.cc:341
-#: src/accountmanager.cc:168
+#: src/accountmanager.cc:179
 #, fuzzy
 msgid " Change nickname "
 msgstr "Soprannome: "
 
 # src/icqface.cc:261
-#: src/accountmanager.cc:169
+#: src/accountmanager.cc:180
 #, fuzzy
 msgid " Update user details "
 msgstr " Aggiorna i tuoi dettagli"
 
 # src/icqface.cc:598 src/icqface.cc:655
-#: src/accountmanager.cc:172
+#: src/accountmanager.cc:183
 #, fuzzy
 msgid " Set away message "
 msgstr "homepage"
 
-#: src/accountmanager.cc:178
+#: src/accountmanager.cc:189
 msgid " Set external status "
 msgstr ""
 
-#: src/accountmanager.cc:181
+#: src/accountmanager.cc:192
 msgid " Drop "
 msgstr ""
 
 # src/icqdialogs.cc:73 src/icqdialogs.cc:639
-#: src/accountmanager.cc:200
+#: src/accountmanager.cc:211
 #, fuzzy
 msgid " user name: "
 msgstr " Nome utente per il proxy : %s "
 
 # src/icqdialogs.cc:45
-#: src/accountmanager.cc:205
+#: src/accountmanager.cc:216
 #, fuzzy
 msgid " uin: "
 msgstr "nuovo uin"
 
 # src/centerim.cc:65 src/icqdialogs.cc:87
-#: src/accountmanager.cc:210 src/accountmanager.cc:266
+#: src/accountmanager.cc:221 src/accountmanager.cc:277
 #, fuzzy
 msgid " password: "
 msgstr "Password: "
 
-#: src/accountmanager.cc:218
+#: src/accountmanager.cc:229
 msgid "Drop the account information first!"
 msgstr ""
 
 # src/icqhook.cc:79
-#: src/accountmanager.cc:232
+#: src/accountmanager.cc:243
 #, fuzzy
 msgid "You have to disconnect the service first!"
 msgstr "+ impossibile connettersi al server icq"
 
 # src/icqdialogs.cc:632
-#: src/accountmanager.cc:241
+#: src/accountmanager.cc:252
 #, fuzzy
 msgid " server address: "
 msgstr " Indirizzo server ICQ : %s "
 
-#: src/accountmanager.cc:285
+#: src/accountmanager.cc:296
 msgid " priority: "
 msgstr ""
 
-#: src/accountmanager.cc:299
+#: src/accountmanager.cc:310
 msgid "PGP key passphrase: "
 msgstr ""
 
@@ -2923,190 +3271,190 @@ msgstr ""
 msgid "registration is not supported"
 msgstr " Stato della registrazione "
 
-#: src/icqconf.cc:208
+#: src/icqconf.cc:218
 #, c-format
 msgid "I do really enjoy the default %s away message of %s %s."
 msgstr ""
 
-#: src/icqconf.cc:1080
+#: src/icqconf.cc:1098
 msgid "+ ERROR: captcha disabled: no questions found!"
 msgstr ""
 
-#: src/icqconf.cc:1340
+#: src/icqconf.cc:1358
 #, c-format
 msgid "+ launched the %s action command"
 msgstr ""
 
-#: src/icqconf.cc:1545
+#: src/icqconf.cc:1572
 msgid "event sending error: not enough parameters"
 msgstr ""
 
-#: src/icqconf.cc:1556
+#: src/icqconf.cc:1583
 msgid "event sending error: only UINs are allowed with icq protocol"
 msgstr ""
 
-#: src/icqconf.cc:1571
+#: src/icqconf.cc:1598
 msgid "event sending error: unknown IM type"
 msgstr ""
 
-#: src/icqconf.cc:1593
+#: src/icqconf.cc:1620
 msgid "event sending error: unknown event type"
 msgstr ""
 
 # src/icqface.cc:1151
-#: src/icqconf.cc:1610
+#: src/icqconf.cc:1637
 #, fuzzy, c-format
 msgid "%s to %s has been put to the queue"
 msgstr "+ %lu è stato aggiunto alla lista"
 
-#: src/icqconf.cc:1616
+#: src/icqconf.cc:1643
 msgid "event sending error: error creating directory for the contact"
 msgstr ""
 
-#: src/icqconf.cc:1663
+#: src/icqconf.cc:1690
 msgid "unknown status character was given"
 msgstr ""
 
-#: src/icqconf.cc:1666
+#: src/icqconf.cc:1693
 msgid "unknown IM type"
 msgstr ""
 
-#: src/icqconf.cc:1669
+#: src/icqconf.cc:1696
 msgid "status change error: "
 msgstr ""
 
 # src/icqdialogs.cc:370
-#: src/icqconf.cc:1680
+#: src/icqconf.cc:1707
 #, fuzzy
 msgid "Usage: "
 msgstr "Età: "
 
-#: src/icqconf.cc:1680
+#: src/icqconf.cc:1707
 msgid " [OPTION]..."
 msgstr ""
 
 # src/icqdialogs.cc:242
-#: src/icqconf.cc:1682
+#: src/icqconf.cc:1709
 #, fuzzy
 msgid "General options:"
 msgstr " Generale "
 
-#: src/icqconf.cc:1683
+#: src/icqconf.cc:1710
 msgid ""
 "  --ascii, -a              use ASCII characters for windows and UI controls"
 msgstr ""
 
-#: src/icqconf.cc:1684
+#: src/icqconf.cc:1711
 msgid "  --basedir, -b <path>     set a custom base directory"
 msgstr ""
 
-#: src/icqconf.cc:1685
+#: src/icqconf.cc:1712
 msgid "  --bind, -B <host/ip>     bind a custom local IP"
 msgstr ""
 
-#: src/icqconf.cc:1686
+#: src/icqconf.cc:1713
 msgid "  --no-xtitles, -T         disable xterm titles"
 msgstr ""
 
-#: src/icqconf.cc:1687
+#: src/icqconf.cc:1714
 msgid ""
 "  --offline, -o            set all protocols status to offline upon start"
 msgstr ""
 
-#: src/icqconf.cc:1688
+#: src/icqconf.cc:1715
 msgid "  --debug, -d              enables debug info logging"
 msgstr ""
 
 # src/icqface.cc:259
-#: src/icqconf.cc:1689
+#: src/icqconf.cc:1716
 #, fuzzy
 msgid "  --help                   display this stuff"
 msgstr " Cambia lo stato ICQ                 s"
 
-#: src/icqconf.cc:1690
+#: src/icqconf.cc:1717
 msgid "  --version, -v            show the program version info"
 msgstr ""
 
 # src/icqface.cc:263
-#: src/icqconf.cc:1692
+#: src/icqconf.cc:1719
 #, fuzzy
 msgid "Events sending options:"
 msgstr " Opzioni di configurazione centerim"
 
-#: src/icqconf.cc:1693
+#: src/icqconf.cc:1720
 msgid "  -s, --send <event type>  event type; can be msg, sms or url"
 msgstr ""
 
-#: src/icqconf.cc:1694
+#: src/icqconf.cc:1721
 msgid ""
 "  -S, --status <status>    change the current IM status. Status; o, _, a, d, "
 "n, c, f, i"
 msgstr ""
 
-#: src/icqconf.cc:1695
+#: src/icqconf.cc:1722
 msgid ""
 "  -p, --proto <protocol>   protocol type; can be icq, yahoo, msn, aim, irc, "
-"jab, rss, lj, gg or infocard"
+"jab, rss, lj, gg, matrix, mastodon, telegram, signal or infocard"
 msgstr ""
 
-#: src/icqconf.cc:1697
+#: src/icqconf.cc:1724
 msgid ""
 "  -t, --to <destination>   destination UIN or nick (depends on protocol)"
 msgstr ""
 
-#: src/icqconf.cc:1698
+#: src/icqconf.cc:1725
 msgid "  -n, --number <phone#>    mobile number to send an event to (sms only)"
 msgstr ""
 
-#: src/icqconf.cc:1700
+#: src/icqconf.cc:1727
 msgid "Report bugs to http://bugzilla.centerim.org/."
 msgstr ""
 
 # src/icqface.cc:1187
-#: src/imevents.cc:297
+#: src/imevents.cc:299
 #, fuzzy
 msgid "Empty authorization request message"
 msgstr "Richiesta autorizzazione da %lu"
 
 # src/icqface.cc:1187
-#: src/imevents.cc:321
+#: src/imevents.cc:323
 #, fuzzy
 msgid "* Authorization request : "
 msgstr "Richiesta autorizzazione da %lu"
 
 # src/icqface.cc:1187
-#: src/imevents.cc:322
+#: src/imevents.cc:324
 #, fuzzy
 msgid "* Authorization : "
 msgstr "Richiesta autorizzazione da %lu"
 
-#: src/imevents.cc:381
+#: src/imevents.cc:383
 msgid "* SMS : "
 msgstr ""
 
 # src/icqface.cc:1474
-#: src/imevents.cc:517
+#: src/imevents.cc:519
 #, fuzzy
 msgid "* Contacts : "
 msgstr "Contatti da %s, %lu"
 
-#: src/imevents.cc:522
+#: src/imevents.cc:524
 msgid "<no nick>"
 msgstr ""
 
-#: src/imevents.cc:604
+#: src/imevents.cc:606
 msgid "* File transfer"
 msgstr ""
 
-#: src/impgp.cc:73
+#: src/impgp.cc:85
 msgid "PGP passphrase required: "
 msgstr ""
 
-#: src/impgp.cc:76
+#: src/impgp.cc:88
 msgid "incorrect PGP passphrase"
 msgstr ""
 
-#: src/impgp.cc:127
+#: src/impgp.cc:134
 msgid "PGP sign error: "
 msgstr ""
 
@@ -3124,222 +3472,220 @@ msgstr ""
 msgid "\" not found"
 msgstr " Ignora l'utente"
 
-#: src/imotr.cc:114
-msgid "Error"
-msgstr ""
-
-#: src/imotr.cc:116
-msgid "Warning"
-msgstr ""
-
-# src/icqface.cc:768
-#: src/imotr.cc:118 src/icqface.cc:1456 src/icqface.cc:1460
-#: src/icqface.cc:1466 src/icqface.cc:1472
-msgid "Info"
-msgstr "Info"
-
-#: src/imotr.cc:122 src/imotr.cc:315
-msgid "      accountname: "
-msgstr ""
-
-# src/icqdialogs.cc:274
-#: src/imotr.cc:123
-#, fuzzy
-msgid "      protocol:    "
-msgstr " Posizione : %s "
-
-# src/icqdialogs.cc:73 src/icqdialogs.cc:639
-#: src/imotr.cc:124
-#, fuzzy
-msgid "      username:    "
-msgstr " Nome utente per il proxy : %s "
-
-#: src/imotr.cc:125
-msgid "      title:       "
-msgstr ""
-
-#: src/imotr.cc:126
-msgid "      primary:     "
-msgstr ""
-
-#: src/imotr.cc:127
-msgid "      secondary:   "
-msgstr ""
-
-#: src/imotr.cc:181
+#: src/imotr.cc:120
 msgid "[OTR] Received unknown fingerprint from \""
 msgstr ""
 
-#: src/imotr.cc:182
+#: src/imotr.cc:121
 msgid "      You can verify it in the OTR options."
 msgstr ""
 
-#: src/imotr.cc:205
+#: src/imotr.cc:144
 msgid "[OTR] Connection is now secure..."
 msgstr ""
 
-#: src/imotr.cc:214
+#: src/imotr.cc:153
 msgid "[OTR] Connection is insecure..."
 msgstr ""
 
-#: src/imotr.cc:232
-msgid "[OTR] Log: "
+#: src/imotr.cc:202
+msgid ""
+"[OTR] The other side wants to verify you with a secret, which is not "
+"supported"
 msgstr ""
 
-#: src/imotr.cc:314
+#: src/imotr.cc:216
+msgid "[OTR] Encryption is required, the message was not sent"
+msgstr ""
+
+#: src/imotr.cc:219
+msgid "[OTR] Error while encrypting, the message was not sent"
+msgstr ""
+
+#: src/imotr.cc:222
+msgid "[OTR] The other side ended the secure session, the message was not sent"
+msgstr ""
+
+#: src/imotr.cc:225
+msgid "[OTR] Error setting up the secure session: "
+msgstr ""
+
+#: src/imotr.cc:228
+msgid ""
+"[OTR] Received an encrypted message outside a secure session, it cannot be "
+"read"
+msgstr ""
+
+#: src/imotr.cc:232
+msgid "[OTR] Received an unreadable encrypted message"
+msgstr ""
+
+#: src/imotr.cc:235
+msgid "[OTR] Error reported by the other side: "
+msgstr ""
+
+#: src/imotr.cc:238
+msgid "[OTR] Warning: the following message was NOT encrypted: "
+msgstr ""
+
+#: src/imotr.cc:334
 msgid "[OTR] Error while encrypting message... no message sent!"
 msgstr ""
 
-#: src/imotr.cc:316
+#: src/imotr.cc:335
+msgid "      accountname: "
+msgstr ""
+
+#: src/imotr.cc:336
 msgid "      recipient:   "
 msgstr ""
 
-#: src/imotr.cc:378 src/imotr.cc:397
+#: src/imotr.cc:398 src/imotr.cc:417
 msgid "[OTR] Error: At the moment, only jabber is supported"
 msgstr ""
 
-#: src/imotr.cc:386
+#: src/imotr.cc:406
 msgid "[OTR] Trying to start a secure session with \""
 msgstr ""
 
-#: src/imotr.cc:405
+#: src/imotr.cc:425
 msgid "[OTR] Ending secure session with \""
 msgstr ""
 
 # src/icqface.cc:15
-#: src/imotr.cc:413
+#: src/imotr.cc:433
 #, fuzzy
 msgid "yes/no"
 msgstr "sì"
 
 # src/icqface.cc:15
-#: src/imotr.cc:413 src/imotr.cc:414 src/imotr.cc:416 src/imotr.cc:420
-#: src/icqface.cc:47 src/icqface.cc:122
+#: src/imotr.cc:433 src/imotr.cc:434 src/imotr.cc:436 src/icqface.cc:47
+#: src/icqface.cc:122
 msgid "no"
 msgstr "no"
 
 # src/icqface.cc:15
-#: src/imotr.cc:414 src/imotr.cc:419 src/icqface.cc:47
+#: src/imotr.cc:434 src/imotr.cc:439 src/icqface.cc:47
 msgid "yes"
 msgstr "sì"
 
-#: src/imotr.cc:416
+#: src/imotr.cc:436
 msgid " Please type 'yes' or 'no': "
 msgstr ""
 
-#: src/imotr.cc:462
+#: src/imotr.cc:482
 msgid " Private keys "
 msgstr ""
 
-#: src/imotr.cc:470
+#: src/imotr.cc:490
 msgid "Error calculating Fingerprint"
 msgstr ""
 
 # src/icqdialogs.cc:246
-#: src/imotr.cc:472
+#: src/imotr.cc:492
 #, fuzzy
 msgid " Account: "
 msgstr " Note "
 
 # src/icqdialogs.cc:274
-#: src/imotr.cc:473
+#: src/imotr.cc:493
 #, fuzzy
 msgid " Protocol:    "
 msgstr " Posizione : %s "
 
-#: src/imotr.cc:474 src/imotr.cc:498
+#: src/imotr.cc:494 src/imotr.cc:518
 msgid " Fingerprint: "
 msgstr ""
 
-#: src/imotr.cc:475 src/imotr.cc:501
+#: src/imotr.cc:495 src/imotr.cc:521
 msgid " Forget key "
 msgstr ""
 
-#: src/imotr.cc:481
+#: src/imotr.cc:501
 msgid " Public keys "
 msgstr ""
 
 # src/icqdialogs.cc:370
-#: src/imotr.cc:488
+#: src/imotr.cc:508
 #, fuzzy
 msgid " User: "
 msgstr "Età: "
 
 # src/icqdialogs.cc:274
-#: src/imotr.cc:489
+#: src/imotr.cc:509
 #, fuzzy
 msgid " Protocol: "
 msgstr " Posizione : %s "
 
 # src/icqdialogs.cc:246
-#: src/imotr.cc:490
+#: src/imotr.cc:510
 #, fuzzy
 msgid " Account:  "
 msgstr " Note "
 
 # src/icqface.cc:15
-#: src/imotr.cc:495
+#: src/imotr.cc:515
 #, fuzzy
 msgid "Yes"
 msgstr "sì"
 
 # src/icqface.cc:58
-#: src/imotr.cc:495
+#: src/imotr.cc:515
 #, fuzzy
 msgid "No"
 msgstr "Nov"
 
 # src/icqface.cc:572
-#: src/imotr.cc:499
+#: src/imotr.cc:519
 #, fuzzy
 msgid " Verified: "
 msgstr "Mai"
 
-#: src/imotr.cc:507
+#: src/imotr.cc:527
 msgid " Active fingerprint: "
 msgstr ""
 
-#: src/imotr.cc:523 src/imotr.cc:543
+#: src/imotr.cc:543 src/imotr.cc:563
 msgid "Do you want to forget the selected key?"
 msgstr ""
 
-#: src/imotr.cc:536
+#: src/imotr.cc:556
 msgid "Do you want verify the selected key?"
 msgstr ""
 
-#: src/imotr.cc:570 src/imotr.cc:597
+#: src/imotr.cc:590 src/imotr.cc:617
 msgid "No Jabber"
 msgstr ""
 
-#: src/imotr.cc:580 src/imotr.cc:607
+#: src/imotr.cc:600 src/imotr.cc:627
 msgid "No OTR"
 msgstr ""
 
-#: src/imotr.cc:585
+#: src/imotr.cc:605
 msgid "Plaintext"
 msgstr ""
 
-#: src/imotr.cc:586
+#: src/imotr.cc:606
 msgid "Encrypted"
 msgstr ""
 
-#: src/imotr.cc:587
+#: src/imotr.cc:607
 msgid "Finished"
 msgstr ""
 
-#: src/imotr.cc:588
+#: src/imotr.cc:608
 msgid "Unknown"
 msgstr ""
 
-#: src/imotr.cc:611
+#: src/imotr.cc:631
 msgid "No Encryption"
 msgstr ""
 
-#: src/imotr.cc:615
+#: src/imotr.cc:635
 msgid "Verified"
 msgstr ""
 
-#: src/imotr.cc:617
+#: src/imotr.cc:637
 msgid "Unverified"
 msgstr ""
 
@@ -4018,6 +4364,12 @@ msgstr "F2 per URL, ESC chiude"
 msgid "user info for %s"
 msgstr ""
 
+# src/icqface.cc:768
+#: src/icqface.cc:1456 src/icqface.cc:1460 src/icqface.cc:1466
+#: src/icqface.cc:1472
+msgid "Info"
+msgstr "Info"
+
 #: src/icqface.cc:1456
 msgid "Check"
 msgstr ""
@@ -4285,6 +4637,16 @@ msgstr "S Cerca, L Ancora, ESC annulla"
 #: src/icqface.cc:3348
 msgid "search for: "
 msgstr "cerca: "
+
+# src/icqdialogs.cc:274
+#, fuzzy
+#~ msgid "      protocol:    "
+#~ msgstr " Posizione : %s "
+
+# src/icqdialogs.cc:73 src/icqdialogs.cc:639
+#, fuzzy
+#~ msgid "      username:    "
+#~ msgstr " Nome utente per il proxy : %s "
 
 # src/icqhook.cc:73
 #, fuzzy
