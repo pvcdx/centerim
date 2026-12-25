@@ -46,7 +46,8 @@ static const string seventtype[imevent::imeventtype_size] = {
 
 // -- basic imevent class -----------------------------------------------------
 
-imevent::imevent() : acknowledged(false){
+imevent::imevent(): type(imeventtype_size), direction(incoming),
+    senttimestamp(0), timestamp(0), acknowledged(false) {
 }
 
 imevent::imevent(const imcontact &acont, imdirection adir, imeventtype atype, time_t asenttimestamp)
@@ -54,7 +55,8 @@ imevent::imevent(const imcontact &acont, imdirection adir, imeventtype atype, ti
   senttimestamp(asenttimestamp ? asenttimestamp : timer_current), acknowledged(false) {
 }
 
-imevent::imevent(ifstream &f) {
+imevent::imevent(ifstream &f): type(imeventtype_size), direction(incoming),
+    senttimestamp(0), timestamp(0), acknowledged(false) {
     read(f);
 }
 

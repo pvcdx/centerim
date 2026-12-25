@@ -447,6 +447,10 @@ void matrixhook::gotstate(const string &id, const json &ev) {
 	    rename(key, name);
 	}
 
+	/* a direct chat that is just being created here */
+	if(creating.count(key) && jbool(content, {"is_direct"}))
+	    setdirect(key, id);
+
 	if(key == userid && jstr(content, {"membership"}) == "join")
 	    r.joinedts = jint(ev, {"origin_server_ts"});
     }

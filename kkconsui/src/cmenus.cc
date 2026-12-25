@@ -22,6 +22,7 @@
 *
 */
 
+#include <wchar.h>
 #include "cmenus.h"
 
 verticalmenu::verticalmenu(int px1, int py1, int px2, int py2, int pncolor, int pscolor)
@@ -160,6 +161,21 @@ bool verticalmenu::shownelem(int n, int selected) {
 			case 8: addch(LRCORNER); break;
 			case 9: addch(URCORNER); break;
 			default:
+			    if(c >= 0xC0) {
+				/* a multibyte character takes more bytes
+				 * than columns */
+				wchar_t wc;
+				mbstate_t mbs;
+				size_t len;
+				int width;
+
+				memset(&mbs, 0, sizeof(mbs));
+				len = mbrtowc(&wc, buf.c_str()+i-x1, buf.size()-(i-x1), &mbs);
+
+				if(len > 1 && len < (size_t) -2 && (width = wcwidth(wc)) >= 0)
+				    extra += len-width;
+			    }
+
 			    printchar(c);
 			    break;
 		    }

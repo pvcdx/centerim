@@ -8,6 +8,7 @@
 
 struct imsearchparams {
     imsearchparams() {
+	pname = infocard;
 	onlineonly = sincelast = reverse = photo = false;
 	uin = checkfrequency = 0;
 	minage = maxage = country = language = randomgroup = 0;
@@ -15,7 +16,7 @@ struct imsearchparams {
 	agerange = ICQ2000::RANGE_NORANGE;
     };
 
-    imsearchparams(const string &name) {
+    imsearchparams(const string &name): imsearchparams() {
 	load(name);
     };
 

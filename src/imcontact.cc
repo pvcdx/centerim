@@ -28,7 +28,7 @@
 
 imcontact contactroot(0, icq);
 
-imcontact::imcontact() {
+imcontact::imcontact(): uin(0), pname(infocard) {
 }
 
 imcontact::imcontact(unsigned long auin, protocolname apname) {
