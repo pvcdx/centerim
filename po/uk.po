@@ -2,13 +2,13 @@
 # Copyright (C) 2002 Free Software Foundation, Inc.
 # Olexander Kunytsa <kunia@ukma.kiev.ua>, 2001.
 #
-#: src/hooks/jabberhook.cc:2181
+#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.7.2\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 00:34+0100\n"
+"POT-Creation-Date: 2026-12-26 01:59+0100\n"
 "PO-Revision-Date: 2002-06-12 12:15+0300\n"
 "Last-Translator: Cawko Xakep <xakep@snark.ukma.kiev.ua>\n"
 "Language-Team: Ukrainian <linux@linux.org.ua>\n"
@@ -65,7 +65,7 @@ msgstr "+ не можу витягти автоповідомлення, кол�
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr "! на диску менше 10К вільного простору, відключємося"
 
-#: src/centerim.cc:470 src/accountmanager.cc:268
+#: src/centerim.cc:470 src/accountmanager.cc:270
 msgid "away message"
 msgstr "автоповідомлення"
 
@@ -74,122 +74,122 @@ msgstr "автоповідомлення"
 msgid "! support for %s was disabled at build time"
 msgstr ""
 
-#: src/centerim.cc:702 src/centerim.cc:757
+#: src/centerim.cc:702 src/centerim.cc:756
 #, fuzzy, c-format
 msgid "+ new mail arrived, %d messages"
 msgstr "+ [%02d:%02d:%02d] нова пошта! %d листів"
 
-#: src/centerim.cc:704 src/centerim.cc:759
+#: src/centerim.cc:704 src/centerim.cc:758
 #, c-format
 msgid "+ [%02d:%02d:%02d] new mail arrived, %d messages"
 msgstr "+ [%02d:%02d:%02d] нова пошта! %d листів"
 
-#: src/centerim.cc:707 src/centerim.cc:762
+#: src/centerim.cc:707 src/centerim.cc:761
 #, c-format
 msgid "+ last msg from %s"
 msgstr "+ останнє повідомлення від %s"
 
-#: src/centerim.cc:806
+#: src/centerim.cc:805
 #, c-format
 msgid "+ the %s configuration was changed, reloaded"
 msgstr ""
 
-#: src/centerim.cc:864
+#: src/centerim.cc:863
 msgid "! another running copy of centerim detected"
 msgstr "! Вже одна копія centerim працює"
 
-#: src/centerim.cc:865
+#: src/centerim.cc:864
 #, c-format
 msgid "! this may cause problems. pid %lu"
 msgstr "! це може призвести до проблем. номер процесу %lu"
 
-#: src/centerim.cc:1018
+#: src/centerim.cc:1021
 msgid "Mobile number: "
 msgstr "Номер мобіли: "
 
-#: src/centerim.cc:1179
+#: src/centerim.cc:1186
 msgid "directory to save the file(s) to: "
 msgstr ""
 
-#: src/centerim.cc:1186
+#: src/centerim.cc:1193
 msgid "The specified directory is not writable"
 msgstr ""
 
-#: src/centerim.cc:1190
+#: src/centerim.cc:1197
 msgid "The specified directory does not exist"
 msgstr ""
 
-#: src/centerim.cc:1325
+#: src/centerim.cc:1341
 #, c-format
 msgid "+ no history items for %s"
 msgstr "+ історія замовчує про %s"
 
-#: src/centerim.cc:1351
+#: src/centerim.cc:1367
 #, c-format
 msgid "+ user %s is already on the list"
 msgstr "+ %s вже у контакт-лісті"
 
-#: src/centerim.cc:1363
+#: src/centerim.cc:1379
 msgid "Select a group to add the user to"
 msgstr "Виберіть групу, в яку треба перемістити користувача"
 
-#: src/centerim.cc:1395
+#: src/centerim.cc:1411
 #, c-format
 msgid "+ %s has been added to the list"
 msgstr "+ %s додано у контакт-ліст"
 
-#: src/centerim.cc:1467
+#: src/centerim.cc:1483
 msgid "+ the user is back"
 msgstr "+ користувач повернувся"
 
-#: src/centerim.cc:1483
+#: src/centerim.cc:1499
 #, c-format
 msgid "+ [%s] status restored"
 msgstr "+ [%s] статус відновлено"
 
-#: src/centerim.cc:1498
+#: src/centerim.cc:1514
 #, c-format
 msgid "+ [%s] automatically set %s"
 msgstr "+ [%s] авто зміна статусу: %s"
 
-#: src/centerim.cc:1500
+#: src/centerim.cc:1516
 msgid "away"
 msgstr "відійшoв"
 
-#: src/centerim.cc:1500
+#: src/centerim.cc:1516
 msgid "n/a"
 msgstr "н/д"
 
-#: src/centerim.cc:1668
+#: src/centerim.cc:1684
 msgid "+ Set N/A after screen detach"
 msgstr ""
 
-#: src/centerim.cc:1676
+#: src/centerim.cc:1692
 msgid "! Screen socket path doesn't exist!"
 msgstr ""
 
-#: src/centerim.cc:1677
+#: src/centerim.cc:1693
 msgid "! Correct path or disable screen auto presence change"
 msgstr ""
 
-#: src/centerim.cc:1711
+#: src/centerim.cc:1727
 msgid "! free disk space is less than 10k, going offline"
 msgstr "! на диску менше 10К вільного простору, відключємося"
 
-#: src/centerim.cc:1712
+#: src/centerim.cc:1728
 msgid "! otherwise we can lose events and configuration"
 msgstr "! інакше можна втратити конфігурацію та облік подій"
 
-#: src/centerim.cc:1765
+#: src/centerim.cc:1781
 msgid "Invite to conference.."
 msgstr ""
 
-#: src/centerim.cc:1786
+#: src/centerim.cc:1802
 #, fuzzy
 msgid "Select contacts to move"
 msgstr "Виберіть контакти щоби додати в ліст"
 
-#: src/centerim.cc:1788
+#: src/centerim.cc:1804
 msgid "Mass move selected users to.."
 msgstr ""
 
@@ -257,7 +257,7 @@ msgstr "коментар: "
 msgid "+ [yahoo] cannot connect: "
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:178 src/hooks/msnhook.cc:909
+#: src/hooks/yahoohook.cc:178 src/hooks/msnhook.cc:910
 msgid "could not resolve hostname"
 msgstr ""
 
@@ -269,174 +269,174 @@ msgstr ""
 msgid "verify the pager host and port entered"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:448
+#: src/hooks/yahoohook.cc:450
 #, fuzzy, c-format
 msgid "+ [yahoo] leaving the %s conference"
 msgstr "+ [yahoo] під'єднання до серверу"
 
-#: src/hooks/yahoohook.cc:686
+#: src/hooks/yahoohook.cc:690
 msgid "Please join my conference."
 msgstr ""
 
-#: src/hooks/yahoohook.cc:699
+#: src/hooks/yahoohook.cc:703
 msgid "Custom status message:"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:703
+#: src/hooks/yahoohook.cc:707
 #, fuzzy, c-format
 msgid "+ [yahoo] cannot fetch away msg from %s, %s (maybe no away msg set)"
 msgstr "+ [icq] не можу витягти автоповідомлення від %s, %s"
 
-#: src/hooks/yahoohook.cc:779
+#: src/hooks/yahoohook.cc:783
 #, fuzzy
 msgid "+ [yahoo] cannot login"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:785
+#: src/hooks/yahoohook.cc:789
 #, fuzzy
 msgid "+ [yahoo] cannot login: username and password mismatch"
 msgstr "невірні пароль та ім'я користувача"
 
-#: src/hooks/yahoohook.cc:791
+#: src/hooks/yahoohook.cc:795
 #, fuzzy
 msgid "+ [yahoo] cannot login: username doesn't exist"
 msgstr "невірні пароль та ім'я користувача"
 
-#: src/hooks/yahoohook.cc:797
+#: src/hooks/yahoohook.cc:801
 msgid "+ [yahoo] cannot login: the account has been blocked"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:798
+#: src/hooks/yahoohook.cc:802
 #, c-format
 msgid "+ to reactivate visit %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:802
+#: src/hooks/yahoohook.cc:806
 #, fuzzy
 msgid "+ [yahoo] another logon detected"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:809
+#: src/hooks/yahoohook.cc:813
 #, fuzzy
 msgid "+ [yahoo] server closed socket"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:932
+#: src/hooks/yahoohook.cc:936
 #, c-format
 msgid ""
 "The user %s has invited you to the %s conference, the topic there is: %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:937
+#: src/hooks/yahoohook.cc:941
 msgid "Current conference members are: "
 msgstr ""
 
-#: src/hooks/yahoohook.cc:957
+#: src/hooks/yahoohook.cc:961
 msgid "Auto-joined the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:967
+#: src/hooks/yahoohook.cc:971
 #, c-format
 msgid "The user %s has declined your invitation to join the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:977
+#: src/hooks/yahoohook.cc:981
 #, c-format
 msgid "The user %s has joined the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:992
+#: src/hooks/yahoohook.cc:996
 #, c-format
 msgid "The user %s has left the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1032 src/hooks/icqhook.cc:1273
-#: src/hooks/msnhook.cc:713
+#: src/hooks/yahoohook.cc:1036 src/hooks/icqhook.cc:1281
+#: src/hooks/msnhook.cc:714
 #, fuzzy
 msgid "The user has added you to his/her contact list"
 msgstr "* Користувач додав Вас до свого контакт-ліста"
 
-#: src/hooks/yahoohook.cc:1036
+#: src/hooks/yahoohook.cc:1040
 #, fuzzy
 msgid "the message was: "
 msgstr "* Автоповідомлення:"
 
-#: src/hooks/yahoohook.cc:1054
+#: src/hooks/yahoohook.cc:1058
 #, fuzzy, c-format
 msgid "+ [yahoo] e-mail from %s, %s"
 msgstr "+ [msn] електронна пошта від %s <%s>, %s"
 
-#: src/hooks/yahoohook.cc:1061
+#: src/hooks/yahoohook.cc:1065
 #, fuzzy, c-format
 msgid "+ [yahoo] system (%s): %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:1070
+#: src/hooks/yahoohook.cc:1074
 #, fuzzy, c-format
 msgid "+ [yahoo] fatal error: %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:1074
+#: src/hooks/yahoohook.cc:1078
 #, fuzzy, c-format
 msgid "[yahoo] error %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:1154
+#: src/hooks/yahoohook.cc:1158
 #, fuzzy
 msgid "+ [yahoo] direct connection failed"
 msgstr "+ [icq] від'єднано"
 
-#: src/hooks/yahoohook.cc:1195
+#: src/hooks/yahoohook.cc:1199
 #, fuzzy
 msgid "+ [yahoo] chat_cat_xml"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:1199
+#: src/hooks/yahoohook.cc:1203
 #, fuzzy
 msgid "+ [yahoo] chat_join"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:1203
+#: src/hooks/yahoohook.cc:1207
 #, fuzzy
 msgid "+ [yahoo] chat_userjoin"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:1207
+#: src/hooks/yahoohook.cc:1211
 #, fuzzy
 msgid "+ [yahoo] chat_userleave"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:1211
+#: src/hooks/yahoohook.cc:1215
 #, fuzzy, c-format
 msgid "+ [yahoo] chat_message from %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:1257
+#: src/hooks/yahoohook.cc:1261
 #, fuzzy
 msgid "+ [yahoo] chat_yahooerror"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:1261
+#: src/hooks/yahoohook.cc:1265
 #, fuzzy
 msgid "+ [yahoo] chat_yahoologout"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:1265
+#: src/hooks/yahoohook.cc:1269
 #, fuzzy
 msgid "+ [yahoo] yahoo connect"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/yahoohook.cc:1273
+#: src/hooks/yahoohook.cc:1277
 #, fuzzy, c-format
 msgid "+ [yahoo] get_ip_addr %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/yahoohook.cc:1278
+#: src/hooks/yahoohook.cc:1282
 #, c-format
 msgid "+ [yahoo] yahoo buddy_change_group %s from %s to %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1288
+#: src/hooks/yahoohook.cc:1292
 msgid "The user has buzzed you"
 msgstr ""
 
@@ -467,65 +467,65 @@ msgstr ""
 msgid "+ [jab] warning: the connection is not encrypted"
 msgstr "+ [aim] під'єднання до серверу"
 
-#: src/hooks/jabberhook.cc:716
+#: src/hooks/jabberhook.cc:718
 #, fuzzy, c-format
 msgid "+ [jab] unregistering from the %s agent"
 msgstr "+ [aim] видаляємо %s з контактів"
 
-#: src/hooks/jabberhook.cc:831 src/hooks/icqhook.cc:1327
+#: src/hooks/jabberhook.cc:836 src/hooks/icqhook.cc:1335
 #: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 #, fuzzy
 msgid "Away message:"
 msgstr "* Автоповідомлення:"
 
-#: src/hooks/jabberhook.cc:833
+#: src/hooks/jabberhook.cc:838
 #, fuzzy, c-format
 msgid "+ [jab] no away message from %s, %s"
 msgstr "+ [icq] не можу витягти автоповідомлення від %s, %s"
 
-#: src/hooks/jabberhook.cc:857
+#: src/hooks/jabberhook.cc:862
 msgid "Wrong nickname given, cannot register"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:874
+#: src/hooks/jabberhook.cc:879
 #, fuzzy
 msgid "Unable to connect"
 msgstr "не можу під'єднатися до сервера"
 
-#: src/hooks/jabberhook.cc:1846 src/hooks/irchook.cc:1328
+#: src/hooks/jabberhook.cc:1859 src/hooks/irchook.cc:1325
 #, c-format
 msgid "The remote is using %s"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:1991 src/hooks/jabberhook.cc:1999
+#: src/hooks/jabberhook.cc:2004 src/hooks/jabberhook.cc:2012
 #: src/icqdialogs.cc:50
 #, fuzzy
 msgid "unknown"
 msgstr "невідомий тип комунікатора"
 
-#: src/hooks/jabberhook.cc:2024
+#: src/hooks/jabberhook.cc:2037
 msgid "+ [jab] the same resource has logged in elsewhere"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2027
+#: src/hooks/jabberhook.cc:2040
 #, fuzzy, c-format
 msgid "+ [jab] server error: %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/jabberhook.cc:2160
+#: src/hooks/jabberhook.cc:2173
 msgid "Default Jabber conference server"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2285 src/hooks/jabberhook.cc:2293
+#: src/hooks/jabberhook.cc:2298 src/hooks/jabberhook.cc:2306
 #, fuzzy, c-format
 msgid "+ [jab] error: %s"
 msgstr "+ [yahoo] повідомлення не принято"
 
-#: src/hooks/jabberhook.cc:2445
+#: src/hooks/jabberhook.cc:2451
 msgid "The user wants to subscribe to your network presence updates"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2460
+#: src/hooks/jabberhook.cc:2466
 msgid ""
 "The user has removed you from his contact list (unsubscribed you, using the "
 "Jabber language)"
@@ -557,73 +557,73 @@ msgstr "На цього користувача немає профілю."
 msgid "+ [aim] password sent"
 msgstr "+ [aim] пароль відіслано"
 
-#: src/hooks/icqhook.cc:1051
+#: src/hooks/icqhook.cc:1059
 msgid "as requested"
 msgstr "як запитувалося"
 
-#: src/hooks/icqhook.cc:1052
+#: src/hooks/icqhook.cc:1060
 msgid "socket problems"
 msgstr "проблеми socket'ів"
 
-#: src/hooks/icqhook.cc:1053
+#: src/hooks/icqhook.cc:1061
 msgid "bad username"
 msgstr "невірне ім'я користувача"
 
-#: src/hooks/icqhook.cc:1054
+#: src/hooks/icqhook.cc:1062
 msgid "turboing"
 msgstr "зачасті спроби"
 
-#: src/hooks/icqhook.cc:1055
+#: src/hooks/icqhook.cc:1063
 msgid "bad password"
 msgstr "невірний пароль"
 
-#: src/hooks/icqhook.cc:1056
+#: src/hooks/icqhook.cc:1064
 msgid "username and password mismatch"
 msgstr "невірні пароль та ім'я користувача"
 
-#: src/hooks/icqhook.cc:1057
+#: src/hooks/icqhook.cc:1065
 msgid "dual login detected"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1065
+#: src/hooks/icqhook.cc:1073
 #, fuzzy
 msgid "+ [icq] cannot connect"
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/icqhook.cc:1065
+#: src/hooks/icqhook.cc:1073
 msgid "+ [icq] disconnected"
 msgstr "+ [icq] від'єднано"
 
-#: src/hooks/icqhook.cc:1076
+#: src/hooks/icqhook.cc:1084
 msgid "icq disconnection reason"
 msgstr "причина від'єднання від icq"
 
-#: src/hooks/icqhook.cc:1254
+#: src/hooks/icqhook.cc:1262
 #, fuzzy
 msgid "The user has accepted your authorization request"
 msgstr "* Користувач додав Вас до свого контакт-ліста"
 
-#: src/hooks/icqhook.cc:1258
+#: src/hooks/icqhook.cc:1266
 #, fuzzy
 msgid "The user has rejected your authorization request; the message was: "
 msgstr "Порожній запит авторизації"
 
-#: src/hooks/icqhook.cc:1313
+#: src/hooks/icqhook.cc:1321
 #, c-format
 msgid "+ [icq] failed SMS to %s, %s"
 msgstr "+ [icq] збій відсилання SMS до %s, %s"
 
-#: src/hooks/icqhook.cc:1316
+#: src/hooks/icqhook.cc:1324
 #, fuzzy, c-format
 msgid "+ [icq] failed SMS to %s"
 msgstr "+ [icq] збій відсилання SMS до %s, %s"
 
-#: src/hooks/icqhook.cc:1331
+#: src/hooks/icqhook.cc:1339
 #, fuzzy, c-format
 msgid "+ [icq] cannot fetch away msg from %s, %s (maybe no away msg set)"
 msgstr "+ [icq] не можу витягти автоповідомлення від %s, %s"
 
-#: src/hooks/icqhook.cc:1503
+#: src/hooks/icqhook.cc:1513
 msgid "Random Chat User"
 msgstr ""
 
@@ -656,96 +656,96 @@ msgstr "+ [icq] не можу витягти автоповідомлення в
 msgid "+ [irc] unable to connect to the server"
 msgstr "+ [irc] не можу законектитися"
 
-#: src/hooks/irchook.cc:815
+#: src/hooks/irchook.cc:812
 #, c-format
 msgid "+ [irc] connect failed: %s"
 msgstr "+ [irc] невдале під'єднання: %s"
 
-#: src/hooks/irchook.cc:832
+#: src/hooks/irchook.cc:829
 #, fuzzy
 msgid "+ [irc] nickname was changed successfully"
 msgstr "+ [aim] вдала зміна паролю"
 
-#: src/hooks/irchook.cc:899
+#: src/hooks/irchook.cc:896
 msgid "On channels: "
 msgstr "На каналах: "
 
-#: src/hooks/irchook.cc:1212
+#: src/hooks/irchook.cc:1209
 #, c-format
 msgid "Kicked by %s; reason: %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1268
+#: src/hooks/irchook.cc:1265
 #, c-format
 msgid "The user has changed their nick from %s to %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1290
+#: src/hooks/irchook.cc:1287
 #, fuzzy
 msgid "+ [irc] password sent"
 msgstr "+ [aim] пароль відіслано"
 
-#: src/hooks/irchook.cc:1299
+#: src/hooks/irchook.cc:1296
 #, fuzzy
 msgid "+ [irc] nick password sent"
 msgstr "+ [aim] пароль відіслано"
 
-#: src/hooks/irchook.cc:1323
+#: src/hooks/irchook.cc:1320
 #, c-format
 msgid "PING reply from the user: %d second(s)"
 msgstr ""
 
-#: src/hooks/irchook.cc:1442
+#: src/hooks/irchook.cc:1439
 #, fuzzy, c-format
 msgid "%s has joined."
 msgstr "ігнорується"
 
-#: src/hooks/irchook.cc:1461
+#: src/hooks/irchook.cc:1458
 #, c-format
 msgid "%s has left"
 msgstr ""
 
-#: src/hooks/irchook.cc:1467 src/hooks/irchook.cc:1493
+#: src/hooks/irchook.cc:1464 src/hooks/irchook.cc:1490
 #, fuzzy, c-format
 msgid "reason: %s"
 msgstr "Відіслано %s"
 
-#: src/hooks/irchook.cc:1489
+#: src/hooks/irchook.cc:1486
 #, fuzzy, c-format
 msgid "%s has been kicked by %s"
 msgstr "+ %s додано у контакт-ліст"
 
-#: src/hooks/irchook.cc:1518
+#: src/hooks/irchook.cc:1515
 #, fuzzy, c-format
 msgid "Channel topic now is: %s"
 msgstr " Канал : %s "
 
-#: src/hooks/irchook.cc:1523
+#: src/hooks/irchook.cc:1520
 #, fuzzy, c-format
 msgid "set by %s"
 msgstr "Відіслано %s"
 
-#: src/hooks/irchook.cc:1541
+#: src/hooks/irchook.cc:1538
 #, fuzzy, c-format
 msgid "%s has been opped by %s."
 msgstr "+ %s додано у контакт-ліст"
 
-#: src/hooks/irchook.cc:1557
+#: src/hooks/irchook.cc:1554
 #, fuzzy, c-format
 msgid "%s has been deopped by %s."
 msgstr "+ %s додано у контакт-ліст"
 
-#: src/hooks/irchook.cc:1571
+#: src/hooks/irchook.cc:1568
 #, c-format
 msgid "%s has opped us."
 msgstr ""
 
-#: src/hooks/irchook.cc:1572
+#: src/hooks/irchook.cc:1569
 #, c-format
 msgid "you are an op here"
 msgstr ""
 
-#: src/hooks/irchook.cc:1585
+#: src/hooks/irchook.cc:1582
 #, c-format
 msgid "%s has deopped us."
 msgstr ""
@@ -812,27 +812,27 @@ msgstr ""
 msgid "+ [lj] %s was added to friends"
 msgstr "+ %s додано у контакт-ліст"
 
-#: src/hooks/msnhook.cc:430
+#: src/hooks/msnhook.cc:431
 #, fuzzy, c-format
 msgid "+ [msn] reverse users listing finished, %d found"
 msgstr "+ [irc] отримання списку каналу завершено, знайдено %d користувачів"
 
-#: src/hooks/msnhook.cc:793
+#: src/hooks/msnhook.cc:794
 #, c-format
 msgid "+ [msn] unread e-mail: %d in inbox, %d in folders"
 msgstr ""
 
-#: src/hooks/msnhook.cc:799
+#: src/hooks/msnhook.cc:800
 #, fuzzy, c-format
 msgid "+ [msn] e-mail from %s, %s"
 msgstr "+ [msn] електронна пошта від %s <%s>, %s"
 
-#: src/hooks/msnhook.cc:905
+#: src/hooks/msnhook.cc:906
 #, fuzzy
 msgid "+ [msn] cannot connect: "
 msgstr "+ [yahoo] додаємо %s в контакти"
 
-#: src/hooks/msnhook.cc:929
+#: src/hooks/msnhook.cc:930
 msgid "verify the hostname and port"
 msgstr ""
 
@@ -1329,1152 +1329,1152 @@ msgstr ""
 msgid "Activity"
 msgstr ""
 
-#: src/icqdialogs.cc:78 src/icqface.cc:1074 src/icqface.cc:1130
+#: src/icqdialogs.cc:78 src/icqface.cc:1086 src/icqface.cc:1142
 msgid "Name"
 msgstr "Ім'я"
 
-#: src/icqdialogs.cc:114
+#: src/icqdialogs.cc:116
 msgid " Search profiles "
 msgstr ""
 
-#: src/icqdialogs.cc:120 src/icqdialogs.cc:1057 src/icqdialogs.cc:1826
-#: src/icqface.cc:1940 src/icqface.cc:2639
+#: src/icqdialogs.cc:122 src/icqdialogs.cc:1067 src/icqdialogs.cc:1836
+#: src/icqface.cc:1956 src/icqface.cc:2655
 msgid "Remove"
 msgstr "Видалити"
 
-#: src/icqdialogs.cc:120
+#: src/icqdialogs.cc:122
 msgid "Load"
 msgstr ""
 
-#: src/icqdialogs.cc:205
+#: src/icqdialogs.cc:207
 #, fuzzy
 msgid "+ you must be logged in first"
 msgstr "+ слід під'єднатися спочатку"
 
-#: src/icqdialogs.cc:229
+#: src/icqdialogs.cc:231
 msgid "lOad"
 msgstr ""
 
-#: src/icqdialogs.cc:229
+#: src/icqdialogs.cc:231
 msgid "sAve"
 msgstr ""
 
-#: src/icqdialogs.cc:229 src/icqdialogs.cc:234 src/icqdialogs.cc:239
+#: src/icqdialogs.cc:231 src/icqdialogs.cc:236 src/icqdialogs.cc:241
 msgid "cLear"
 msgstr "очистити"
 
-#: src/icqdialogs.cc:229 src/icqdialogs.cc:234 src/icqdialogs.cc:239
-#: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:231 src/icqdialogs.cc:236 src/icqdialogs.cc:241
+#: src/icqdialogs.cc:765 src/icqdialogs.cc:1217 src/icqdialogs.cc:2050
 #: src/accountmanager.cc:69 src/imcontroller.cc:72 src/imotr.cc:465
 msgid "Change"
 msgstr "Змінити"
 
-#: src/icqdialogs.cc:229
+#: src/icqdialogs.cc:231
 msgid "Search/Add"
 msgstr "Шукати/додати"
 
-#: src/icqdialogs.cc:234
+#: src/icqdialogs.cc:236
 #, fuzzy
 msgid "Join/Create"
 msgstr "(Приєднатися/Залишити)"
 
-#: src/icqdialogs.cc:239
+#: src/icqdialogs.cc:241
 msgid "lInk"
 msgstr ""
 
-#: src/icqdialogs.cc:248
+#: src/icqdialogs.cc:252
 msgid " Find/add user(s) "
 msgstr " Пошук користувачів"
 
-#: src/icqdialogs.cc:249
+#: src/icqdialogs.cc:253
 #, fuzzy
 msgid " Join/create a channel/conference "
 msgstr "На каналах: "
 
-#: src/icqdialogs.cc:250
+#: src/icqdialogs.cc:254
 msgid " Link an RSS feed "
 msgstr ""
 
-#: src/icqdialogs.cc:299
+#: src/icqdialogs.cc:305
 msgid " Network "
 msgstr " Мережа "
 
-#: src/icqdialogs.cc:307
+#: src/icqdialogs.cc:313
 msgid " UIN "
 msgstr " UIN "
 
-#: src/icqdialogs.cc:311 src/icqdialogs.cc:397 src/icqdialogs.cc:413
+#: src/icqdialogs.cc:317 src/icqdialogs.cc:403 src/icqdialogs.cc:419
 #: src/imcontroller.cc:80 src/imcontroller.cc:92
 msgid " Details "
 msgstr " Інформація "
 
-#: src/icqdialogs.cc:312 src/icqdialogs.cc:617 src/imcontroller.cc:81
+#: src/icqdialogs.cc:318 src/icqdialogs.cc:623 src/imcontroller.cc:81
 #, c-format
 msgid " Nickname : %s "
 msgstr " Кличкa : %s "
 
-#: src/icqdialogs.cc:315 src/icqdialogs.cc:404 src/imcontroller.cc:83
+#: src/icqdialogs.cc:321 src/icqdialogs.cc:410 src/imcontroller.cc:83
 #, c-format
 msgid " E-Mail : %s "
 msgstr " Адреса ел.пошти : %s "
 
-#: src/icqdialogs.cc:318 src/icqdialogs.cc:631 src/icqdialogs.cc:690
+#: src/icqdialogs.cc:324 src/icqdialogs.cc:637 src/icqdialogs.cc:696
 #: src/imcontroller.cc:84
 #, c-format
 msgid " First name : %s "
 msgstr " Iм'я : %s "
 
-#: src/icqdialogs.cc:319 src/icqdialogs.cc:632 src/icqdialogs.cc:691
+#: src/icqdialogs.cc:325 src/icqdialogs.cc:638 src/icqdialogs.cc:697
 #: src/imcontroller.cc:85
 #, c-format
 msgid " Last name : %s "
 msgstr " Прізвище : %s "
 
-#: src/icqdialogs.cc:322 src/icqdialogs.cc:421
+#: src/icqdialogs.cc:328 src/icqdialogs.cc:427
 #, c-format
 msgid " Age range : %s "
 msgstr " Вікова категорія : %s "
 
-#: src/icqdialogs.cc:325 src/icqdialogs.cc:420 src/icqdialogs.cc:635
-#: src/icqdialogs.cc:693
+#: src/icqdialogs.cc:331 src/icqdialogs.cc:426 src/icqdialogs.cc:641
+#: src/icqdialogs.cc:699
 #, c-format
 msgid " Gender : %s "
 msgstr " Стать : %s "
 
-#: src/icqdialogs.cc:328
+#: src/icqdialogs.cc:334
 #, c-format
 msgid " Language : %s "
 msgstr " Мова : %s "
 
-#: src/icqdialogs.cc:332
+#: src/icqdialogs.cc:338
 msgid " Location "
 msgstr " Місце "
 
-#: src/icqdialogs.cc:333 src/icqdialogs.cc:640 src/icqdialogs.cc:652
-#: src/icqdialogs.cc:692
+#: src/icqdialogs.cc:339 src/icqdialogs.cc:646 src/icqdialogs.cc:658
+#: src/icqdialogs.cc:698
 #, c-format
 msgid " City : %s "
 msgstr " Місто : %s "
 
-#: src/icqdialogs.cc:336 src/icqdialogs.cc:641 src/icqdialogs.cc:653
+#: src/icqdialogs.cc:342 src/icqdialogs.cc:647 src/icqdialogs.cc:659
 #, c-format
 msgid " State : %s "
 msgstr " Штат : %s "
 
-#: src/icqdialogs.cc:337 src/icqdialogs.cc:642 src/icqdialogs.cc:654
+#: src/icqdialogs.cc:343 src/icqdialogs.cc:648 src/icqdialogs.cc:660
 #, c-format
 msgid " Country : %s "
 msgstr " Країна : %s "
 
-#: src/icqdialogs.cc:340 src/icqdialogs.cc:651
+#: src/icqdialogs.cc:346 src/icqdialogs.cc:657
 msgid " Work "
 msgstr " Робота "
 
-#: src/icqdialogs.cc:341 src/icqdialogs.cc:659
+#: src/icqdialogs.cc:347 src/icqdialogs.cc:665
 #, c-format
 msgid " Company : %s "
 msgstr " Компанія : %s "
 
-#: src/icqdialogs.cc:342 src/icqdialogs.cc:660
+#: src/icqdialogs.cc:348 src/icqdialogs.cc:666
 #, c-format
 msgid " Department : %s "
 msgstr " Відділ : %s "
 
-#: src/icqdialogs.cc:343 src/icqdialogs.cc:661
+#: src/icqdialogs.cc:349 src/icqdialogs.cc:667
 #, c-format
 msgid " Position : %s "
 msgstr " Посада : %s "
 
-#: src/icqdialogs.cc:346
+#: src/icqdialogs.cc:352
 msgid " Online only "
 msgstr " Лише підключені "
 
-#: src/icqdialogs.cc:352
+#: src/icqdialogs.cc:358
 msgid " Random chat group "
 msgstr ""
 
-#: src/icqdialogs.cc:357
+#: src/icqdialogs.cc:363
 #, fuzzy
 msgid " Keywords "
 msgstr " Мережа "
 
-#: src/icqdialogs.cc:366
+#: src/icqdialogs.cc:372
 msgid " Nickname "
 msgstr " Кличка "
 
-#: src/icqdialogs.cc:372
+#: src/icqdialogs.cc:378
 msgid " Search service "
 msgstr ""
 
-#: src/icqdialogs.cc:375
+#: src/icqdialogs.cc:381
 msgid " Search parameters "
 msgstr ""
 
-#: src/icqdialogs.cc:391 src/icqdialogs.cc:702
+#: src/icqdialogs.cc:397 src/icqdialogs.cc:710
 #, fuzzy
 msgid " Feed Parameters "
 msgstr " Реєстрація "
 
-#: src/icqdialogs.cc:392 src/icqdialogs.cc:703
+#: src/icqdialogs.cc:398 src/icqdialogs.cc:711
 #, c-format
 msgid " XML export URL : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:393 src/icqdialogs.cc:704
+#: src/icqdialogs.cc:399 src/icqdialogs.cc:712
 #, c-format
 msgid " Check frequency (minutes) : %lu "
 msgstr ""
 
-#: src/icqdialogs.cc:398
+#: src/icqdialogs.cc:404
 #, c-format
 msgid " Channel : %s "
 msgstr " Канал : %s "
 
-#: src/icqdialogs.cc:401 src/icqdialogs.cc:415
+#: src/icqdialogs.cc:407 src/icqdialogs.cc:421
 #, c-format
 msgid " Name : %s "
 msgstr " Ім'я : %s "
 
-#: src/icqdialogs.cc:407
+#: src/icqdialogs.cc:413
 msgid " Joined since the last check only "
 msgstr ""
 
-#: src/icqdialogs.cc:416
+#: src/icqdialogs.cc:422
 #, fuzzy, c-format
 msgid " Keywords : %s "
 msgstr " Мережа "
 
-#: src/icqdialogs.cc:418 src/icqdialogs.cc:2070
+#: src/icqdialogs.cc:424 src/icqdialogs.cc:2080
 #, fuzzy
 msgid " Options "
 msgstr " Місце "
 
-#: src/icqdialogs.cc:422
+#: src/icqdialogs.cc:428
 #, fuzzy, c-format
 msgid " Users with photos only : %s "
 msgstr " Посада : %s "
 
-#: src/icqdialogs.cc:423
+#: src/icqdialogs.cc:429
 #, fuzzy, c-format
 msgid " Look for online only : %s "
 msgstr " Лише підключені "
 
-#: src/icqdialogs.cc:428
+#: src/icqdialogs.cc:434
 #, fuzzy
 msgid " Show users who have you on their list "
 msgstr "+ %s вже у контакт-лісті"
 
-#: src/icqdialogs.cc:433
+#: src/icqdialogs.cc:439
 msgid " Name/Title "
 msgstr ""
 
-#: src/icqdialogs.cc:438 src/imcontroller.cc:87
+#: src/icqdialogs.cc:444 src/imcontroller.cc:87
 msgid " Password "
 msgstr " Пароль "
 
-#: src/icqdialogs.cc:443
+#: src/icqdialogs.cc:449
 #, fuzzy
 msgid " Service "
 msgstr "Сервер: "
 
-#: src/icqdialogs.cc:472
+#: src/icqdialogs.cc:478
 #, fuzzy
 msgid "New profile name: "
 msgstr "який файл: "
 
-#: src/icqdialogs.cc:476
+#: src/icqdialogs.cc:482
 msgid "The profile with this name already exists. Do you want to overwrite it?"
 msgstr ""
 
-#: src/icqdialogs.cc:503
+#: src/icqdialogs.cc:509
 msgid "UIN: "
 msgstr "UIN: "
 
-#: src/icqdialogs.cc:504 src/icqdialogs.cc:780
+#: src/icqdialogs.cc:510 src/icqdialogs.cc:788
 msgid "Nickname: "
 msgstr "Кличка: "
 
-#: src/icqdialogs.cc:504
+#: src/icqdialogs.cc:510
 #, fuzzy
 msgid "Name/Title: "
 msgstr "Ім'я: "
 
-#: src/icqdialogs.cc:505 src/imcontroller.cc:105
+#: src/icqdialogs.cc:511 src/imcontroller.cc:105
 msgid "E-Mail: "
 msgstr "Адреса електронної пошти: "
 
-#: src/icqdialogs.cc:506 src/icqdialogs.cc:789 src/imcontroller.cc:106
+#: src/icqdialogs.cc:512 src/icqdialogs.cc:799 src/imcontroller.cc:106
 msgid "First name: "
 msgstr "Ім'я: "
 
-#: src/icqdialogs.cc:507 src/icqdialogs.cc:790 src/imcontroller.cc:107
+#: src/icqdialogs.cc:513 src/icqdialogs.cc:800 src/imcontroller.cc:107
 msgid "Last name: "
 msgstr "Прізвище: "
 
-#: src/icqdialogs.cc:512 src/icqdialogs.cc:822 src/icqdialogs.cc:831
+#: src/icqdialogs.cc:518 src/icqdialogs.cc:832 src/icqdialogs.cc:841
 msgid "City: "
 msgstr "Місто: "
 
-#: src/icqdialogs.cc:513 src/icqdialogs.cc:823 src/icqdialogs.cc:832
+#: src/icqdialogs.cc:519 src/icqdialogs.cc:833 src/icqdialogs.cc:842
 msgid "State: "
 msgstr "Штат: "
 
-#: src/icqdialogs.cc:515 src/icqdialogs.cc:835
+#: src/icqdialogs.cc:521 src/icqdialogs.cc:845
 msgid "Company: "
 msgstr "Компанія: "
 
-#: src/icqdialogs.cc:516 src/icqdialogs.cc:836
+#: src/icqdialogs.cc:522 src/icqdialogs.cc:846
 msgid "Department: "
 msgstr "Відділ: "
 
-#: src/icqdialogs.cc:517 src/icqdialogs.cc:837
+#: src/icqdialogs.cc:523 src/icqdialogs.cc:847
 msgid "Position: "
 msgstr "Посада: "
 
-#: src/icqdialogs.cc:519
+#: src/icqdialogs.cc:525
 msgid "Channel: "
 msgstr "Канал: "
 
-#: src/icqdialogs.cc:520
+#: src/icqdialogs.cc:526
 msgid "Name: "
 msgstr "Ім'я: "
 
-#: src/icqdialogs.cc:522
+#: src/icqdialogs.cc:528
 #, fuzzy
 msgid "Keywords: "
 msgstr "пароль: "
 
-#: src/icqdialogs.cc:532 src/imcontroller.cc:102
+#: src/icqdialogs.cc:538 src/imcontroller.cc:102
 msgid "Password: "
 msgstr "Пароль: "
 
-#: src/icqdialogs.cc:533 src/icqdialogs.cc:875
+#: src/icqdialogs.cc:539 src/icqdialogs.cc:885
 #, fuzzy
 msgid "URL: "
 msgstr "URL"
 
-#: src/icqdialogs.cc:534 src/icqdialogs.cc:876
+#: src/icqdialogs.cc:540 src/icqdialogs.cc:886
 msgid "Check frequency: "
 msgstr ""
 
-#: src/icqdialogs.cc:546
+#: src/icqdialogs.cc:552
 msgid "Wrong Jabber ID!"
 msgstr ""
 
-#: src/icqdialogs.cc:560 src/icqdialogs.cc:2051
+#: src/icqdialogs.cc:566 src/icqdialogs.cc:2061
 msgid " General "
 msgstr " Загальне "
 
-#: src/icqdialogs.cc:595
+#: src/icqdialogs.cc:601
 #, fuzzy
 msgid " Registration service "
 msgstr " Реєстрація "
 
-#: src/icqdialogs.cc:599
+#: src/icqdialogs.cc:605
 #, fuzzy
 msgid " Registration parameters "
 msgstr " Реєстрація "
 
-#: src/icqdialogs.cc:622
+#: src/icqdialogs.cc:628
 #, fuzzy, c-format
 msgid " Change password : %s "
 msgstr " Пароль ще раз : %s "
 
-#: src/icqdialogs.cc:633
+#: src/icqdialogs.cc:639
 #, c-format
 msgid " E-mail : %s "
 msgstr " Адреса ел.пошти : %s "
 
-#: src/icqdialogs.cc:636
+#: src/icqdialogs.cc:642
 #, c-format
 msgid " Birthdate : %s "
 msgstr " Дата народження : %s "
 
-#: src/icqdialogs.cc:637
+#: src/icqdialogs.cc:643
 #, c-format
 msgid " Age : %s "
 msgstr " Вік : %s "
 
-#: src/icqdialogs.cc:639
+#: src/icqdialogs.cc:645
 msgid " Home "
 msgstr " Адреса "
 
-#: src/icqdialogs.cc:645 src/icqdialogs.cc:657
+#: src/icqdialogs.cc:651 src/icqdialogs.cc:663
 #, c-format
 msgid " Street address : %s "
 msgstr " Адреса : %s "
 
-#: src/icqdialogs.cc:646 src/icqdialogs.cc:658
+#: src/icqdialogs.cc:652 src/icqdialogs.cc:664
 #, c-format
 msgid " Zip code : %s "
 msgstr " Поштовий індекс : %s "
 
-#: src/icqdialogs.cc:647 src/icqdialogs.cc:663
+#: src/icqdialogs.cc:653 src/icqdialogs.cc:669
 #, c-format
 msgid " Phone : %s "
 msgstr " Телефон : %s "
 
-#: src/icqdialogs.cc:648 src/icqdialogs.cc:664
+#: src/icqdialogs.cc:654 src/icqdialogs.cc:670
 #, c-format
 msgid " Fax : %s "
 msgstr " Факс : %s "
 
-#: src/icqdialogs.cc:649
+#: src/icqdialogs.cc:655
 #, c-format
 msgid " Cellular phone : %s "
 msgstr " Мобіла : %s "
 
-#: src/icqdialogs.cc:662 src/icqdialogs.cc:667
+#: src/icqdialogs.cc:668 src/icqdialogs.cc:673
 #, c-format
 msgid " Homepage : %s "
 msgstr " Домашня сторінка : %s "
 
-#: src/icqdialogs.cc:666
+#: src/icqdialogs.cc:672
 msgid " More "
 msgstr " Інтереси "
 
-#: src/icqdialogs.cc:670
+#: src/icqdialogs.cc:676
 #, c-format
 msgid " 1st language : %s "
 msgstr " Мова N1 : %s "
 
-#: src/icqdialogs.cc:673
+#: src/icqdialogs.cc:679
 #, c-format
 msgid " 2nd language : %s "
 msgstr " Мова N2 : %s "
 
-#: src/icqdialogs.cc:676
+#: src/icqdialogs.cc:682
 #, c-format
 msgid " 3rd language : %s "
 msgstr " Мова N3 : %s "
 
-#: src/icqdialogs.cc:679 src/icqdialogs.cc:697
+#: src/icqdialogs.cc:685 src/icqdialogs.cc:705
 msgid " Miscellaneous "
 msgstr " Різне "
 
-#: src/icqdialogs.cc:681
+#: src/icqdialogs.cc:687
 #, c-format
 msgid " Enable web status indicator : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:682
+#: src/icqdialogs.cc:688
 #, fuzzy, c-format
 msgid " Random chat group : %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/icqdialogs.cc:684
+#: src/icqdialogs.cc:690
 #, fuzzy, c-format
 msgid " Authorization required : %s "
 msgstr "авторизація"
 
-#: src/icqdialogs.cc:698
+#: src/icqdialogs.cc:706
 #, fuzzy, c-format
 msgid " Avatar file : %s "
 msgstr " Штат : %s "
 
-#: src/icqdialogs.cc:709
+#: src/icqdialogs.cc:717
 msgid " About "
 msgstr " Про "
 
-#: src/icqdialogs.cc:727
+#: src/icqdialogs.cc:735
 msgid "Fetching your details"
 msgstr "Отримання Вашої інформації користувача"
 
-#: src/icqdialogs.cc:741
+#: src/icqdialogs.cc:749
 #, c-format
 msgid " Your %s details "
 msgstr " %s інформація про вас "
 
-#: src/icqdialogs.cc:744
+#: src/icqdialogs.cc:752
 #, c-format
 msgid " %s: details "
 msgstr " Інформація про %s "
 
-#: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:1705
+#: src/icqdialogs.cc:765 src/icqdialogs.cc:1217 src/icqdialogs.cc:1715
 #: src/accountmanager.cc:69 src/imotr.cc:465
 msgid "Done"
 msgstr "Гаразд"
 
 #
-#: src/icqdialogs.cc:775
+#: src/icqdialogs.cc:783
 msgid "Wait a moment. Your details haven't been fetched yet"
 msgstr "Зачекайте... Ваше інфо все ще не отримано"
 
-#: src/icqdialogs.cc:791
+#: src/icqdialogs.cc:801
 msgid "E-mail: "
 msgstr "Адреса ел.пошти: "
 
-#: src/icqdialogs.cc:802
+#: src/icqdialogs.cc:812
 msgid "Enter birthdate (DD-MM-YYYY): "
 msgstr "Дата Вашого народження (дд-мм-рррр): "
 
-#: src/icqdialogs.cc:820
+#: src/icqdialogs.cc:830
 msgid "Age: "
 msgstr "Вік: "
 
-#: src/icqdialogs.cc:825 src/icqdialogs.cc:834
+#: src/icqdialogs.cc:835 src/icqdialogs.cc:844
 msgid "Street address: "
 msgstr "Адреса: "
 
-#: src/icqdialogs.cc:826 src/icqdialogs.cc:850
+#: src/icqdialogs.cc:836 src/icqdialogs.cc:860
 msgid "Zip code: "
 msgstr "Поштовий індекс: "
 
-#: src/icqdialogs.cc:827 src/icqdialogs.cc:839
+#: src/icqdialogs.cc:837 src/icqdialogs.cc:849
 msgid "Phone: "
 msgstr "Телефон: "
 
-#: src/icqdialogs.cc:828 src/icqdialogs.cc:840
+#: src/icqdialogs.cc:838 src/icqdialogs.cc:850
 msgid "Fax: "
 msgstr "Факс: "
 
-#: src/icqdialogs.cc:829
+#: src/icqdialogs.cc:839
 msgid "Cellular phone: "
 msgstr "Мобіла: "
 
-#: src/icqdialogs.cc:838 src/icqdialogs.cc:842
+#: src/icqdialogs.cc:848 src/icqdialogs.cc:852
 msgid "Homepage: "
 msgstr "Домашня сторінка: "
 
-#: src/icqdialogs.cc:848 src/icqface.cc:1456 src/icqface.cc:1460
-#: src/icqface.cc:1472
+#: src/icqdialogs.cc:858 src/icqface.cc:1468 src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "About"
 msgstr "Про"
 
-#: src/icqdialogs.cc:869
+#: src/icqdialogs.cc:879
 #, fuzzy
 msgid "New password: "
 msgstr " пароль: "
 
-#: src/icqdialogs.cc:872
+#: src/icqdialogs.cc:882
 #, fuzzy
 msgid "Check the new password: "
 msgstr " Пароль ще раз : %s "
 
-#: src/icqdialogs.cc:877
+#: src/icqdialogs.cc:887
 msgid "Avatar file: "
 msgstr ""
 
-#: src/icqdialogs.cc:951 src/icqdialogs.cc:989
+#: src/icqdialogs.cc:961 src/icqdialogs.cc:999
 msgid "none"
 msgstr "нема"
 
-#: src/icqdialogs.cc:1007
+#: src/icqdialogs.cc:1017
 msgid " [Ctrl-X save, Esc cancel] "
 msgstr " [^X зберегти, Esc скасувати] "
 
-#: src/icqdialogs.cc:1047
+#: src/icqdialogs.cc:1057
 #, c-format
 msgid " Send file(s) to %s, %lu "
 msgstr " Відіслати файли для %s, %lu "
 
-#: src/icqdialogs.cc:1057 src/icqdialogs.cc:1704 src/icqface.cc:69
-#: src/icqface.cc:906 src/icqface.cc:909 src/icqface.cc:1940
-#: src/icqface.cc:2639
+#: src/icqdialogs.cc:1067 src/icqdialogs.cc:1714 src/icqface.cc:71
+#: src/icqface.cc:918 src/icqface.cc:921 src/icqface.cc:1956
+#: src/icqface.cc:2655
 msgid "Add"
 msgstr "Додати"
 
-#: src/icqdialogs.cc:1057
+#: src/icqdialogs.cc:1067
 msgid "Comment"
 msgstr "Коментар"
 
-#: src/icqdialogs.cc:1057 src/icqface.cc:2639
+#: src/icqdialogs.cc:1067 src/icqface.cc:2655
 msgid "Send"
 msgstr "Відіслати"
 
-#: src/icqdialogs.cc:1067
+#: src/icqdialogs.cc:1077
 msgid " Files "
 msgstr " Файли "
 
-#: src/icqdialogs.cc:1068
+#: src/icqdialogs.cc:1078
 msgid " Comment "
 msgstr " Коментар "
 
-#: src/icqdialogs.cc:1080
+#: src/icqdialogs.cc:1090
 msgid "filename: "
 msgstr "який файл: "
 
-#: src/icqdialogs.cc:1087
+#: src/icqdialogs.cc:1097
 msgid "comment: "
 msgstr "коментар: "
 
-#: src/icqdialogs.cc:1163
+#: src/icqdialogs.cc:1173
 #, fuzzy
 msgid "None"
 msgstr "Гаразд"
 
-#: src/icqdialogs.cc:1164
+#: src/icqdialogs.cc:1174
 msgid "Russian"
 msgstr ""
 
-#: src/icqdialogs.cc:1165
+#: src/icqdialogs.cc:1175
 msgid "Polish"
 msgstr ""
 
-#: src/icqdialogs.cc:1166
+#: src/icqdialogs.cc:1176
 msgid "German UTF-8"
 msgstr ""
 
-#: src/icqdialogs.cc:1198
+#: src/icqdialogs.cc:1208
 #, fuzzy
 msgid " CenterIM configuration "
 msgstr " Параметри centerim"
 
-#: src/icqdialogs.cc:1218
+#: src/icqdialogs.cc:1228
 #, fuzzy
 msgid " User interface "
 msgstr " ім'я користувача: "
 
-#: src/icqdialogs.cc:1219
+#: src/icqdialogs.cc:1229
 #, c-format
 msgid " Change sound device to : %s "
 msgstr " Звуковий пристрій : %s"
 
-#: src/icqdialogs.cc:1220
+#: src/icqdialogs.cc:1230
 #, c-format
 msgid " Change color scheme to : %s "
 msgstr " Палітра кольорів : %s "
 
-#: src/icqdialogs.cc:1221
+#: src/icqdialogs.cc:1231
 #, fuzzy
 msgid " Change default request authorization message "
 msgstr "авторизація"
 
-#: src/icqdialogs.cc:1222
+#: src/icqdialogs.cc:1232
 #, c-format
 msgid " Left panel width :  %d "
 msgstr ""
 
-#: src/icqdialogs.cc:1223
+#: src/icqdialogs.cc:1233
 #, fuzzy, c-format
 msgid " Log panel height :  %d "
 msgstr " Відділ : %s "
 
-#: src/icqdialogs.cc:1224
+#: src/icqdialogs.cc:1234
 #, fuzzy, c-format
 msgid " Chat panel height : %d "
 msgstr " Канал : %s "
 
-#: src/icqdialogs.cc:1225
+#: src/icqdialogs.cc:1235
 #, fuzzy, c-format
 msgid " Show opened chats : %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/icqdialogs.cc:1228
+#: src/icqdialogs.cc:1238
 #, c-format
 msgid " Enable bidirectional languages support : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1230
+#: src/icqdialogs.cc:1240
 #, c-format
 msgid " Enable emacs bindings in text editor : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1231
+#: src/icqdialogs.cc:1241
 #, c-format
 msgid " Enable vi bindings: %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1232
+#: src/icqdialogs.cc:1242
 #, c-format
 msgid " Ask before quit : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1234
+#: src/icqdialogs.cc:1244
 msgid " Codepages conversion "
 msgstr ""
 
-#: src/icqdialogs.cc:1241
+#: src/icqdialogs.cc:1251
 #, fuzzy, c-format
 msgid " Switch to language preset : %s "
 msgstr " Мова N1 : %s "
 
-#: src/icqdialogs.cc:1242
+#: src/icqdialogs.cc:1252
 #, fuzzy, c-format
 msgid " Remote charset : %s "
 msgstr " Відділ : %s "
 
-#: src/icqdialogs.cc:1243
+#: src/icqdialogs.cc:1253
 #, fuzzy, c-format
 msgid " Local charset : %s "
 msgstr " Відділ : %s "
 
-#: src/icqdialogs.cc:1246
+#: src/icqdialogs.cc:1256
 #, fuzzy, c-format
 msgid " For protocols : %s"
 msgstr " Посада : %s "
 
-#: src/icqdialogs.cc:1249
+#: src/icqdialogs.cc:1259
 msgid " Contact list "
 msgstr " Контакт-ліст "
 
-#: src/icqdialogs.cc:1250
+#: src/icqdialogs.cc:1260
 #, c-format
 msgid " Arrange contacts into groups : %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/icqdialogs.cc:1251
+#: src/icqdialogs.cc:1261
 #, fuzzy, c-format
 msgid " Sort contacts by : %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/icqdialogs.cc:1252
+#: src/icqdialogs.cc:1262
 #, c-format
 msgid " Hide offline users : %s "
 msgstr " Не показувати відключених : %s "
 
-#: src/icqdialogs.cc:1253
+#: src/icqdialogs.cc:1263
 #, c-format
 msgid " Anti-spam: kill msgs from users not on the list : %s "
 msgstr " Відкидати повідомлення від тих, хто не в контакт-листі : %s "
 
-#: src/icqdialogs.cc:1254
+#: src/icqdialogs.cc:1264
 #, fuzzy, c-format
 msgid " Anti-spam: ignore authorization requests: %s "
 msgstr "авторизація"
 
-#: src/icqdialogs.cc:1255
+#: src/icqdialogs.cc:1265
 #, c-format
 msgid " Anti-spam: use captcha to identify bots: %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1256
+#: src/icqdialogs.cc:1266
 #, c-format
 msgid " Quote a message on reply : %s "
 msgstr " Цитувати повідомлення у відповіді : %s "
 
-#: src/icqdialogs.cc:1257
+#: src/icqdialogs.cc:1267
 #, c-format
 msgid " Check the local mailbox : %s "
 msgstr " Перевіряти поштову скриньку : %s "
 
-#: src/icqdialogs.cc:1258
+#: src/icqdialogs.cc:1268
 #, c-format
 msgid " Remember passwords : %s "
 msgstr " Запам'ятовувати паролі : %s "
 
-#: src/icqdialogs.cc:1259
+#: src/icqdialogs.cc:1269
 #, c-format
 msgid " Edit away message on status change : %s "
 msgstr " Редагувати автоповідомлення при зміні статусу : %s "
 
-#: src/icqdialogs.cc:1266
+#: src/icqdialogs.cc:1276
 #, fuzzy, c-format
 msgid " Chat messaging mode for : %s"
 msgstr " Режим балачки: %s "
 
-#: src/icqdialogs.cc:1272
+#: src/icqdialogs.cc:1282
 #, fuzzy, c-format
 msgid " Enter key sends message for : %s"
 msgstr " Цитувати повідомлення у відповіді : %s "
 
-#: src/icqdialogs.cc:1275
+#: src/icqdialogs.cc:1285
 #, c-format
 msgid " Chat messaging mode : %s "
 msgstr " Режим балачки: %s "
 
-#: src/icqdialogs.cc:1276
+#: src/icqdialogs.cc:1286
 #, c-format
 msgid " Enter key sends message : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1283
+#: src/icqdialogs.cc:1293
 #, c-format
 msgid " Always online non-IM contacts for : %s"
 msgstr ""
 
-#: src/icqdialogs.cc:1284
+#: src/icqdialogs.cc:1294
 #, fuzzy, c-format
 msgid " Color contacts according to: %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/icqdialogs.cc:1286
+#: src/icqdialogs.cc:1296
 msgid " Communications "
 msgstr " Мережа "
 
-#: src/icqdialogs.cc:1287
+#: src/icqdialogs.cc:1297
 #, c-format
 msgid " SMTP server : %s "
 msgstr " Поштовий сервер: %s "
 
-#: src/icqdialogs.cc:1288
+#: src/icqdialogs.cc:1298
 #, fuzzy, c-format
 msgid " HTTP browser : %s "
 msgstr " Поштовий сервер: %s "
 
-#: src/icqdialogs.cc:1289
+#: src/icqdialogs.cc:1299
 #, fuzzy, c-format
 msgid " HTTP proxy server : %s "
 msgstr " Поштовий сервер: %s "
 
-#: src/icqdialogs.cc:1292
+#: src/icqdialogs.cc:1302
 #, c-format
 msgid " Proxy only for HTTP (rss and lj) : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1294
+#: src/icqdialogs.cc:1304
 #, c-format
 msgid " Enable peer-to-peer communications : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1297
+#: src/icqdialogs.cc:1307
 #, c-format
 msgid " Port range to use for peer-to-peer : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1299
+#: src/icqdialogs.cc:1309
 #, fuzzy
 msgid " Logging "
 msgstr " Логін : %s "
 
-#: src/icqdialogs.cc:1300
+#: src/icqdialogs.cc:1310
 #, c-format
 msgid " Timestamps in the log window : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1301
+#: src/icqdialogs.cc:1311
 #, c-format
 msgid " Timestamps include seconds : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1302
+#: src/icqdialogs.cc:1312
 #, c-format
 msgid " Online/offline events in the log window : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1303
+#: src/icqdialogs.cc:1313
 #, c-format
 msgid " Detailed IM events log in ~/.centerim/log : %s "
 msgstr " Детальний протокол подій в ~/.centerim/log : %s "
 
-#: src/icqdialogs.cc:1305
+#: src/icqdialogs.cc:1315
 msgid " Auto Presence Status "
 msgstr ""
 
-#: src/icqdialogs.cc:1306
+#: src/icqdialogs.cc:1316
 #, c-format
 msgid " Automatically set Away period (min) : %d "
 msgstr " Змінювати статус на 'Відійшов' через %d хвилин "
 
-#: src/icqdialogs.cc:1307
+#: src/icqdialogs.cc:1317
 #, c-format
 msgid " Automatically set N/A period (min) : %d "
 msgstr " Змінювати статус на 'Недocяжний' через %d хвилин "
 
-#: src/icqdialogs.cc:1309
+#: src/icqdialogs.cc:1319
 #, c-format
 msgid " Use X to report idle time : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1311
+#: src/icqdialogs.cc:1321
 #, fuzzy, c-format
 msgid " Automatically set N/A when screen is detached : %s "
 msgstr " Змінювати статус на 'Недocяжний' через %d хвилин "
 
-#: src/icqdialogs.cc:1313
+#: src/icqdialogs.cc:1323
 #, fuzzy, c-format
 msgid " Screen socket path : %s "
 msgstr " Адреса : %s "
 
-#: src/icqdialogs.cc:1340
+#: src/icqdialogs.cc:1350
 msgid "Auto Away period (0 - disable): "
 msgstr "Період автоматичної зміни статусу на 'Відійшов' (0 - скинути): "
 
-#: src/icqdialogs.cc:1344
+#: src/icqdialogs.cc:1354
 msgid "Auto N/A period (0 - disable): "
 msgstr "Період автоматичної зміни статусу на 'Недосяжний' (0 - скинути): "
 
-#: src/icqdialogs.cc:1370
+#: src/icqdialogs.cc:1380
 msgid "SMTP server hostname: "
 msgstr "Адреса поштового серверу: "
 
-#: src/icqdialogs.cc:1380
+#: src/icqdialogs.cc:1390
 msgid "Peer-to-peer port range (min-max): "
 msgstr ""
 
-#: src/icqdialogs.cc:1394
+#: src/icqdialogs.cc:1404
 #, fuzzy
 msgid "HTTP proxy server hostname: "
 msgstr "Адреса поштового серверу: "
 
-#: src/icqdialogs.cc:1432
+#: src/icqdialogs.cc:1442
 msgid "Charset to convert messages from: "
 msgstr ""
 
-#: src/icqdialogs.cc:1436
+#: src/icqdialogs.cc:1446
 msgid "Charset to convert messages to: "
 msgstr ""
 
-#: src/icqdialogs.cc:1446
+#: src/icqdialogs.cc:1456
 #, fuzzy
 msgid "HTTP browser to use: "
 msgstr "Адреса поштового серверу: "
 
-#: src/icqdialogs.cc:1450
+#: src/icqdialogs.cc:1460
 msgid "Left panel width: "
 msgstr ""
 
-#: src/icqdialogs.cc:1455
+#: src/icqdialogs.cc:1465
 msgid "Log panel height: "
 msgstr ""
 
-#: src/icqdialogs.cc:1460
+#: src/icqdialogs.cc:1470
 msgid "Chat panel height: "
 msgstr ""
 
-#: src/icqdialogs.cc:1465
+#: src/icqdialogs.cc:1475
 #, fuzzy
 msgid "Default authorization request message: "
 msgstr "Порожній запит авторизації"
 
-#: src/icqdialogs.cc:1475
+#: src/icqdialogs.cc:1485
 msgid "Screen socket path: "
 msgstr ""
 
-#: src/icqdialogs.cc:1477
+#: src/icqdialogs.cc:1487
 msgid "Choosen screen socket path doesn't exist!"
 msgstr ""
 
-#: src/icqdialogs.cc:1668
+#: src/icqdialogs.cc:1678
 msgid "Your details have been fetched"
 msgstr "Отримано вашу інформацію користувача"
 
-#: src/icqdialogs.cc:1680
+#: src/icqdialogs.cc:1690
 msgid "Organize contact groups"
 msgstr "Впорядкувати контакти в групи"
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "Rename"
 msgstr "Переіменувати"
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "rEmove"
 msgstr "Видалити"
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "move Up"
 msgstr "посунути вгору"
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "move Down"
 msgstr "посунути вниз"
 
-#: src/icqdialogs.cc:1705 src/icqdialogs.cc:2218
+#: src/icqdialogs.cc:1715 src/icqdialogs.cc:2228
 msgid "Select"
 msgstr "Вибрати"
 
-#: src/icqdialogs.cc:1720
+#: src/icqdialogs.cc:1730
 msgid " Groups "
 msgstr " Групи "
 
-#: src/icqdialogs.cc:1735
+#: src/icqdialogs.cc:1745
 msgid "Name for a group to be created: "
 msgstr "Назва для нової групи: "
 
-#: src/icqdialogs.cc:1745
+#: src/icqdialogs.cc:1755
 msgid "New name for the group: "
 msgstr "Нова назва групи: "
 
-#: src/icqdialogs.cc:1760
+#: src/icqdialogs.cc:1770
 msgid "Are you sure want to remove the group?"
 msgstr "Справді видалити групу?"
 
-#: src/icqdialogs.cc:1817
+#: src/icqdialogs.cc:1827
 msgid "File transfer status"
 msgstr ""
 
-#: src/icqdialogs.cc:1826
+#: src/icqdialogs.cc:1836
 #, fuzzy
 msgid "Cancel"
 msgstr "Змінити"
 
-#: src/icqdialogs.cc:1855
+#: src/icqdialogs.cc:1865
 #, fuzzy, c-format
 msgid " Incoming from %s "
 msgstr "Вхідне %s від %s"
 
-#: src/icqdialogs.cc:1857
+#: src/icqdialogs.cc:1867
 #, fuzzy, c-format
 msgid " Outgoing to %s "
 msgstr "Вихідне %s до %s"
 
-#: src/icqdialogs.cc:1865
+#: src/icqdialogs.cc:1875
 msgid "init"
 msgstr ""
 
-#: src/icqdialogs.cc:1866
+#: src/icqdialogs.cc:1876
 msgid "start"
 msgstr ""
 
-#: src/icqdialogs.cc:1867
+#: src/icqdialogs.cc:1877
 #, fuzzy
 msgid "work"
 msgstr "Робота"
 
-#: src/icqdialogs.cc:1868
+#: src/icqdialogs.cc:1878
 #, fuzzy
 msgid "done"
 msgstr "Гаразд"
 
-#: src/icqdialogs.cc:1869
+#: src/icqdialogs.cc:1879
 msgid "err"
 msgstr ""
 
-#: src/icqdialogs.cc:1870
+#: src/icqdialogs.cc:1880
 #, fuzzy
 msgid "abort"
 msgstr "Про"
 
-#: src/icqdialogs.cc:1877
+#: src/icqdialogs.cc:1887
 #, fuzzy
 msgid " of "
 msgstr " Відкинути "
 
-#: src/icqdialogs.cc:1910
+#: src/icqdialogs.cc:1920
 msgid "Cannot remove a transfer which is in progress now"
 msgstr ""
 
-#: src/icqdialogs.cc:2021
+#: src/icqdialogs.cc:2031
 msgid "public (visible to all)"
 msgstr ""
 
-#: src/icqdialogs.cc:2023
+#: src/icqdialogs.cc:2033
 msgid "private"
 msgstr ""
 
-#: src/icqdialogs.cc:2025
+#: src/icqdialogs.cc:2035
 #, fuzzy
 msgid "friends only"
 msgstr "Жіноча"
 
-#: src/icqdialogs.cc:2032
+#: src/icqdialogs.cc:2042
 msgid " LiveJournal posting: attributes "
 msgstr ""
 
-#: src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:2050
 msgid "Detect music"
 msgstr ""
 
-#: src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:2050
 msgid "Post"
 msgstr ""
 
-#: src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:2050
 #, fuzzy
 msgid "cAncel"
 msgstr "Змінити"
 
-#: src/icqdialogs.cc:2052
+#: src/icqdialogs.cc:2062
 #, fuzzy, c-format
 msgid " Post to journal : %s "
 msgstr " Посада : %s "
 
-#: src/icqdialogs.cc:2053
+#: src/icqdialogs.cc:2063
 #, fuzzy, c-format
 msgid " Subject : %s "
 msgstr " Сервер : %s "
 
-#: src/icqdialogs.cc:2058
+#: src/icqdialogs.cc:2068
 #, fuzzy, c-format
 msgid " Security : %s "
 msgstr " Сервер : %s "
 
-#: src/icqdialogs.cc:2060
+#: src/icqdialogs.cc:2070
 msgid " Fancy stuff "
-msgstr ""
-
-#: src/icqdialogs.cc:2063
-#, fuzzy, c-format
-msgid " Mood : %s "
-msgstr " Логін : %s "
-
-#: src/icqdialogs.cc:2063 src/icqdialogs.cc:2090
-msgid "(none/custom)"
-msgstr ""
-
-#: src/icqdialogs.cc:2064
-#, fuzzy, c-format
-msgid " Custom mood : %s "
-msgstr " Прізвище : %s "
-
-#: src/icqdialogs.cc:2066
-#, fuzzy, c-format
-msgid " Music : %s "
-msgstr " Адреса ел.пошти : %s "
-
-#: src/icqdialogs.cc:2067
-#, fuzzy, c-format
-msgid " Picture : %s "
-msgstr " Сервер : %s "
-
-#: src/icqdialogs.cc:2067 src/icqdialogs.cc:2092
-msgid "(default)"
-msgstr ""
-
-#: src/icqdialogs.cc:2068
-#, fuzzy, c-format
-msgid " Tags : %s "
-msgstr " Вік : %s "
-
-#: src/icqdialogs.cc:2071
-#, c-format
-msgid " Disable auto-formatting : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2072
-#, c-format
-msgid " Disable sending comments by e-mail : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:2073
 #, fuzzy, c-format
+msgid " Mood : %s "
+msgstr " Логін : %s "
+
+#: src/icqdialogs.cc:2073 src/icqdialogs.cc:2100
+msgid "(none/custom)"
+msgstr ""
+
+#: src/icqdialogs.cc:2074
+#, fuzzy, c-format
+msgid " Custom mood : %s "
+msgstr " Прізвище : %s "
+
+#: src/icqdialogs.cc:2076
+#, fuzzy, c-format
+msgid " Music : %s "
+msgstr " Адреса ел.пошти : %s "
+
+#: src/icqdialogs.cc:2077
+#, fuzzy, c-format
+msgid " Picture : %s "
+msgstr " Сервер : %s "
+
+#: src/icqdialogs.cc:2077 src/icqdialogs.cc:2102
+msgid "(default)"
+msgstr ""
+
+#: src/icqdialogs.cc:2078
+#, fuzzy, c-format
+msgid " Tags : %s "
+msgstr " Вік : %s "
+
+#: src/icqdialogs.cc:2081
+#, c-format
+msgid " Disable auto-formatting : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2082
+#, c-format
+msgid " Disable sending comments by e-mail : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2083
+#, fuzzy, c-format
 msgid " Disallow comments : %s "
 msgstr " Відділ : %s "
 
-#: src/icqdialogs.cc:2074
+#: src/icqdialogs.cc:2084
 #, fuzzy, c-format
 msgid " Backdated entry : %s "
 msgstr " Дата народження : %s "
 
-#: src/icqdialogs.cc:2082
+#: src/icqdialogs.cc:2092
 msgid "Posting subject: "
 msgstr ""
 
-#: src/icqdialogs.cc:2091
+#: src/icqdialogs.cc:2101
 msgid "Currently playing: "
 msgstr ""
 
-#: src/icqdialogs.cc:2093
+#: src/icqdialogs.cc:2103
 msgid "Current mood: "
 msgstr ""
 
-#: src/icqdialogs.cc:2094
+#: src/icqdialogs.cc:2104
 msgid "Tags for the entry: "
 msgstr ""
 
-#: src/icqdialogs.cc:2128
+#: src/icqdialogs.cc:2138
 #, fuzzy
 msgid "pgp key quick search"
 msgstr " Контакт-ліст "
 
-#: src/icqdialogs.cc:2130
+#: src/icqdialogs.cc:2140
 #, fuzzy, c-format
 msgid "PGP key search: type to find, %s find again, Enter finish"
 msgstr "ШвидкийПошук: набирайте, Meta-S знову шукати, Enter закінчити"
 
-#: src/icqdialogs.cc:2211
+#: src/icqdialogs.cc:2221
 msgid " Select PGP key to use "
 msgstr ""
 
-#: src/icqdialogs.cc:2232
+#: src/icqdialogs.cc:2242
 msgid " Use no key"
 msgstr ""
 
-#: src/icqdialogs.cc:2246
+#: src/icqdialogs.cc:2256
 msgid "pgp key selection"
 msgstr ""
 
-#: src/icqdialogs.cc:2248
+#: src/icqdialogs.cc:2258
 #, c-format
 msgid "PGP key selection: %s for quick lookup"
 msgstr ""
@@ -2493,7 +2493,7 @@ msgstr "виконано розширену дію %s"
 msgid "Offline"
 msgstr "Відключений"
 
-#: src/imcontact.cc:111 src/imlogger.cc:34 src/icqface.cc:1215
+#: src/imcontact.cc:111 src/imlogger.cc:34 src/icqface.cc:1227
 msgid "Online"
 msgstr "В ефірі"
 
@@ -2535,90 +2535,90 @@ msgstr "Не турбувати"
 msgid "N/A"
 msgstr "Недосяжний"
 
-#: src/imlogger.cc:49
+#: src/imlogger.cc:51
 msgid "message"
 msgstr "повідомлення"
 
-#: src/imlogger.cc:50 src/icqface.cc:1075
+#: src/imlogger.cc:52 src/icqface.cc:1087
 msgid "URL"
 msgstr "URL"
 
-#: src/imlogger.cc:51
+#: src/imlogger.cc:53
 msgid "SMS"
 msgstr "СМС"
 
-#: src/imlogger.cc:52
+#: src/imlogger.cc:54
 msgid "authorization"
 msgstr "авторизація"
 
-#: src/imlogger.cc:53
+#: src/imlogger.cc:55
 msgid "e-mail"
 msgstr "e-mail"
 
-#: src/imlogger.cc:54
+#: src/imlogger.cc:56
 #, fuzzy
 msgid "notification"
 msgstr "Місце"
 
-#: src/imlogger.cc:55
+#: src/imlogger.cc:57
 #, fuzzy
 msgid "contacts"
 msgstr "В контакт-ліст"
 
-#: src/imlogger.cc:56
+#: src/imlogger.cc:58
 #, fuzzy
 msgid "files"
 msgstr " Файли "
 
-#: src/imlogger.cc:57
+#: src/imlogger.cc:59
 #, fuzzy
 msgid "event"
 msgstr "Ніколи"
 
-#: src/imlogger.cc:79
+#: src/imlogger.cc:83
 msgid "events log started"
 msgstr "почато протокол"
 
-#: src/imlogger.cc:110
+#: src/imlogger.cc:115
 #, c-format
 msgid "outgoing %s to %s"
 msgstr "вихідне %s до %s"
 
-#: src/imlogger.cc:111
+#: src/imlogger.cc:116
 #, c-format
 msgid "incoming %s from %s"
 msgstr "вхідне %s від %s"
 
-#: src/imlogger.cc:123
+#: src/imlogger.cc:130
 msgid "ignored"
 msgstr "ігнорується"
 
-#: src/imlogger.cc:137
+#: src/imlogger.cc:145
 #, c-format
 msgid "%s [%s] comes online"
 msgstr ""
 
-#: src/imlogger.cc:139
+#: src/imlogger.cc:147
 #, c-format
 msgid "%s went offline"
 msgstr "%s від'єднався"
 
-#: src/imlogger.cc:141
+#: src/imlogger.cc:149
 #, fuzzy, c-format
 msgid "%s is now %s, was %s"
 msgstr "Відіслано %s"
 
-#: src/imlogger.cc:170
+#: src/imlogger.cc:178
 #, c-format
 msgid "%s: went online, with status %s"
 msgstr "%s: під'єднався, статус %s"
 
-#: src/imlogger.cc:172
+#: src/imlogger.cc:180
 #, c-format
 msgid "%s: went offline"
 msgstr "%s: від'єднався"
 
-#: src/imlogger.cc:174
+#: src/imlogger.cc:182
 #, c-format
 msgid "changed our %s status to %s from %s"
 msgstr "змінено наш %s статус на %s з %s"
@@ -2677,80 +2677,80 @@ msgstr " Відділ : %s "
 msgid " NickServ password (optional) : %s "
 msgstr " Новий пароль : %s "
 
-#: src/accountmanager.cc:154
+#: src/accountmanager.cc:156
 #, fuzzy, c-format
 msgid " Request receipts: %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/accountmanager.cc:159
+#: src/accountmanager.cc:161
 #, fuzzy, c-format
 msgid " Send OS info: %s "
 msgstr " Впрорядковувати контакти в групи: %s "
 
-#: src/accountmanager.cc:163
+#: src/accountmanager.cc:165
 msgid " Register "
 msgstr " Зареєструватися "
 
-#: src/accountmanager.cc:168
+#: src/accountmanager.cc:170
 #, fuzzy, c-format
 msgid " OpenPGP key: %s "
 msgstr " Стать : %s "
 
-#: src/accountmanager.cc:173
+#: src/accountmanager.cc:175
 #, fuzzy, c-format
 msgid " Key passphrase: %s "
 msgstr " Мережа "
 
-#: src/accountmanager.cc:181
+#: src/accountmanager.cc:183
 #, fuzzy
 msgid " Change nickname "
 msgstr " Кличка "
 
-#: src/accountmanager.cc:182
+#: src/accountmanager.cc:184
 msgid " Update user details "
 msgstr " Поновити Ваше інфо "
 
-#: src/accountmanager.cc:185
+#: src/accountmanager.cc:187
 msgid " Set away message "
 msgstr " Надіслати автоповідомлення  "
 
-#: src/accountmanager.cc:191
+#: src/accountmanager.cc:193
 msgid " Set external status "
 msgstr ""
 
-#: src/accountmanager.cc:194
+#: src/accountmanager.cc:196
 msgid " Drop "
 msgstr " Відкинути "
 
-#: src/accountmanager.cc:213
+#: src/accountmanager.cc:215
 msgid " user name: "
 msgstr " ім'я користувача: "
 
-#: src/accountmanager.cc:218
+#: src/accountmanager.cc:220
 msgid " uin: "
 msgstr " uin: "
 
-#: src/accountmanager.cc:223 src/accountmanager.cc:279
+#: src/accountmanager.cc:225 src/accountmanager.cc:281
 msgid " password: "
 msgstr " пароль: "
 
-#: src/accountmanager.cc:231
+#: src/accountmanager.cc:233
 msgid "Drop the account information first!"
 msgstr "Спочатку треба скинути інформацію про акаунт"
 
-#: src/accountmanager.cc:245
+#: src/accountmanager.cc:247
 msgid "You have to disconnect the service first!"
 msgstr "Спочатку треба від'єднатися від сервісу!"
 
-#: src/accountmanager.cc:254
+#: src/accountmanager.cc:256
 msgid " server address: "
 msgstr " адреса серверу: "
 
-#: src/accountmanager.cc:298
+#: src/accountmanager.cc:300
 msgid " priority: "
 msgstr ""
 
-#: src/accountmanager.cc:312
+#: src/accountmanager.cc:314
 msgid "PGP key passphrase: "
 msgstr ""
 
@@ -2879,138 +2879,138 @@ msgstr "Треба бути під'єднаним до мережі ICQ щоби
 msgid "registration is not supported"
 msgstr "реєстрація не підтримується"
 
-#: src/icqconf.cc:218
+#: src/icqconf.cc:220
 #, c-format
 msgid "I do really enjoy the default %s away message of %s %s."
 msgstr "Мені подобається типове %s автоповідомлення для %s %s."
 
-#: src/icqconf.cc:1098
+#: src/icqconf.cc:1109
 msgid "+ ERROR: captcha disabled: no questions found!"
 msgstr ""
 
-#: src/icqconf.cc:1358
+#: src/icqconf.cc:1371
 #, c-format
 msgid "+ launched the %s action command"
 msgstr ""
 
-#: src/icqconf.cc:1572
+#: src/icqconf.cc:1585
 msgid "event sending error: not enough parameters"
 msgstr "помилка відсилання події: недостатньо параметрів"
 
-#: src/icqconf.cc:1583
+#: src/icqconf.cc:1596
 msgid "event sending error: only UINs are allowed with icq protocol"
 msgstr "помилка відсилання події: в icq-протоколі дозволяються лише UIN'и"
 
-#: src/icqconf.cc:1598
+#: src/icqconf.cc:1611
 msgid "event sending error: unknown IM type"
 msgstr "помилка відсилання події: невідомий тип програми"
 
-#: src/icqconf.cc:1620
+#: src/icqconf.cc:1633
 msgid "event sending error: unknown event type"
 msgstr "помилка відсилання події: невідомий тип події"
 
-#: src/icqconf.cc:1637
+#: src/icqconf.cc:1650
 #, c-format
 msgid "%s to %s has been put to the queue"
 msgstr "%s до %s поставлено в чергу"
 
-#: src/icqconf.cc:1643
+#: src/icqconf.cc:1656
 #, fuzzy
 msgid "event sending error: error creating directory for the contact"
 msgstr "помилка відсилання події: недостатньо параметрів"
 
-#: src/icqconf.cc:1690
+#: src/icqconf.cc:1703
 msgid "unknown status character was given"
 msgstr "невідомий статусний символ"
 
-#: src/icqconf.cc:1693
+#: src/icqconf.cc:1706
 msgid "unknown IM type"
 msgstr "невідомий тип комунікатора"
 
-#: src/icqconf.cc:1696
+#: src/icqconf.cc:1709
 msgid "status change error: "
 msgstr "помилка зміни статусу: "
 
-#: src/icqconf.cc:1707
+#: src/icqconf.cc:1720
 #, fuzzy
 msgid "Usage: "
 msgstr "Вік: "
 
-#: src/icqconf.cc:1707
+#: src/icqconf.cc:1720
 msgid " [OPTION]..."
 msgstr ""
 
-#: src/icqconf.cc:1709
+#: src/icqconf.cc:1722
 #, fuzzy
 msgid "General options:"
 msgstr " Загальне "
 
-#: src/icqconf.cc:1710
+#: src/icqconf.cc:1723
 msgid ""
 "  --ascii, -a              use ASCII characters for windows and UI controls"
 msgstr ""
 
-#: src/icqconf.cc:1711
+#: src/icqconf.cc:1724
 msgid "  --basedir, -b <path>     set a custom base directory"
 msgstr ""
 
-#: src/icqconf.cc:1712
+#: src/icqconf.cc:1725
 msgid "  --bind, -B <host/ip>     bind a custom local IP"
 msgstr ""
 
-#: src/icqconf.cc:1713
+#: src/icqconf.cc:1726
 msgid "  --no-xtitles, -T         disable xterm titles"
 msgstr ""
 
-#: src/icqconf.cc:1714
+#: src/icqconf.cc:1727
 msgid ""
 "  --offline, -o            set all protocols status to offline upon start"
 msgstr ""
 
-#: src/icqconf.cc:1715
+#: src/icqconf.cc:1728
 msgid "  --debug, -d              enables debug info logging"
 msgstr ""
 
-#: src/icqconf.cc:1716
+#: src/icqconf.cc:1729
 #, fuzzy
 msgid "  --help                   display this stuff"
 msgstr " Змінити статус                      s"
 
-#: src/icqconf.cc:1717
+#: src/icqconf.cc:1730
 msgid "  --version, -v            show the program version info"
 msgstr ""
 
-#: src/icqconf.cc:1719
+#: src/icqconf.cc:1732
 #, fuzzy
 msgid "Events sending options:"
 msgstr " Параметри centerim"
 
-#: src/icqconf.cc:1720
+#: src/icqconf.cc:1733
 msgid "  -s, --send <event type>  event type; can be msg, sms or url"
 msgstr ""
 
-#: src/icqconf.cc:1721
+#: src/icqconf.cc:1734
 msgid ""
 "  -S, --status <status>    change the current IM status. Status; o, _, a, d, "
 "n, c, f, i"
 msgstr ""
 
-#: src/icqconf.cc:1722
+#: src/icqconf.cc:1735
 msgid ""
 "  -p, --proto <protocol>   protocol type; can be icq, yahoo, msn, aim, irc, "
 "jab, rss, lj, gg, matrix, mastodon, telegram, signal or infocard"
 msgstr ""
 
-#: src/icqconf.cc:1724
+#: src/icqconf.cc:1737
 msgid ""
 "  -t, --to <destination>   destination UIN or nick (depends on protocol)"
 msgstr ""
 
-#: src/icqconf.cc:1725
+#: src/icqconf.cc:1738
 msgid "  -n, --number <phone#>    mobile number to send an event to (sms only)"
 msgstr ""
 
-#: src/icqconf.cc:1727
+#: src/icqconf.cc:1740
 msgid "Report bugs to http://bugzilla.centerim.org/."
 msgstr ""
 
@@ -3018,30 +3018,30 @@ msgstr ""
 msgid "Empty authorization request message"
 msgstr "Порожній запит авторизації"
 
-#: src/imevents.cc:323
+#: src/imevents.cc:325
 #, fuzzy
 msgid "* Authorization request : "
 msgstr "авторизація"
 
-#: src/imevents.cc:324
+#: src/imevents.cc:326
 #, fuzzy
 msgid "* Authorization : "
 msgstr "авторизація"
 
-#: src/imevents.cc:383
+#: src/imevents.cc:385
 msgid "* SMS : "
 msgstr ""
 
-#: src/imevents.cc:519
+#: src/imevents.cc:521
 #, fuzzy
 msgid "* Contacts : "
 msgstr " Контакт-ліст "
 
-#: src/imevents.cc:524
+#: src/imevents.cc:526
 msgid "<no nick>"
 msgstr ""
 
-#: src/imevents.cc:606
+#: src/imevents.cc:608
 msgid "* File transfer"
 msgstr ""
 
@@ -3053,11 +3053,11 @@ msgstr ""
 msgid "incorrect PGP passphrase"
 msgstr ""
 
-#: src/impgp.cc:134
+#: src/impgp.cc:133
 msgid "PGP sign error: "
 msgstr ""
 
-#: src/impgp.cc:234
+#: src/impgp.cc:233
 msgid "PGP encrypt error: "
 msgstr ""
 
@@ -3157,7 +3157,7 @@ msgid "yes/no"
 msgstr "так"
 
 #: src/imotr.cc:433 src/imotr.cc:434 src/imotr.cc:436 src/icqface.cc:47
-#: src/icqface.cc:122
+#: src/icqface.cc:132
 msgid "no"
 msgstr "ні"
 
@@ -3286,800 +3286,800 @@ msgstr "Чоловіча"
 msgid "Female"
 msgstr "Жіноча"
 
-#: src/icqface.cc:56
+#: src/icqface.cc:58
 msgid "Not specified"
 msgstr "Не вказано"
 
-#: src/icqface.cc:61
+#: src/icqface.cc:63
 msgid "Ok"
 msgstr "OK"
 
-#: src/icqface.cc:62
+#: src/icqface.cc:64
 msgid "Next"
 msgstr "Далі"
 
-#: src/icqface.cc:63
+#: src/icqface.cc:65
 msgid "Fwd"
 msgstr "Переслати"
 
-#: src/icqface.cc:64
+#: src/icqface.cc:66
 msgid "Reply"
 msgstr "Відповісти"
 
-#: src/icqface.cc:65
+#: src/icqface.cc:67
 msgid "Open"
 msgstr "Відкрити"
 
-#: src/icqface.cc:66
+#: src/icqface.cc:68
 msgid "Accept"
 msgstr "Прийняти"
 
-#: src/icqface.cc:67
+#: src/icqface.cc:69
 msgid "Reject"
 msgstr "Відкинути"
 
-#: src/icqface.cc:68
+#: src/icqface.cc:70
 msgid "User info"
 msgstr ""
 
-#: src/icqface.cc:70
+#: src/icqface.cc:72
 msgid "Prev"
 msgstr ""
 
-#: src/icqface.cc:78
+#: src/icqface.cc:82
 msgid "sound card"
 msgstr "звукова карта"
 
-#: src/icqface.cc:79
+#: src/icqface.cc:83
 msgid "speaker"
 msgstr "динамік"
 
-#: src/icqface.cc:80
+#: src/icqface.cc:84
 msgid "disable"
 msgstr "без звуку"
 
-#: src/icqface.cc:83 src/icqface.cc:92 src/icqface.cc:101
+#: src/icqface.cc:89 src/icqface.cc:100 src/icqface.cc:109
 msgid "don't change"
 msgstr "без зміни"
 
-#: src/icqface.cc:88
+#: src/icqface.cc:94
 msgid "dark"
 msgstr "темна"
 
-#: src/icqface.cc:89
+#: src/icqface.cc:95
 msgid "blue"
 msgstr "блакитна"
 
-#: src/icqface.cc:97
+#: src/icqface.cc:105
 msgid "protocol"
 msgstr ""
 
-#: src/icqface.cc:98
+#: src/icqface.cc:106
 #, fuzzy
 msgid "status"
 msgstr "Змінити"
 
-#: src/icqface.cc:118
+#: src/icqface.cc:126
 msgid "mode 1"
 msgstr "режим 1"
 
-#: src/icqface.cc:119
+#: src/icqface.cc:127
 msgid "mode 2"
 msgstr "режим 2"
 
-#: src/icqface.cc:249
+#: src/icqface.cc:259
 #, c-format
 msgid " CENTERIM %s  UNSENT: %lu"
 msgstr ""
 
-#: src/icqface.cc:274
+#: src/icqface.cc:284
 #, fuzzy
 msgid "Send an URL"
 msgstr " Надіслати СМС"
 
-#: src/icqface.cc:275
+#: src/icqface.cc:285
 msgid " Send an SMS"
 msgstr " Надіслати СМС"
 
-#: src/icqface.cc:276
+#: src/icqface.cc:286
 #, fuzzy
 msgid "Send contacts"
 msgstr "В контакт-ліст"
 
-#: src/icqface.cc:277
+#: src/icqface.cc:287
 #, fuzzy
 msgid " Request authorization"
 msgstr "авторизація"
 
-#: src/icqface.cc:278
+#: src/icqface.cc:288
 #, fuzzy
 msgid "Edit details"
 msgstr " Редагувати інфо"
 
-#: src/icqface.cc:279
+#: src/icqface.cc:289
 #, fuzzy
 msgid "Fetch away message"
 msgstr " Витягти автоповідомлення"
 
-#: src/icqface.cc:280
+#: src/icqface.cc:290
 #, fuzzy
 msgid "Add to list"
 msgstr " Додати в контакт-ліст  a"
 
-#: src/icqface.cc:281
+#: src/icqface.cc:291
 #, fuzzy
 msgid "Rename contact"
 msgstr " Переіменувати          r"
 
-#: src/icqface.cc:282
+#: src/icqface.cc:292
 msgid " Move to group.."
 msgstr " Перенести до групи.."
 
-#: src/icqface.cc:283
+#: src/icqface.cc:293
 msgid " Ping"
 msgstr ""
 
-#: src/icqface.cc:284
+#: src/icqface.cc:294
 msgid "Fetch version info"
 msgstr ""
 
-#: src/icqface.cc:285
+#: src/icqface.cc:295
 #, fuzzy
 msgid " Send file(s)"
 msgstr " Відіслати файли для %s, %lu "
 
-#: src/icqface.cc:286
+#: src/icqface.cc:296
 msgid " Invite to conference.."
 msgstr ""
 
-#: src/icqface.cc:293
+#: src/icqface.cc:303
 #, fuzzy
 msgid " Send a channel message   enter"
 msgstr " Надіслати повідомлення  "
 
-#: src/icqface.cc:294
+#: src/icqface.cc:304
 #, fuzzy
 msgid "Channel chat history"
 msgstr " Історія повідомлень    h"
 
-#: src/icqface.cc:295
+#: src/icqface.cc:305
 #, fuzzy
 msgid " Remove channel             del"
 msgstr " Видалити користувача del"
 
-#: src/icqface.cc:296
+#: src/icqface.cc:306
 #, fuzzy
 msgid " Join channel"
 msgstr "На каналах: "
 
-#: src/icqface.cc:297
+#: src/icqface.cc:307
 msgid " Leave channel"
 msgstr ""
 
-#: src/icqface.cc:298
+#: src/icqface.cc:308
 #, fuzzy
 msgid "List nicknames"
 msgstr "Прізвище: "
 
-#: src/icqface.cc:301
+#: src/icqface.cc:311
 #, fuzzy
 msgid "UnBlock channel messages"
 msgstr " Надіслати повідомлення  "
 
-#: src/icqface.cc:303
+#: src/icqface.cc:313
 #, fuzzy
 msgid "Block channel messages"
 msgstr " Надіслати повідомлення  "
 
-#: src/icqface.cc:310
+#: src/icqface.cc:320
 #, fuzzy
 msgid "Send a message"
 msgstr " Надіслати автоповідомлення  "
 
-#: src/icqface.cc:312
+#: src/icqface.cc:322
 #, fuzzy
 msgid "Event history"
 msgstr " Історія повідомлень    h"
 
-#: src/icqface.cc:313
+#: src/icqface.cc:323
 #, fuzzy
 msgid "Remove user"
 msgstr "Видалити"
 
-#: src/icqface.cc:314
+#: src/icqface.cc:324
 #, fuzzy
 msgid "User's details"
 msgstr " Інфо користувача       ?"
 
-#: src/icqface.cc:315
+#: src/icqface.cc:325
 msgid "External actions.."
-msgstr ""
-
-#: src/icqface.cc:318
-#, fuzzy
-msgid "Unset ignore user"
-msgstr " Видалити користувача del"
-
-#: src/icqface.cc:318
-#, fuzzy
-msgid "Ignore user"
-msgstr " Ігнорувати користувача"
-
-#: src/icqface.cc:322
-msgid " Assign PGP key.."
-msgstr ""
-
-#: src/icqface.cc:322
-msgid " Unassign PGP key"
-msgstr ""
-
-#: src/icqface.cc:324
-#, c-format
-msgid " Turn PGP encryption %s"
 msgstr ""
 
 #: src/icqface.cc:328
 #, fuzzy
+msgid "Unset ignore user"
+msgstr " Видалити користувача del"
+
+#: src/icqface.cc:328
+#, fuzzy
+msgid "Ignore user"
+msgstr " Ігнорувати користувача"
+
+#: src/icqface.cc:332
+msgid " Assign PGP key.."
+msgstr ""
+
+#: src/icqface.cc:332
+msgid " Unassign PGP key"
+msgstr ""
+
+#: src/icqface.cc:334
+#, c-format
+msgid " Turn PGP encryption %s"
+msgstr ""
+
+#: src/icqface.cc:338
+#, fuzzy
 msgid "Force check"
 msgstr " Видалити користувача del"
 
-#: src/icqface.cc:435
+#: src/icqface.cc:445
 #, fuzzy
 msgid "Change status"
 msgstr "Змінити"
 
-#: src/icqface.cc:436
+#: src/icqface.cc:446
 #, fuzzy
 msgid "Go to contact.."
 msgstr "В контакт-ліст"
 
-#: src/icqface.cc:437
+#: src/icqface.cc:447
 msgid " Accounts.."
 msgstr " Аккаунти.."
 
-#: src/icqface.cc:438
+#: src/icqface.cc:448
 #, fuzzy
 msgid " CenterIM config options"
 msgstr " Параметри centerim"
 
-#: src/icqface.cc:440
+#: src/icqface.cc:450
 msgid " OTR options and fingerprints"
 msgstr ""
 
-#: src/icqface.cc:442
+#: src/icqface.cc:452
 msgid " File transfers monitor"
 msgstr ""
 
-#: src/icqface.cc:444
+#: src/icqface.cc:454
 msgid " Find/add users"
 msgstr " Пошук користувачів"
 
-#: src/icqface.cc:445
+#: src/icqface.cc:455
 #, fuzzy
 msgid " Join channel/conference"
 msgstr "На каналах: "
 
-#: src/icqface.cc:447
+#: src/icqface.cc:457
 msgid " Link an RSS feed"
 msgstr ""
 
-#: src/icqface.cc:450
+#: src/icqface.cc:460
 msgid " View/edit ignore list"
 msgstr " Редагувати список ігнорування"
 
-#: src/icqface.cc:451
+#: src/icqface.cc:461
 msgid " View/edit invisible list"
 msgstr " Редагувати список невидимості"
 
-#: src/icqface.cc:452
+#: src/icqface.cc:462
 msgid " View/edit visible list"
 msgstr " Редагувати список видимості"
 
-#: src/icqface.cc:455
+#: src/icqface.cc:465
 #, fuzzy
 msgid "Show offline users"
 msgstr " Не показувати відключених : %s "
 
-#: src/icqface.cc:457
+#: src/icqface.cc:467
 #, fuzzy
 msgid "Hide offline users"
 msgstr " Не показувати відключених : %s "
 
-#: src/icqface.cc:460
+#: src/icqface.cc:470
 #, fuzzy
 msgid " Organize contact groups"
 msgstr "Впорядкувати контакти в групи"
 
-#: src/icqface.cc:461
+#: src/icqface.cc:471
 msgid " Mass group move.."
 msgstr ""
 
-#: src/icqface.cc:905 src/icqface.cc:909 src/icqface.cc:1940
+#: src/icqface.cc:917 src/icqface.cc:921 src/icqface.cc:1956
 msgid "Details"
 msgstr "Інфо"
 
-#: src/icqface.cc:905
+#: src/icqface.cc:917
 msgid "Message"
 msgstr "Повідомлення"
 
-#: src/icqface.cc:906 src/icqface.cc:910
+#: src/icqface.cc:918 src/icqface.cc:922
 msgid "New search"
 msgstr "Новий пошук"
 
-#: src/icqface.cc:924
+#: src/icqface.cc:936
 #, fuzzy
 msgid "Contact to add"
 msgstr " Контакт-ліст "
 
-#: src/icqface.cc:934
+#: src/icqface.cc:946
 msgid "Searching contacts.."
 msgstr ""
 
-#: src/icqface.cc:1005
+#: src/icqface.cc:1017
 msgid "Search results [done]"
 msgstr ""
 
-#: src/icqface.cc:1016
+#: src/icqface.cc:1028
 #, c-format
 msgid "Information about %s"
 msgstr "Інформація про %s"
 
-#: src/icqface.cc:1073 src/icqface.cc:1129
+#: src/icqface.cc:1085 src/icqface.cc:1141
 msgid "Nickname"
 msgstr "Кличка"
 
-#: src/icqface.cc:1081
+#: src/icqface.cc:1093
 msgid "This is your LiveJournal account. Use it to"
 msgstr ""
 
-#: src/icqface.cc:1082
+#: src/icqface.cc:1094
 msgid "post new entries to your journal."
 msgstr ""
 
-#: src/icqface.cc:1089
+#: src/icqface.cc:1101
 msgid "The following users have you listed as their friend:"
 msgstr ""
 
-#: src/icqface.cc:1112
+#: src/icqface.cc:1124
 msgid "found"
 msgstr ""
 
-#: src/icqface.cc:1114
+#: src/icqface.cc:1126
 msgid "used"
 msgstr ""
 
-#: src/icqface.cc:1114
+#: src/icqface.cc:1126
 #, fuzzy
 msgid "not used"
 msgstr " Ігнорувати користувача"
 
-#: src/icqface.cc:1116
+#: src/icqface.cc:1128
 msgid "not found"
 msgstr ""
 
-#: src/icqface.cc:1131
+#: src/icqface.cc:1143
 msgid "E-mail"
 msgstr "E-mail"
 
-#: src/icqface.cc:1132
+#: src/icqface.cc:1144
 msgid "2nd e-mail"
 msgstr "E-mail #2"
 
-#: src/icqface.cc:1133
+#: src/icqface.cc:1145
 msgid "Old e-mail"
 msgstr "Старе мило"
 
-#: src/icqface.cc:1134
+#: src/icqface.cc:1146
 msgid "Gender"
 msgstr "Стать"
 
-#: src/icqface.cc:1135 src/icqface.cc:1422
+#: src/icqface.cc:1147 src/icqface.cc:1434
 msgid "Birthdate"
 msgstr "Народження"
 
-#: src/icqface.cc:1136
+#: src/icqface.cc:1148
 msgid "Age"
 msgstr "Вік"
 
-#: src/icqface.cc:1137
+#: src/icqface.cc:1149
 msgid "Languages"
 msgstr "Мови"
 
-#: src/icqface.cc:1138
+#: src/icqface.cc:1150
 msgid "Last IP"
 msgstr "Остання IP"
 
-#: src/icqface.cc:1161
+#: src/icqface.cc:1173
 msgid "Last seen"
 msgstr "Востаннє"
 
-#: src/icqface.cc:1163 src/icqface.cc:1406 src/icqface.cc:1410
+#: src/icqface.cc:1175 src/icqface.cc:1418 src/icqface.cc:1422
 msgid "Never"
 msgstr "Ніколи"
 
-#: src/icqface.cc:1176 src/icqface.cc:1200
+#: src/icqface.cc:1188 src/icqface.cc:1212
 msgid "days"
 msgstr ""
 
-#: src/icqface.cc:1180 src/icqface.cc:1204
+#: src/icqface.cc:1192 src/icqface.cc:1216
 msgid "hours"
 msgstr ""
 
-#: src/icqface.cc:1185 src/icqface.cc:1209
+#: src/icqface.cc:1197 src/icqface.cc:1221
 msgid "min"
 msgstr ""
 
-#: src/icqface.cc:1189
+#: src/icqface.cc:1201
 #, fuzzy
 msgid "seconds"
 msgstr "Відіслати"
 
-#: src/icqface.cc:1212
+#: src/icqface.cc:1224
 #, fuzzy
 msgid "idle"
 msgstr " Файли "
 
-#: src/icqface.cc:1221
+#: src/icqface.cc:1233
 #, fuzzy
 msgid "Server-based contact"
 msgstr "В контакт-ліст"
 
-#: src/icqface.cc:1226
+#: src/icqface.cc:1238
 #, fuzzy
 msgid "Awaiting authorization"
 msgstr "авторизація"
 
-#: src/icqface.cc:1238
+#: src/icqface.cc:1250
 msgid "Avatar file"
 msgstr ""
 
-#: src/icqface.cc:1253 src/icqface.cc:1296
+#: src/icqface.cc:1265 src/icqface.cc:1308
 msgid "Address"
 msgstr "Адреса"
 
-#: src/icqface.cc:1254 src/icqface.cc:1297
+#: src/icqface.cc:1266 src/icqface.cc:1309
 msgid "Location"
 msgstr "Місце"
 
-#: src/icqface.cc:1255 src/icqface.cc:1298
+#: src/icqface.cc:1267 src/icqface.cc:1310
 msgid "Zip code"
 msgstr "Індекс"
 
-#: src/icqface.cc:1256 src/icqface.cc:1304
+#: src/icqface.cc:1268 src/icqface.cc:1316
 msgid "Phone"
 msgstr "Телефон"
 
-#: src/icqface.cc:1257 src/icqface.cc:1305
+#: src/icqface.cc:1269 src/icqface.cc:1317
 msgid "Fax"
 msgstr "Факс"
 
-#: src/icqface.cc:1258
+#: src/icqface.cc:1270
 msgid "Cellular"
 msgstr "Мобіла"
 
-#: src/icqface.cc:1259
+#: src/icqface.cc:1271
 msgid "Timezone"
 msgstr "Часовий пояс"
 
-#: src/icqface.cc:1261 src/icqface.cc:1306
+#: src/icqface.cc:1273 src/icqface.cc:1318
 msgid "Homepage"
 msgstr "Сторінка"
 
-#: src/icqface.cc:1300
+#: src/icqface.cc:1312
 msgid "Company"
 msgstr "Компанія"
 
-#: src/icqface.cc:1301
+#: src/icqface.cc:1313
 msgid "Department"
 msgstr "Відділ"
 
-#: src/icqface.cc:1302 src/icqface.cc:1381
+#: src/icqface.cc:1314 src/icqface.cc:1393
 msgid "Title"
 msgstr "Посада"
 
-#: src/icqface.cc:1346
+#: src/icqface.cc:1358
 msgid "Interests"
 msgstr "Інтереси"
 
-#: src/icqface.cc:1358
+#: src/icqface.cc:1370
 msgid "Background"
 msgstr "Минуле"
 
-#: src/icqface.cc:1376
+#: src/icqface.cc:1388
 #, fuzzy
 msgid "Handle"
 msgstr "Чоловіча"
 
-#: src/icqface.cc:1377
+#: src/icqface.cc:1389
 msgid "RSS doc"
 msgstr ""
 
-#: src/icqface.cc:1378
+#: src/icqface.cc:1390
 msgid "Version"
 msgstr ""
 
-#: src/icqface.cc:1379
+#: src/icqface.cc:1391
 msgid "Encoding"
 msgstr ""
 
-#: src/icqface.cc:1382
+#: src/icqface.cc:1394
 msgid "Link"
 msgstr ""
 
-#: src/icqface.cc:1384
+#: src/icqface.cc:1396
 msgid "Frequency"
 msgstr ""
 
-#: src/icqface.cc:1385
+#: src/icqface.cc:1397
 #, fuzzy
 msgid "Last check"
 msgstr "Востаннє"
 
-#: src/icqface.cc:1386
+#: src/icqface.cc:1398
 msgid "Next check"
 msgstr ""
 
-#: src/icqface.cc:1387
+#: src/icqface.cc:1399
 #, fuzzy
 msgid "Last result"
 msgstr "як запитувалося"
 
-#: src/icqface.cc:1401
+#: src/icqface.cc:1413
 #, c-format
 msgid "%lu minutes"
 msgstr ""
 
-#: src/icqface.cc:1404
+#: src/icqface.cc:1416
 #, fuzzy
 msgid "Now"
 msgstr "Лис"
 
-#: src/icqface.cc:1423
+#: src/icqface.cc:1435
 #, fuzzy
 msgid "Full name"
 msgstr "який файл: "
 
-#: src/icqface.cc:1442
+#: src/icqface.cc:1454
 #, fuzzy, c-format
 msgid "%s to URLs, %s external actions, %s close"
 msgstr "F2 йде за посиланнями, ESC закриває"
 
-#: src/icqface.cc:1447
+#: src/icqface.cc:1459
 #, c-format
 msgid "user info for %s"
 msgstr ""
 
-#: src/icqface.cc:1456 src/icqface.cc:1460 src/icqface.cc:1466
-#: src/icqface.cc:1472
+#: src/icqface.cc:1468 src/icqface.cc:1472 src/icqface.cc:1478
+#: src/icqface.cc:1484
 msgid "Info"
 msgstr "Інфо"
 
-#: src/icqface.cc:1456
+#: src/icqface.cc:1468
 msgid "Check"
 msgstr ""
 
-#: src/icqface.cc:1456 src/icqface.cc:1473
+#: src/icqface.cc:1468 src/icqface.cc:1485
 msgid "Edit"
 msgstr "Редагувати"
 
-#: src/icqface.cc:1456
+#: src/icqface.cc:1468
 msgid "LJ"
 msgstr ""
 
-#: src/icqface.cc:1460
+#: src/icqface.cc:1472
 #, fuzzy
 msgid "Retreive"
 msgstr "Поновити"
 
-#: src/icqface.cc:1466
+#: src/icqface.cc:1478
 #, fuzzy
 msgid "Friend of"
 msgstr "Жіноча"
 
-#: src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "Home"
 msgstr "Дім"
 
-#: src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "Work"
 msgstr "Робота"
 
-#: src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "More"
 msgstr "Додатково"
 
-#: src/icqface.cc:1473
+#: src/icqface.cc:1485
 msgid "Retrieve"
 msgstr "Поновити"
 
-#: src/icqface.cc:1573
+#: src/icqface.cc:1585
 msgid " [icq] ICQ network"
 msgstr " [icq] Мережа ICQ "
 
-#: src/icqface.cc:1574
+#: src/icqface.cc:1586
 msgid " [yahoo] YAIM"
 msgstr " [yahoo] YAIM"
 
-#: src/icqface.cc:1575
+#: src/icqface.cc:1587
 msgid " [msn] M$ Messenger"
 msgstr " [msn] M$ Messenger"
 
-#: src/icqface.cc:1576
+#: src/icqface.cc:1588
 msgid " [aim] AOL TOC"
 msgstr " [aim] AOL TOC"
 
-#: src/icqface.cc:1577
+#: src/icqface.cc:1589
 msgid " [irc] IRC"
 msgstr " [irc] IRC"
 
-#: src/icqface.cc:1578
+#: src/icqface.cc:1590
 msgid " [jab] Jabber"
 msgstr ""
 
-#: src/icqface.cc:1580
+#: src/icqface.cc:1592
 msgid " [lj] LiveJournal"
 msgstr ""
 
-#: src/icqface.cc:1581
+#: src/icqface.cc:1593
 msgid " [gg] Gadu-Gadu"
 msgstr ""
 
-#: src/icqface.cc:1622
+#: src/icqface.cc:1638
 msgid " All protocols"
 msgstr ""
 
-#: src/icqface.cc:1623
+#: src/icqface.cc:1639
 #, fuzzy
 msgid " Already logged in only"
 msgstr "вже в мережі"
 
-#: src/icqface.cc:1724
+#: src/icqface.cc:1740
 msgid " <Space> or <Enter> confirm, <Esc> cancel "
 msgstr ""
 
-#: src/icqface.cc:1754
+#: src/icqface.cc:1770
 msgid " <Space> confirm, <Esc> cancel "
 msgstr ""
 
-#: src/icqface.cc:1940
+#: src/icqface.cc:1956
 msgid "Move to contacts"
 msgstr "В контакт-ліст"
 
-#: src/icqface.cc:1952
+#: src/icqface.cc:1968
 msgid "Ignore list"
 msgstr "Список ігнорування"
 
-#: src/icqface.cc:1953
+#: src/icqface.cc:1969
 msgid "Visible list"
 msgstr "Список видимості"
 
-#: src/icqface.cc:1954
+#: src/icqface.cc:1970
 msgid "Invisible list"
 msgstr "Список невидимості"
 
-#: src/icqface.cc:1976
+#: src/icqface.cc:1992
 msgid "Select contacts to add to the list"
 msgstr "Виберіть контакти щоби додати в ліст"
 
-#: src/icqface.cc:1981
+#: src/icqface.cc:1997
 #, c-format
 msgid "Remove the %d contacts from the contact list as well?"
 msgstr ""
 
-#: src/icqface.cc:2040
+#: src/icqface.cc:2056
 msgid "Event recipients"
 msgstr "Отримувачі"
 
-#: src/icqface.cc:2269
+#: src/icqface.cc:2285
 #, fuzzy, c-format
 msgid "QuickSearch: type to find, %s find again, Enter finish"
 msgstr "ШвидкийПошук: набирайте, Meta-S знову шукати, Enter закінчити"
 
-#: src/icqface.cc:2272
+#: src/icqface.cc:2288
 #, fuzzy
 msgid "contact list quick search"
 msgstr " Контакт-ліст "
 
-#: src/icqface.cc:2374
+#: src/icqface.cc:2390
 msgid "+ no URLs within the current context"
 msgstr "+ немає посилань"
 
-#: src/icqface.cc:2387
+#: src/icqface.cc:2403
 msgid "URLs within the current context"
 msgstr "Посилання в поточному повідомленні"
 
-#: src/icqface.cc:2403
+#: src/icqface.cc:2419
 #, c-format
 msgid "+ no external actions defined for %s"
 msgstr ""
 
-#: src/icqface.cc:2423
+#: src/icqface.cc:2439
 #, c-format
 msgid "Result of the external action %s:"
 msgstr ""
 
-#: src/icqface.cc:2441
+#: src/icqface.cc:2457
 #, fuzzy, c-format
 msgid ""
 "%s send, %s multi, %s/%s pr/nxt chat, %s hist, %s URLs, %s expand, %s memb"
 msgstr "^X відіслати, ^P багатьом, ^O історія, Meta-? інфо, ESC скасувати"
 
-#: src/icqface.cc:2442
+#: src/icqface.cc:2458
 #, fuzzy, c-format
 msgid ""
 "%s send, %s multi, %s/%s pr/nxt chat, %s hist, %s URLs, %s expand, %s info"
 msgstr "^X відіслати, ^P багатьом, ^O історія, Meta-? інфо, ESC скасувати"
 
-#: src/icqface.cc:2477
+#: src/icqface.cc:2493
 #, fuzzy, c-format
 msgid "Outgoing %s"
 msgstr "Вихідне %s до %s"
 
-#: src/icqface.cc:2610
+#: src/icqface.cc:2626
 #, fuzzy
 msgid "Send contacts.."
 msgstr "В контакт-ліст"
 
-#: src/icqface.cc:2670
+#: src/icqface.cc:2686
 #, fuzzy
 msgid "file name: "
 msgstr "який файл: "
 
-#: src/icqface.cc:3131
+#: src/icqface.cc:3149
 #, c-format
 msgid "Outgoing %s to %s"
 msgstr "Вихідне %s до %s"
 
-#: src/icqface.cc:3132
+#: src/icqface.cc:3150
 #, c-format
 msgid "Sent on %s"
 msgstr "Відіслано %s"
 
-#: src/icqface.cc:3135
+#: src/icqface.cc:3153
 #, c-format
 msgid "Incoming %s from %s"
 msgstr "Вхідне %s від %s"
 
-#: src/icqface.cc:3136
+#: src/icqface.cc:3154
 #, c-format
 msgid "Received on %s"
 msgstr "Отримано %s"
 
-#: src/icqface.cc:3182
+#: src/icqface.cc:3202
 #, fuzzy, c-format
 msgid "%s to URLs, %s to full-screenize, %s close"
 msgstr "F2 йде за посиланнями, ESC закриває"
 
-#: src/icqface.cc:3229
+#: src/icqface.cc:3251
 #, fuzzy, c-format
 msgid "%s from %s, received on %s"
 msgstr "Отримано %s"
 
-#: src/icqface.cc:3230
+#: src/icqface.cc:3252
 #, fuzzy, c-format
 msgid "%s to %s, sent on %s"
 msgstr "Відіслано %s"
 
-#: src/icqface.cc:3239
+#: src/icqface.cc:3263
 msgid "full-screen view"
 msgstr ""
 
-#: src/icqface.cc:3245
+#: src/icqface.cc:3269
 #, c-format
 msgid "%s or %s to close, Up/Down and PgUp/PgDn to scroll"
 msgstr ""
 
-#: src/icqface.cc:3333
+#: src/icqface.cc:3357
 #, c-format
 msgid "History for %s, %d events total"
 msgstr "Історія з %s, всього подій: %d"
 
-#: src/icqface.cc:3339
+#: src/icqface.cc:3363
 #, fuzzy, c-format
 msgid "%s search, %s again, %s cancel"
 msgstr "S Пошук, L знову, ESC - скасувати"
 
-#: src/icqface.cc:3348
+#: src/icqface.cc:3372
 msgid "search for: "
 msgstr "шукати:"
 

@@ -3,14 +3,14 @@
 # This file is distributed under the same license as the centerim package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: src/hooks/jabberhook.cc:2181
+#: src/hooks/jabberhook.cc:2194
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.24.1\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 00:34+0100\n"
+"POT-Creation-Date: 2026-12-26 01:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,7 +64,7 @@ msgstr ""
 msgid "! cannot connect, free disk space is less than 10k"
 msgstr ""
 
-#: src/centerim.cc:470 src/accountmanager.cc:268
+#: src/centerim.cc:470 src/accountmanager.cc:270
 msgid "away message"
 msgstr ""
 
@@ -73,121 +73,121 @@ msgstr ""
 msgid "! support for %s was disabled at build time"
 msgstr ""
 
-#: src/centerim.cc:702 src/centerim.cc:757
+#: src/centerim.cc:702 src/centerim.cc:756
 #, c-format
 msgid "+ new mail arrived, %d messages"
 msgstr ""
 
-#: src/centerim.cc:704 src/centerim.cc:759
+#: src/centerim.cc:704 src/centerim.cc:758
 #, c-format
 msgid "+ [%02d:%02d:%02d] new mail arrived, %d messages"
 msgstr ""
 
-#: src/centerim.cc:707 src/centerim.cc:762
+#: src/centerim.cc:707 src/centerim.cc:761
 #, c-format
 msgid "+ last msg from %s"
 msgstr ""
 
-#: src/centerim.cc:806
+#: src/centerim.cc:805
 #, c-format
 msgid "+ the %s configuration was changed, reloaded"
 msgstr ""
 
-#: src/centerim.cc:864
+#: src/centerim.cc:863
 msgid "! another running copy of centerim detected"
 msgstr ""
 
-#: src/centerim.cc:865
+#: src/centerim.cc:864
 #, c-format
 msgid "! this may cause problems. pid %lu"
 msgstr ""
 
-#: src/centerim.cc:1018
+#: src/centerim.cc:1021
 msgid "Mobile number: "
 msgstr ""
 
-#: src/centerim.cc:1179
+#: src/centerim.cc:1186
 msgid "directory to save the file(s) to: "
 msgstr ""
 
-#: src/centerim.cc:1186
+#: src/centerim.cc:1193
 msgid "The specified directory is not writable"
 msgstr ""
 
-#: src/centerim.cc:1190
+#: src/centerim.cc:1197
 msgid "The specified directory does not exist"
 msgstr ""
 
-#: src/centerim.cc:1325
+#: src/centerim.cc:1341
 #, c-format
 msgid "+ no history items for %s"
 msgstr ""
 
-#: src/centerim.cc:1351
+#: src/centerim.cc:1367
 #, c-format
 msgid "+ user %s is already on the list"
 msgstr ""
 
-#: src/centerim.cc:1363
+#: src/centerim.cc:1379
 msgid "Select a group to add the user to"
 msgstr ""
 
-#: src/centerim.cc:1395
+#: src/centerim.cc:1411
 #, c-format
 msgid "+ %s has been added to the list"
 msgstr ""
 
-#: src/centerim.cc:1467
+#: src/centerim.cc:1483
 msgid "+ the user is back"
 msgstr ""
 
-#: src/centerim.cc:1483
+#: src/centerim.cc:1499
 #, c-format
 msgid "+ [%s] status restored"
 msgstr ""
 
-#: src/centerim.cc:1498
+#: src/centerim.cc:1514
 #, c-format
 msgid "+ [%s] automatically set %s"
 msgstr ""
 
-#: src/centerim.cc:1500
+#: src/centerim.cc:1516
 msgid "away"
 msgstr ""
 
-#: src/centerim.cc:1500
+#: src/centerim.cc:1516
 msgid "n/a"
 msgstr ""
 
-#: src/centerim.cc:1668
+#: src/centerim.cc:1684
 msgid "+ Set N/A after screen detach"
 msgstr ""
 
-#: src/centerim.cc:1676
+#: src/centerim.cc:1692
 msgid "! Screen socket path doesn't exist!"
 msgstr ""
 
-#: src/centerim.cc:1677
+#: src/centerim.cc:1693
 msgid "! Correct path or disable screen auto presence change"
 msgstr ""
 
-#: src/centerim.cc:1711
+#: src/centerim.cc:1727
 msgid "! free disk space is less than 10k, going offline"
 msgstr ""
 
-#: src/centerim.cc:1712
+#: src/centerim.cc:1728
 msgid "! otherwise we can lose events and configuration"
 msgstr ""
 
-#: src/centerim.cc:1765
+#: src/centerim.cc:1781
 msgid "Invite to conference.."
 msgstr ""
 
-#: src/centerim.cc:1786
+#: src/centerim.cc:1802
 msgid "Select contacts to move"
 msgstr ""
 
-#: src/centerim.cc:1788
+#: src/centerim.cc:1804
 msgid "Mass move selected users to.."
 msgstr ""
 
@@ -247,7 +247,7 @@ msgstr ""
 msgid "+ [yahoo] cannot connect: "
 msgstr ""
 
-#: src/hooks/yahoohook.cc:178 src/hooks/msnhook.cc:909
+#: src/hooks/yahoohook.cc:178 src/hooks/msnhook.cc:910
 msgid "could not resolve hostname"
 msgstr ""
 
@@ -259,159 +259,159 @@ msgstr ""
 msgid "verify the pager host and port entered"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:448
+#: src/hooks/yahoohook.cc:450
 #, c-format
 msgid "+ [yahoo] leaving the %s conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:686
+#: src/hooks/yahoohook.cc:690
 msgid "Please join my conference."
 msgstr ""
 
-#: src/hooks/yahoohook.cc:699
+#: src/hooks/yahoohook.cc:703
 msgid "Custom status message:"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:703
+#: src/hooks/yahoohook.cc:707
 #, c-format
 msgid "+ [yahoo] cannot fetch away msg from %s, %s (maybe no away msg set)"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:779
+#: src/hooks/yahoohook.cc:783
 msgid "+ [yahoo] cannot login"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:785
+#: src/hooks/yahoohook.cc:789
 msgid "+ [yahoo] cannot login: username and password mismatch"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:791
+#: src/hooks/yahoohook.cc:795
 msgid "+ [yahoo] cannot login: username doesn't exist"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:797
+#: src/hooks/yahoohook.cc:801
 msgid "+ [yahoo] cannot login: the account has been blocked"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:798
+#: src/hooks/yahoohook.cc:802
 #, c-format
 msgid "+ to reactivate visit %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:802
+#: src/hooks/yahoohook.cc:806
 msgid "+ [yahoo] another logon detected"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:809
+#: src/hooks/yahoohook.cc:813
 msgid "+ [yahoo] server closed socket"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:932
+#: src/hooks/yahoohook.cc:936
 #, c-format
 msgid ""
 "The user %s has invited you to the %s conference, the topic there is: %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:937
+#: src/hooks/yahoohook.cc:941
 msgid "Current conference members are: "
 msgstr ""
 
-#: src/hooks/yahoohook.cc:957
+#: src/hooks/yahoohook.cc:961
 msgid "Auto-joined the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:967
+#: src/hooks/yahoohook.cc:971
 #, c-format
 msgid "The user %s has declined your invitation to join the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:977
+#: src/hooks/yahoohook.cc:981
 #, c-format
 msgid "The user %s has joined the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:992
+#: src/hooks/yahoohook.cc:996
 #, c-format
 msgid "The user %s has left the conference"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1032 src/hooks/icqhook.cc:1273
-#: src/hooks/msnhook.cc:713
+#: src/hooks/yahoohook.cc:1036 src/hooks/icqhook.cc:1281
+#: src/hooks/msnhook.cc:714
 msgid "The user has added you to his/her contact list"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1036
+#: src/hooks/yahoohook.cc:1040
 msgid "the message was: "
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1054
+#: src/hooks/yahoohook.cc:1058
 #, c-format
 msgid "+ [yahoo] e-mail from %s, %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1061
+#: src/hooks/yahoohook.cc:1065
 #, c-format
 msgid "+ [yahoo] system (%s): %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1070
+#: src/hooks/yahoohook.cc:1074
 #, c-format
 msgid "+ [yahoo] fatal error: %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1074
+#: src/hooks/yahoohook.cc:1078
 #, c-format
 msgid "[yahoo] error %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1154
+#: src/hooks/yahoohook.cc:1158
 msgid "+ [yahoo] direct connection failed"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1195
+#: src/hooks/yahoohook.cc:1199
 msgid "+ [yahoo] chat_cat_xml"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1199
+#: src/hooks/yahoohook.cc:1203
 msgid "+ [yahoo] chat_join"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1203
+#: src/hooks/yahoohook.cc:1207
 msgid "+ [yahoo] chat_userjoin"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1207
+#: src/hooks/yahoohook.cc:1211
 msgid "+ [yahoo] chat_userleave"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1211
+#: src/hooks/yahoohook.cc:1215
 #, c-format
 msgid "+ [yahoo] chat_message from %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1257
+#: src/hooks/yahoohook.cc:1261
 msgid "+ [yahoo] chat_yahooerror"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1261
+#: src/hooks/yahoohook.cc:1265
 msgid "+ [yahoo] chat_yahoologout"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1265
+#: src/hooks/yahoohook.cc:1269
 msgid "+ [yahoo] yahoo connect"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1273
+#: src/hooks/yahoohook.cc:1277
 #, c-format
 msgid "+ [yahoo] get_ip_addr %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1278
+#: src/hooks/yahoohook.cc:1282
 #, c-format
 msgid "+ [yahoo] yahoo buddy_change_group %s from %s to %s"
 msgstr ""
 
-#: src/hooks/yahoohook.cc:1288
+#: src/hooks/yahoohook.cc:1292
 msgid "The user has buzzed you"
 msgstr ""
 
@@ -439,62 +439,62 @@ msgstr ""
 msgid "+ [jab] warning: the connection is not encrypted"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:716
+#: src/hooks/jabberhook.cc:718
 #, c-format
 msgid "+ [jab] unregistering from the %s agent"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:831 src/hooks/icqhook.cc:1327
+#: src/hooks/jabberhook.cc:836 src/hooks/icqhook.cc:1335
 #: src/hooks/gaduhook.cc:401 src/hooks/irchook.cc:632
 msgid "Away message:"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:833
+#: src/hooks/jabberhook.cc:838
 #, c-format
 msgid "+ [jab] no away message from %s, %s"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:857
+#: src/hooks/jabberhook.cc:862
 msgid "Wrong nickname given, cannot register"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:874
+#: src/hooks/jabberhook.cc:879
 msgid "Unable to connect"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:1846 src/hooks/irchook.cc:1328
+#: src/hooks/jabberhook.cc:1859 src/hooks/irchook.cc:1325
 #, c-format
 msgid "The remote is using %s"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:1991 src/hooks/jabberhook.cc:1999
+#: src/hooks/jabberhook.cc:2004 src/hooks/jabberhook.cc:2012
 #: src/icqdialogs.cc:50
 msgid "unknown"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2024
+#: src/hooks/jabberhook.cc:2037
 msgid "+ [jab] the same resource has logged in elsewhere"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2027
+#: src/hooks/jabberhook.cc:2040
 #, c-format
 msgid "+ [jab] server error: %s"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2160
+#: src/hooks/jabberhook.cc:2173
 msgid "Default Jabber conference server"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2285 src/hooks/jabberhook.cc:2293
+#: src/hooks/jabberhook.cc:2298 src/hooks/jabberhook.cc:2306
 #, c-format
 msgid "+ [jab] error: %s"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2445
+#: src/hooks/jabberhook.cc:2451
 msgid "The user wants to subscribe to your network presence updates"
 msgstr ""
 
-#: src/hooks/jabberhook.cc:2460
+#: src/hooks/jabberhook.cc:2466
 msgid ""
 "The user has removed you from his contact list (unsubscribed you, using the "
 "Jabber language)"
@@ -526,70 +526,70 @@ msgstr ""
 msgid "+ [aim] password sent"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1051
+#: src/hooks/icqhook.cc:1059
 msgid "as requested"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1052
+#: src/hooks/icqhook.cc:1060
 msgid "socket problems"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1053
+#: src/hooks/icqhook.cc:1061
 msgid "bad username"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1054
+#: src/hooks/icqhook.cc:1062
 msgid "turboing"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1055
+#: src/hooks/icqhook.cc:1063
 msgid "bad password"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1056
+#: src/hooks/icqhook.cc:1064
 msgid "username and password mismatch"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1057
+#: src/hooks/icqhook.cc:1065
 msgid "dual login detected"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1065
+#: src/hooks/icqhook.cc:1073
 msgid "+ [icq] cannot connect"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1065
+#: src/hooks/icqhook.cc:1073
 msgid "+ [icq] disconnected"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1076
+#: src/hooks/icqhook.cc:1084
 msgid "icq disconnection reason"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1254
+#: src/hooks/icqhook.cc:1262
 msgid "The user has accepted your authorization request"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1258
+#: src/hooks/icqhook.cc:1266
 msgid "The user has rejected your authorization request; the message was: "
 msgstr ""
 
-#: src/hooks/icqhook.cc:1313
+#: src/hooks/icqhook.cc:1321
 #, c-format
 msgid "+ [icq] failed SMS to %s, %s"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1316
+#: src/hooks/icqhook.cc:1324
 #, c-format
 msgid "+ [icq] failed SMS to %s"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1331
+#: src/hooks/icqhook.cc:1339
 #, c-format
 msgid "+ [icq] cannot fetch away msg from %s, %s (maybe no away msg set)"
 msgstr ""
 
-#: src/hooks/icqhook.cc:1503
+#: src/hooks/icqhook.cc:1513
 msgid "Random Chat User"
 msgstr ""
 
@@ -619,93 +619,93 @@ msgstr ""
 msgid "+ [irc] unable to connect to the server"
 msgstr ""
 
-#: src/hooks/irchook.cc:815
+#: src/hooks/irchook.cc:812
 #, c-format
 msgid "+ [irc] connect failed: %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:832
+#: src/hooks/irchook.cc:829
 msgid "+ [irc] nickname was changed successfully"
 msgstr ""
 
-#: src/hooks/irchook.cc:899
+#: src/hooks/irchook.cc:896
 msgid "On channels: "
 msgstr ""
 
-#: src/hooks/irchook.cc:1212
+#: src/hooks/irchook.cc:1209
 #, c-format
 msgid "Kicked by %s; reason: %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1268
+#: src/hooks/irchook.cc:1265
 #, c-format
 msgid "The user has changed their nick from %s to %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1290
+#: src/hooks/irchook.cc:1287
 msgid "+ [irc] password sent"
 msgstr ""
 
-#: src/hooks/irchook.cc:1299
+#: src/hooks/irchook.cc:1296
 msgid "+ [irc] nick password sent"
 msgstr ""
 
-#: src/hooks/irchook.cc:1323
+#: src/hooks/irchook.cc:1320
 #, c-format
 msgid "PING reply from the user: %d second(s)"
 msgstr ""
 
-#: src/hooks/irchook.cc:1442
+#: src/hooks/irchook.cc:1439
 #, c-format
 msgid "%s has joined."
 msgstr ""
 
-#: src/hooks/irchook.cc:1461
+#: src/hooks/irchook.cc:1458
 #, c-format
 msgid "%s has left"
 msgstr ""
 
-#: src/hooks/irchook.cc:1467 src/hooks/irchook.cc:1493
+#: src/hooks/irchook.cc:1464 src/hooks/irchook.cc:1490
 #, c-format
 msgid "reason: %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1489
+#: src/hooks/irchook.cc:1486
 #, c-format
 msgid "%s has been kicked by %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1518
+#: src/hooks/irchook.cc:1515
 #, c-format
 msgid "Channel topic now is: %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1523
+#: src/hooks/irchook.cc:1520
 #, c-format
 msgid "set by %s"
 msgstr ""
 
-#: src/hooks/irchook.cc:1541
+#: src/hooks/irchook.cc:1538
 #, c-format
 msgid "%s has been opped by %s."
 msgstr ""
 
-#: src/hooks/irchook.cc:1557
+#: src/hooks/irchook.cc:1554
 #, c-format
 msgid "%s has been deopped by %s."
 msgstr ""
 
-#: src/hooks/irchook.cc:1571
+#: src/hooks/irchook.cc:1568
 #, c-format
 msgid "%s has opped us."
 msgstr ""
 
-#: src/hooks/irchook.cc:1572
+#: src/hooks/irchook.cc:1569
 #, c-format
 msgid "you are an op here"
 msgstr ""
 
-#: src/hooks/irchook.cc:1585
+#: src/hooks/irchook.cc:1582
 #, c-format
 msgid "%s has deopped us."
 msgstr ""
@@ -771,26 +771,26 @@ msgstr ""
 msgid "+ [lj] %s was added to friends"
 msgstr ""
 
-#: src/hooks/msnhook.cc:430
+#: src/hooks/msnhook.cc:431
 #, c-format
 msgid "+ [msn] reverse users listing finished, %d found"
 msgstr ""
 
-#: src/hooks/msnhook.cc:793
+#: src/hooks/msnhook.cc:794
 #, c-format
 msgid "+ [msn] unread e-mail: %d in inbox, %d in folders"
 msgstr ""
 
-#: src/hooks/msnhook.cc:799
+#: src/hooks/msnhook.cc:800
 #, c-format
 msgid "+ [msn] e-mail from %s, %s"
 msgstr ""
 
-#: src/hooks/msnhook.cc:905
+#: src/hooks/msnhook.cc:906
 msgid "+ [msn] cannot connect: "
 msgstr ""
 
-#: src/hooks/msnhook.cc:929
+#: src/hooks/msnhook.cc:930
 msgid "verify the hostname and port"
 msgstr ""
 
@@ -1267,1119 +1267,1119 @@ msgstr ""
 msgid "Activity"
 msgstr ""
 
-#: src/icqdialogs.cc:78 src/icqface.cc:1074 src/icqface.cc:1130
+#: src/icqdialogs.cc:78 src/icqface.cc:1086 src/icqface.cc:1142
 msgid "Name"
 msgstr ""
 
-#: src/icqdialogs.cc:114
+#: src/icqdialogs.cc:116
 msgid " Search profiles "
 msgstr ""
 
-#: src/icqdialogs.cc:120 src/icqdialogs.cc:1057 src/icqdialogs.cc:1826
-#: src/icqface.cc:1940 src/icqface.cc:2639
+#: src/icqdialogs.cc:122 src/icqdialogs.cc:1067 src/icqdialogs.cc:1836
+#: src/icqface.cc:1956 src/icqface.cc:2655
 msgid "Remove"
 msgstr ""
 
-#: src/icqdialogs.cc:120
+#: src/icqdialogs.cc:122
 msgid "Load"
 msgstr ""
 
-#: src/icqdialogs.cc:205
+#: src/icqdialogs.cc:207
 msgid "+ you must be logged in first"
 msgstr ""
 
-#: src/icqdialogs.cc:229
+#: src/icqdialogs.cc:231
 msgid "lOad"
 msgstr ""
 
-#: src/icqdialogs.cc:229
+#: src/icqdialogs.cc:231
 msgid "sAve"
 msgstr ""
 
-#: src/icqdialogs.cc:229 src/icqdialogs.cc:234 src/icqdialogs.cc:239
+#: src/icqdialogs.cc:231 src/icqdialogs.cc:236 src/icqdialogs.cc:241
 msgid "cLear"
 msgstr ""
 
-#: src/icqdialogs.cc:229 src/icqdialogs.cc:234 src/icqdialogs.cc:239
-#: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:231 src/icqdialogs.cc:236 src/icqdialogs.cc:241
+#: src/icqdialogs.cc:765 src/icqdialogs.cc:1217 src/icqdialogs.cc:2050
 #: src/accountmanager.cc:69 src/imcontroller.cc:72 src/imotr.cc:465
 msgid "Change"
 msgstr ""
 
-#: src/icqdialogs.cc:229
+#: src/icqdialogs.cc:231
 msgid "Search/Add"
 msgstr ""
 
-#: src/icqdialogs.cc:234
+#: src/icqdialogs.cc:236
 msgid "Join/Create"
 msgstr ""
 
-#: src/icqdialogs.cc:239
+#: src/icqdialogs.cc:241
 msgid "lInk"
 msgstr ""
 
-#: src/icqdialogs.cc:248
+#: src/icqdialogs.cc:252
 msgid " Find/add user(s) "
 msgstr ""
 
-#: src/icqdialogs.cc:249
+#: src/icqdialogs.cc:253
 msgid " Join/create a channel/conference "
 msgstr ""
 
-#: src/icqdialogs.cc:250
+#: src/icqdialogs.cc:254
 msgid " Link an RSS feed "
 msgstr ""
 
-#: src/icqdialogs.cc:299
+#: src/icqdialogs.cc:305
 msgid " Network "
 msgstr ""
 
-#: src/icqdialogs.cc:307
+#: src/icqdialogs.cc:313
 msgid " UIN "
 msgstr ""
 
-#: src/icqdialogs.cc:311 src/icqdialogs.cc:397 src/icqdialogs.cc:413
+#: src/icqdialogs.cc:317 src/icqdialogs.cc:403 src/icqdialogs.cc:419
 #: src/imcontroller.cc:80 src/imcontroller.cc:92
 msgid " Details "
 msgstr ""
 
-#: src/icqdialogs.cc:312 src/icqdialogs.cc:617 src/imcontroller.cc:81
+#: src/icqdialogs.cc:318 src/icqdialogs.cc:623 src/imcontroller.cc:81
 #, c-format
 msgid " Nickname : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:315 src/icqdialogs.cc:404 src/imcontroller.cc:83
+#: src/icqdialogs.cc:321 src/icqdialogs.cc:410 src/imcontroller.cc:83
 #, c-format
 msgid " E-Mail : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:318 src/icqdialogs.cc:631 src/icqdialogs.cc:690
+#: src/icqdialogs.cc:324 src/icqdialogs.cc:637 src/icqdialogs.cc:696
 #: src/imcontroller.cc:84
 #, c-format
 msgid " First name : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:319 src/icqdialogs.cc:632 src/icqdialogs.cc:691
+#: src/icqdialogs.cc:325 src/icqdialogs.cc:638 src/icqdialogs.cc:697
 #: src/imcontroller.cc:85
 #, c-format
 msgid " Last name : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:322 src/icqdialogs.cc:421
+#: src/icqdialogs.cc:328 src/icqdialogs.cc:427
 #, c-format
 msgid " Age range : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:325 src/icqdialogs.cc:420 src/icqdialogs.cc:635
-#: src/icqdialogs.cc:693
+#: src/icqdialogs.cc:331 src/icqdialogs.cc:426 src/icqdialogs.cc:641
+#: src/icqdialogs.cc:699
 #, c-format
 msgid " Gender : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:328
+#: src/icqdialogs.cc:334
 #, c-format
 msgid " Language : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:332
+#: src/icqdialogs.cc:338
 msgid " Location "
 msgstr ""
 
-#: src/icqdialogs.cc:333 src/icqdialogs.cc:640 src/icqdialogs.cc:652
-#: src/icqdialogs.cc:692
+#: src/icqdialogs.cc:339 src/icqdialogs.cc:646 src/icqdialogs.cc:658
+#: src/icqdialogs.cc:698
 #, c-format
 msgid " City : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:336 src/icqdialogs.cc:641 src/icqdialogs.cc:653
+#: src/icqdialogs.cc:342 src/icqdialogs.cc:647 src/icqdialogs.cc:659
 #, c-format
 msgid " State : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:337 src/icqdialogs.cc:642 src/icqdialogs.cc:654
+#: src/icqdialogs.cc:343 src/icqdialogs.cc:648 src/icqdialogs.cc:660
 #, c-format
 msgid " Country : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:340 src/icqdialogs.cc:651
+#: src/icqdialogs.cc:346 src/icqdialogs.cc:657
 msgid " Work "
 msgstr ""
 
-#: src/icqdialogs.cc:341 src/icqdialogs.cc:659
+#: src/icqdialogs.cc:347 src/icqdialogs.cc:665
 #, c-format
 msgid " Company : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:342 src/icqdialogs.cc:660
+#: src/icqdialogs.cc:348 src/icqdialogs.cc:666
 #, c-format
 msgid " Department : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:343 src/icqdialogs.cc:661
+#: src/icqdialogs.cc:349 src/icqdialogs.cc:667
 #, c-format
 msgid " Position : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:346
+#: src/icqdialogs.cc:352
 msgid " Online only "
 msgstr ""
 
-#: src/icqdialogs.cc:352
+#: src/icqdialogs.cc:358
 msgid " Random chat group "
 msgstr ""
 
-#: src/icqdialogs.cc:357
+#: src/icqdialogs.cc:363
 msgid " Keywords "
 msgstr ""
 
-#: src/icqdialogs.cc:366
+#: src/icqdialogs.cc:372
 msgid " Nickname "
 msgstr ""
 
-#: src/icqdialogs.cc:372
+#: src/icqdialogs.cc:378
 msgid " Search service "
 msgstr ""
 
-#: src/icqdialogs.cc:375
+#: src/icqdialogs.cc:381
 msgid " Search parameters "
 msgstr ""
 
-#: src/icqdialogs.cc:391 src/icqdialogs.cc:702
+#: src/icqdialogs.cc:397 src/icqdialogs.cc:710
 msgid " Feed Parameters "
 msgstr ""
 
-#: src/icqdialogs.cc:392 src/icqdialogs.cc:703
+#: src/icqdialogs.cc:398 src/icqdialogs.cc:711
 #, c-format
 msgid " XML export URL : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:393 src/icqdialogs.cc:704
+#: src/icqdialogs.cc:399 src/icqdialogs.cc:712
 #, c-format
 msgid " Check frequency (minutes) : %lu "
 msgstr ""
 
-#: src/icqdialogs.cc:398
+#: src/icqdialogs.cc:404
 #, c-format
 msgid " Channel : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:401 src/icqdialogs.cc:415
+#: src/icqdialogs.cc:407 src/icqdialogs.cc:421
 #, c-format
 msgid " Name : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:407
+#: src/icqdialogs.cc:413
 msgid " Joined since the last check only "
-msgstr ""
-
-#: src/icqdialogs.cc:416
-#, c-format
-msgid " Keywords : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:418 src/icqdialogs.cc:2070
-msgid " Options "
 msgstr ""
 
 #: src/icqdialogs.cc:422
 #, c-format
+msgid " Keywords : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:424 src/icqdialogs.cc:2080
+msgid " Options "
+msgstr ""
+
+#: src/icqdialogs.cc:428
+#, c-format
 msgid " Users with photos only : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:423
+#: src/icqdialogs.cc:429
 #, c-format
 msgid " Look for online only : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:428
+#: src/icqdialogs.cc:434
 msgid " Show users who have you on their list "
 msgstr ""
 
-#: src/icqdialogs.cc:433
+#: src/icqdialogs.cc:439
 msgid " Name/Title "
 msgstr ""
 
-#: src/icqdialogs.cc:438 src/imcontroller.cc:87
+#: src/icqdialogs.cc:444 src/imcontroller.cc:87
 msgid " Password "
 msgstr ""
 
-#: src/icqdialogs.cc:443
+#: src/icqdialogs.cc:449
 msgid " Service "
 msgstr ""
 
-#: src/icqdialogs.cc:472
+#: src/icqdialogs.cc:478
 msgid "New profile name: "
 msgstr ""
 
-#: src/icqdialogs.cc:476
+#: src/icqdialogs.cc:482
 msgid "The profile with this name already exists. Do you want to overwrite it?"
 msgstr ""
 
-#: src/icqdialogs.cc:503
+#: src/icqdialogs.cc:509
 msgid "UIN: "
 msgstr ""
 
-#: src/icqdialogs.cc:504 src/icqdialogs.cc:780
+#: src/icqdialogs.cc:510 src/icqdialogs.cc:788
 msgid "Nickname: "
 msgstr ""
 
-#: src/icqdialogs.cc:504
+#: src/icqdialogs.cc:510
 msgid "Name/Title: "
 msgstr ""
 
-#: src/icqdialogs.cc:505 src/imcontroller.cc:105
+#: src/icqdialogs.cc:511 src/imcontroller.cc:105
 msgid "E-Mail: "
 msgstr ""
 
-#: src/icqdialogs.cc:506 src/icqdialogs.cc:789 src/imcontroller.cc:106
+#: src/icqdialogs.cc:512 src/icqdialogs.cc:799 src/imcontroller.cc:106
 msgid "First name: "
 msgstr ""
 
-#: src/icqdialogs.cc:507 src/icqdialogs.cc:790 src/imcontroller.cc:107
+#: src/icqdialogs.cc:513 src/icqdialogs.cc:800 src/imcontroller.cc:107
 msgid "Last name: "
 msgstr ""
 
-#: src/icqdialogs.cc:512 src/icqdialogs.cc:822 src/icqdialogs.cc:831
+#: src/icqdialogs.cc:518 src/icqdialogs.cc:832 src/icqdialogs.cc:841
 msgid "City: "
 msgstr ""
 
-#: src/icqdialogs.cc:513 src/icqdialogs.cc:823 src/icqdialogs.cc:832
+#: src/icqdialogs.cc:519 src/icqdialogs.cc:833 src/icqdialogs.cc:842
 msgid "State: "
 msgstr ""
 
-#: src/icqdialogs.cc:515 src/icqdialogs.cc:835
+#: src/icqdialogs.cc:521 src/icqdialogs.cc:845
 msgid "Company: "
 msgstr ""
 
-#: src/icqdialogs.cc:516 src/icqdialogs.cc:836
+#: src/icqdialogs.cc:522 src/icqdialogs.cc:846
 msgid "Department: "
 msgstr ""
 
-#: src/icqdialogs.cc:517 src/icqdialogs.cc:837
+#: src/icqdialogs.cc:523 src/icqdialogs.cc:847
 msgid "Position: "
 msgstr ""
 
-#: src/icqdialogs.cc:519
+#: src/icqdialogs.cc:525
 msgid "Channel: "
 msgstr ""
 
-#: src/icqdialogs.cc:520
+#: src/icqdialogs.cc:526
 msgid "Name: "
 msgstr ""
 
-#: src/icqdialogs.cc:522
+#: src/icqdialogs.cc:528
 msgid "Keywords: "
 msgstr ""
 
-#: src/icqdialogs.cc:532 src/imcontroller.cc:102
+#: src/icqdialogs.cc:538 src/imcontroller.cc:102
 msgid "Password: "
 msgstr ""
 
-#: src/icqdialogs.cc:533 src/icqdialogs.cc:875
+#: src/icqdialogs.cc:539 src/icqdialogs.cc:885
 msgid "URL: "
 msgstr ""
 
-#: src/icqdialogs.cc:534 src/icqdialogs.cc:876
+#: src/icqdialogs.cc:540 src/icqdialogs.cc:886
 msgid "Check frequency: "
 msgstr ""
 
-#: src/icqdialogs.cc:546
+#: src/icqdialogs.cc:552
 msgid "Wrong Jabber ID!"
 msgstr ""
 
-#: src/icqdialogs.cc:560 src/icqdialogs.cc:2051
+#: src/icqdialogs.cc:566 src/icqdialogs.cc:2061
 msgid " General "
 msgstr ""
 
-#: src/icqdialogs.cc:595
+#: src/icqdialogs.cc:601
 msgid " Registration service "
 msgstr ""
 
-#: src/icqdialogs.cc:599
+#: src/icqdialogs.cc:605
 msgid " Registration parameters "
 msgstr ""
 
-#: src/icqdialogs.cc:622
+#: src/icqdialogs.cc:628
 #, c-format
 msgid " Change password : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:633
+#: src/icqdialogs.cc:639
 #, c-format
 msgid " E-mail : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:636
+#: src/icqdialogs.cc:642
 #, c-format
 msgid " Birthdate : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:637
+#: src/icqdialogs.cc:643
 #, c-format
 msgid " Age : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:639
+#: src/icqdialogs.cc:645
 msgid " Home "
 msgstr ""
 
-#: src/icqdialogs.cc:645 src/icqdialogs.cc:657
+#: src/icqdialogs.cc:651 src/icqdialogs.cc:663
 #, c-format
 msgid " Street address : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:646 src/icqdialogs.cc:658
+#: src/icqdialogs.cc:652 src/icqdialogs.cc:664
 #, c-format
 msgid " Zip code : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:647 src/icqdialogs.cc:663
+#: src/icqdialogs.cc:653 src/icqdialogs.cc:669
 #, c-format
 msgid " Phone : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:648 src/icqdialogs.cc:664
+#: src/icqdialogs.cc:654 src/icqdialogs.cc:670
 #, c-format
 msgid " Fax : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:649
+#: src/icqdialogs.cc:655
 #, c-format
 msgid " Cellular phone : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:662 src/icqdialogs.cc:667
+#: src/icqdialogs.cc:668 src/icqdialogs.cc:673
 #, c-format
 msgid " Homepage : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:666
+#: src/icqdialogs.cc:672
 msgid " More "
-msgstr ""
-
-#: src/icqdialogs.cc:670
-#, c-format
-msgid " 1st language : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:673
-#, c-format
-msgid " 2nd language : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:676
 #, c-format
-msgid " 3rd language : %s "
+msgid " 1st language : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:679 src/icqdialogs.cc:697
-msgid " Miscellaneous "
-msgstr ""
-
-#: src/icqdialogs.cc:681
+#: src/icqdialogs.cc:679
 #, c-format
-msgid " Enable web status indicator : %s "
+msgid " 2nd language : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:682
 #, c-format
+msgid " 3rd language : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:685 src/icqdialogs.cc:705
+msgid " Miscellaneous "
+msgstr ""
+
+#: src/icqdialogs.cc:687
+#, c-format
+msgid " Enable web status indicator : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:688
+#, c-format
 msgid " Random chat group : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:684
+#: src/icqdialogs.cc:690
 #, c-format
 msgid " Authorization required : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:698
+#: src/icqdialogs.cc:706
 #, c-format
 msgid " Avatar file : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:709
+#: src/icqdialogs.cc:717
 msgid " About "
 msgstr ""
 
-#: src/icqdialogs.cc:727
+#: src/icqdialogs.cc:735
 msgid "Fetching your details"
 msgstr ""
 
-#: src/icqdialogs.cc:741
+#: src/icqdialogs.cc:749
 #, c-format
 msgid " Your %s details "
 msgstr ""
 
-#: src/icqdialogs.cc:744
+#: src/icqdialogs.cc:752
 #, c-format
 msgid " %s: details "
 msgstr ""
 
-#: src/icqdialogs.cc:757 src/icqdialogs.cc:1207 src/icqdialogs.cc:1705
+#: src/icqdialogs.cc:765 src/icqdialogs.cc:1217 src/icqdialogs.cc:1715
 #: src/accountmanager.cc:69 src/imotr.cc:465
 msgid "Done"
 msgstr ""
 
-#: src/icqdialogs.cc:775
+#: src/icqdialogs.cc:783
 msgid "Wait a moment. Your details haven't been fetched yet"
 msgstr ""
 
-#: src/icqdialogs.cc:791
+#: src/icqdialogs.cc:801
 msgid "E-mail: "
 msgstr ""
 
-#: src/icqdialogs.cc:802
+#: src/icqdialogs.cc:812
 msgid "Enter birthdate (DD-MM-YYYY): "
 msgstr ""
 
-#: src/icqdialogs.cc:820
+#: src/icqdialogs.cc:830
 msgid "Age: "
 msgstr ""
 
-#: src/icqdialogs.cc:825 src/icqdialogs.cc:834
+#: src/icqdialogs.cc:835 src/icqdialogs.cc:844
 msgid "Street address: "
 msgstr ""
 
-#: src/icqdialogs.cc:826 src/icqdialogs.cc:850
+#: src/icqdialogs.cc:836 src/icqdialogs.cc:860
 msgid "Zip code: "
 msgstr ""
 
-#: src/icqdialogs.cc:827 src/icqdialogs.cc:839
+#: src/icqdialogs.cc:837 src/icqdialogs.cc:849
 msgid "Phone: "
 msgstr ""
 
-#: src/icqdialogs.cc:828 src/icqdialogs.cc:840
+#: src/icqdialogs.cc:838 src/icqdialogs.cc:850
 msgid "Fax: "
 msgstr ""
 
-#: src/icqdialogs.cc:829
+#: src/icqdialogs.cc:839
 msgid "Cellular phone: "
 msgstr ""
 
-#: src/icqdialogs.cc:838 src/icqdialogs.cc:842
+#: src/icqdialogs.cc:848 src/icqdialogs.cc:852
 msgid "Homepage: "
 msgstr ""
 
-#: src/icqdialogs.cc:848 src/icqface.cc:1456 src/icqface.cc:1460
-#: src/icqface.cc:1472
+#: src/icqdialogs.cc:858 src/icqface.cc:1468 src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "About"
 msgstr ""
 
-#: src/icqdialogs.cc:869
+#: src/icqdialogs.cc:879
 msgid "New password: "
 msgstr ""
 
-#: src/icqdialogs.cc:872
+#: src/icqdialogs.cc:882
 msgid "Check the new password: "
 msgstr ""
 
-#: src/icqdialogs.cc:877
+#: src/icqdialogs.cc:887
 msgid "Avatar file: "
 msgstr ""
 
-#: src/icqdialogs.cc:951 src/icqdialogs.cc:989
+#: src/icqdialogs.cc:961 src/icqdialogs.cc:999
 msgid "none"
 msgstr ""
 
-#: src/icqdialogs.cc:1007
+#: src/icqdialogs.cc:1017
 msgid " [Ctrl-X save, Esc cancel] "
 msgstr ""
 
-#: src/icqdialogs.cc:1047
+#: src/icqdialogs.cc:1057
 #, c-format
 msgid " Send file(s) to %s, %lu "
 msgstr ""
 
-#: src/icqdialogs.cc:1057 src/icqdialogs.cc:1704 src/icqface.cc:69
-#: src/icqface.cc:906 src/icqface.cc:909 src/icqface.cc:1940
-#: src/icqface.cc:2639
+#: src/icqdialogs.cc:1067 src/icqdialogs.cc:1714 src/icqface.cc:71
+#: src/icqface.cc:918 src/icqface.cc:921 src/icqface.cc:1956
+#: src/icqface.cc:2655
 msgid "Add"
 msgstr ""
 
-#: src/icqdialogs.cc:1057
+#: src/icqdialogs.cc:1067
 msgid "Comment"
 msgstr ""
 
-#: src/icqdialogs.cc:1057 src/icqface.cc:2639
+#: src/icqdialogs.cc:1067 src/icqface.cc:2655
 msgid "Send"
 msgstr ""
 
-#: src/icqdialogs.cc:1067
+#: src/icqdialogs.cc:1077
 msgid " Files "
 msgstr ""
 
-#: src/icqdialogs.cc:1068
+#: src/icqdialogs.cc:1078
 msgid " Comment "
 msgstr ""
 
-#: src/icqdialogs.cc:1080
+#: src/icqdialogs.cc:1090
 msgid "filename: "
 msgstr ""
 
-#: src/icqdialogs.cc:1087
+#: src/icqdialogs.cc:1097
 msgid "comment: "
 msgstr ""
 
-#: src/icqdialogs.cc:1163
+#: src/icqdialogs.cc:1173
 msgid "None"
 msgstr ""
 
-#: src/icqdialogs.cc:1164
+#: src/icqdialogs.cc:1174
 msgid "Russian"
 msgstr ""
 
-#: src/icqdialogs.cc:1165
+#: src/icqdialogs.cc:1175
 msgid "Polish"
 msgstr ""
 
-#: src/icqdialogs.cc:1166
+#: src/icqdialogs.cc:1176
 msgid "German UTF-8"
 msgstr ""
 
-#: src/icqdialogs.cc:1198
+#: src/icqdialogs.cc:1208
 msgid " CenterIM configuration "
 msgstr ""
 
-#: src/icqdialogs.cc:1218
+#: src/icqdialogs.cc:1228
 msgid " User interface "
 msgstr ""
 
-#: src/icqdialogs.cc:1219
+#: src/icqdialogs.cc:1229
 #, c-format
 msgid " Change sound device to : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1220
+#: src/icqdialogs.cc:1230
 #, c-format
 msgid " Change color scheme to : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1221
-msgid " Change default request authorization message "
-msgstr ""
-
-#: src/icqdialogs.cc:1222
-#, c-format
-msgid " Left panel width :  %d "
-msgstr ""
-
-#: src/icqdialogs.cc:1223
-#, c-format
-msgid " Log panel height :  %d "
-msgstr ""
-
-#: src/icqdialogs.cc:1224
-#, c-format
-msgid " Chat panel height : %d "
-msgstr ""
-
-#: src/icqdialogs.cc:1225
-#, c-format
-msgid " Show opened chats : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1228
-#, c-format
-msgid " Enable bidirectional languages support : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1230
-#, c-format
-msgid " Enable emacs bindings in text editor : %s "
-msgstr ""
-
 #: src/icqdialogs.cc:1231
-#, c-format
-msgid " Enable vi bindings: %s "
+msgid " Change default request authorization message "
 msgstr ""
 
 #: src/icqdialogs.cc:1232
 #, c-format
-msgid " Ask before quit : %s "
+msgid " Left panel width :  %d "
+msgstr ""
+
+#: src/icqdialogs.cc:1233
+#, c-format
+msgid " Log panel height :  %d "
 msgstr ""
 
 #: src/icqdialogs.cc:1234
-msgid " Codepages conversion "
+#, c-format
+msgid " Chat panel height : %d "
+msgstr ""
+
+#: src/icqdialogs.cc:1235
+#, c-format
+msgid " Show opened chats : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1238
+#, c-format
+msgid " Enable bidirectional languages support : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1240
+#, c-format
+msgid " Enable emacs bindings in text editor : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1241
 #, c-format
-msgid " Switch to language preset : %s "
+msgid " Enable vi bindings: %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1242
 #, c-format
-msgid " Remote charset : %s "
+msgid " Ask before quit : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1243
-#, c-format
-msgid " Local charset : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1246
-#, c-format
-msgid " For protocols : %s"
-msgstr ""
-
-#: src/icqdialogs.cc:1249
-msgid " Contact list "
-msgstr ""
-
-#: src/icqdialogs.cc:1250
-#, c-format
-msgid " Arrange contacts into groups : %s "
+#: src/icqdialogs.cc:1244
+msgid " Codepages conversion "
 msgstr ""
 
 #: src/icqdialogs.cc:1251
 #, c-format
-msgid " Sort contacts by : %s "
+msgid " Switch to language preset : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1252
 #, c-format
-msgid " Hide offline users : %s "
+msgid " Remote charset : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1253
 #, c-format
-msgid " Anti-spam: kill msgs from users not on the list : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1254
-#, c-format
-msgid " Anti-spam: ignore authorization requests: %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1255
-#, c-format
-msgid " Anti-spam: use captcha to identify bots: %s "
+msgid " Local charset : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1256
 #, c-format
-msgid " Quote a message on reply : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1257
-#, c-format
-msgid " Check the local mailbox : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1258
-#, c-format
-msgid " Remember passwords : %s "
+msgid " For protocols : %s"
 msgstr ""
 
 #: src/icqdialogs.cc:1259
+msgid " Contact list "
+msgstr ""
+
+#: src/icqdialogs.cc:1260
 #, c-format
-msgid " Edit away message on status change : %s "
+msgid " Arrange contacts into groups : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1261
+#, c-format
+msgid " Sort contacts by : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1262
+#, c-format
+msgid " Hide offline users : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1263
+#, c-format
+msgid " Anti-spam: kill msgs from users not on the list : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1264
+#, c-format
+msgid " Anti-spam: ignore authorization requests: %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1265
+#, c-format
+msgid " Anti-spam: use captcha to identify bots: %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1266
 #, c-format
-msgid " Chat messaging mode for : %s"
+msgid " Quote a message on reply : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1272
+#: src/icqdialogs.cc:1267
 #, c-format
-msgid " Enter key sends message for : %s"
+msgid " Check the local mailbox : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1275
+#: src/icqdialogs.cc:1268
 #, c-format
-msgid " Chat messaging mode : %s "
+msgid " Remember passwords : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1269
+#, c-format
+msgid " Edit away message on status change : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1276
 #, c-format
+msgid " Chat messaging mode for : %s"
+msgstr ""
+
+#: src/icqdialogs.cc:1282
+#, c-format
+msgid " Enter key sends message for : %s"
+msgstr ""
+
+#: src/icqdialogs.cc:1285
+#, c-format
+msgid " Chat messaging mode : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1286
+#, c-format
 msgid " Enter key sends message : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1283
+#: src/icqdialogs.cc:1293
 #, c-format
 msgid " Always online non-IM contacts for : %s"
 msgstr ""
 
-#: src/icqdialogs.cc:1284
+#: src/icqdialogs.cc:1294
 #, c-format
 msgid " Color contacts according to: %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1286
+#: src/icqdialogs.cc:1296
 msgid " Communications "
-msgstr ""
-
-#: src/icqdialogs.cc:1287
-#, c-format
-msgid " SMTP server : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1288
-#, c-format
-msgid " HTTP browser : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1289
-#, c-format
-msgid " HTTP proxy server : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1292
-#, c-format
-msgid " Proxy only for HTTP (rss and lj) : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1294
-#, c-format
-msgid " Enable peer-to-peer communications : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1297
 #, c-format
-msgid " Port range to use for peer-to-peer : %s "
+msgid " SMTP server : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1298
+#, c-format
+msgid " HTTP browser : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1299
-msgid " Logging "
-msgstr ""
-
-#: src/icqdialogs.cc:1300
 #, c-format
-msgid " Timestamps in the log window : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1301
-#, c-format
-msgid " Timestamps include seconds : %s "
+msgid " HTTP proxy server : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1302
 #, c-format
-msgid " Online/offline events in the log window : %s "
+msgid " Proxy only for HTTP (rss and lj) : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1303
+#: src/icqdialogs.cc:1304
 #, c-format
-msgid " Detailed IM events log in ~/.centerim/log : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:1305
-msgid " Auto Presence Status "
-msgstr ""
-
-#: src/icqdialogs.cc:1306
-#, c-format
-msgid " Automatically set Away period (min) : %d "
+msgid " Enable peer-to-peer communications : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1307
 #, c-format
-msgid " Automatically set N/A period (min) : %d "
+msgid " Port range to use for peer-to-peer : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1309
+msgid " Logging "
+msgstr ""
+
+#: src/icqdialogs.cc:1310
 #, c-format
-msgid " Use X to report idle time : %s "
+msgid " Timestamps in the log window : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1311
 #, c-format
-msgid " Automatically set N/A when screen is detached : %s "
+msgid " Timestamps include seconds : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1312
+#, c-format
+msgid " Online/offline events in the log window : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:1313
 #, c-format
+msgid " Detailed IM events log in ~/.centerim/log : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1315
+msgid " Auto Presence Status "
+msgstr ""
+
+#: src/icqdialogs.cc:1316
+#, c-format
+msgid " Automatically set Away period (min) : %d "
+msgstr ""
+
+#: src/icqdialogs.cc:1317
+#, c-format
+msgid " Automatically set N/A period (min) : %d "
+msgstr ""
+
+#: src/icqdialogs.cc:1319
+#, c-format
+msgid " Use X to report idle time : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1321
+#, c-format
+msgid " Automatically set N/A when screen is detached : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:1323
+#, c-format
 msgid " Screen socket path : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1340
+#: src/icqdialogs.cc:1350
 msgid "Auto Away period (0 - disable): "
 msgstr ""
 
-#: src/icqdialogs.cc:1344
+#: src/icqdialogs.cc:1354
 msgid "Auto N/A period (0 - disable): "
 msgstr ""
 
-#: src/icqdialogs.cc:1370
+#: src/icqdialogs.cc:1380
 msgid "SMTP server hostname: "
 msgstr ""
 
-#: src/icqdialogs.cc:1380
+#: src/icqdialogs.cc:1390
 msgid "Peer-to-peer port range (min-max): "
 msgstr ""
 
-#: src/icqdialogs.cc:1394
+#: src/icqdialogs.cc:1404
 msgid "HTTP proxy server hostname: "
 msgstr ""
 
-#: src/icqdialogs.cc:1432
+#: src/icqdialogs.cc:1442
 msgid "Charset to convert messages from: "
 msgstr ""
 
-#: src/icqdialogs.cc:1436
+#: src/icqdialogs.cc:1446
 msgid "Charset to convert messages to: "
 msgstr ""
 
-#: src/icqdialogs.cc:1446
+#: src/icqdialogs.cc:1456
 msgid "HTTP browser to use: "
 msgstr ""
 
-#: src/icqdialogs.cc:1450
+#: src/icqdialogs.cc:1460
 msgid "Left panel width: "
 msgstr ""
 
-#: src/icqdialogs.cc:1455
+#: src/icqdialogs.cc:1465
 msgid "Log panel height: "
 msgstr ""
 
-#: src/icqdialogs.cc:1460
+#: src/icqdialogs.cc:1470
 msgid "Chat panel height: "
 msgstr ""
 
-#: src/icqdialogs.cc:1465
+#: src/icqdialogs.cc:1475
 msgid "Default authorization request message: "
 msgstr ""
 
-#: src/icqdialogs.cc:1475
+#: src/icqdialogs.cc:1485
 msgid "Screen socket path: "
 msgstr ""
 
-#: src/icqdialogs.cc:1477
+#: src/icqdialogs.cc:1487
 msgid "Choosen screen socket path doesn't exist!"
 msgstr ""
 
-#: src/icqdialogs.cc:1668
+#: src/icqdialogs.cc:1678
 msgid "Your details have been fetched"
 msgstr ""
 
-#: src/icqdialogs.cc:1680
+#: src/icqdialogs.cc:1690
 msgid "Organize contact groups"
 msgstr ""
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "Rename"
 msgstr ""
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "rEmove"
 msgstr ""
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "move Up"
 msgstr ""
 
-#: src/icqdialogs.cc:1704
+#: src/icqdialogs.cc:1714
 msgid "move Down"
 msgstr ""
 
-#: src/icqdialogs.cc:1705 src/icqdialogs.cc:2218
+#: src/icqdialogs.cc:1715 src/icqdialogs.cc:2228
 msgid "Select"
 msgstr ""
 
-#: src/icqdialogs.cc:1720
+#: src/icqdialogs.cc:1730
 msgid " Groups "
 msgstr ""
 
-#: src/icqdialogs.cc:1735
+#: src/icqdialogs.cc:1745
 msgid "Name for a group to be created: "
 msgstr ""
 
-#: src/icqdialogs.cc:1745
+#: src/icqdialogs.cc:1755
 msgid "New name for the group: "
 msgstr ""
 
-#: src/icqdialogs.cc:1760
+#: src/icqdialogs.cc:1770
 msgid "Are you sure want to remove the group?"
 msgstr ""
 
-#: src/icqdialogs.cc:1817
+#: src/icqdialogs.cc:1827
 msgid "File transfer status"
 msgstr ""
 
-#: src/icqdialogs.cc:1826
+#: src/icqdialogs.cc:1836
 msgid "Cancel"
 msgstr ""
 
-#: src/icqdialogs.cc:1855
+#: src/icqdialogs.cc:1865
 #, c-format
 msgid " Incoming from %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1857
+#: src/icqdialogs.cc:1867
 #, c-format
 msgid " Outgoing to %s "
 msgstr ""
 
-#: src/icqdialogs.cc:1865
+#: src/icqdialogs.cc:1875
 msgid "init"
 msgstr ""
 
-#: src/icqdialogs.cc:1866
+#: src/icqdialogs.cc:1876
 msgid "start"
 msgstr ""
 
-#: src/icqdialogs.cc:1867
+#: src/icqdialogs.cc:1877
 msgid "work"
 msgstr ""
 
-#: src/icqdialogs.cc:1868
+#: src/icqdialogs.cc:1878
 msgid "done"
 msgstr ""
 
-#: src/icqdialogs.cc:1869
+#: src/icqdialogs.cc:1879
 msgid "err"
 msgstr ""
 
-#: src/icqdialogs.cc:1870
+#: src/icqdialogs.cc:1880
 msgid "abort"
 msgstr ""
 
-#: src/icqdialogs.cc:1877
+#: src/icqdialogs.cc:1887
 msgid " of "
 msgstr ""
 
-#: src/icqdialogs.cc:1910
+#: src/icqdialogs.cc:1920
 msgid "Cannot remove a transfer which is in progress now"
 msgstr ""
 
-#: src/icqdialogs.cc:2021
+#: src/icqdialogs.cc:2031
 msgid "public (visible to all)"
 msgstr ""
 
-#: src/icqdialogs.cc:2023
+#: src/icqdialogs.cc:2033
 msgid "private"
 msgstr ""
 
-#: src/icqdialogs.cc:2025
+#: src/icqdialogs.cc:2035
 msgid "friends only"
 msgstr ""
 
-#: src/icqdialogs.cc:2032
+#: src/icqdialogs.cc:2042
 msgid " LiveJournal posting: attributes "
 msgstr ""
 
-#: src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:2050
 msgid "Detect music"
 msgstr ""
 
-#: src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:2050
 msgid "Post"
 msgstr ""
 
-#: src/icqdialogs.cc:2040
+#: src/icqdialogs.cc:2050
 msgid "cAncel"
 msgstr ""
 
-#: src/icqdialogs.cc:2052
+#: src/icqdialogs.cc:2062
 #, c-format
 msgid " Post to journal : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:2053
+#: src/icqdialogs.cc:2063
 #, c-format
 msgid " Subject : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:2058
+#: src/icqdialogs.cc:2068
 #, c-format
 msgid " Security : %s "
 msgstr ""
 
-#: src/icqdialogs.cc:2060
+#: src/icqdialogs.cc:2070
 msgid " Fancy stuff "
-msgstr ""
-
-#: src/icqdialogs.cc:2063
-#, c-format
-msgid " Mood : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2063 src/icqdialogs.cc:2090
-msgid "(none/custom)"
-msgstr ""
-
-#: src/icqdialogs.cc:2064
-#, c-format
-msgid " Custom mood : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2066
-#, c-format
-msgid " Music : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2067
-#, c-format
-msgid " Picture : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2067 src/icqdialogs.cc:2092
-msgid "(default)"
-msgstr ""
-
-#: src/icqdialogs.cc:2068
-#, c-format
-msgid " Tags : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2071
-#, c-format
-msgid " Disable auto-formatting : %s "
-msgstr ""
-
-#: src/icqdialogs.cc:2072
-#, c-format
-msgid " Disable sending comments by e-mail : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:2073
 #, c-format
-msgid " Disallow comments : %s "
+msgid " Mood : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2073 src/icqdialogs.cc:2100
+msgid "(none/custom)"
 msgstr ""
 
 #: src/icqdialogs.cc:2074
 #, c-format
-msgid " Backdated entry : %s "
+msgid " Custom mood : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2076
+#, c-format
+msgid " Music : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2077
+#, c-format
+msgid " Picture : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2077 src/icqdialogs.cc:2102
+msgid "(default)"
+msgstr ""
+
+#: src/icqdialogs.cc:2078
+#, c-format
+msgid " Tags : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2081
+#, c-format
+msgid " Disable auto-formatting : %s "
 msgstr ""
 
 #: src/icqdialogs.cc:2082
+#, c-format
+msgid " Disable sending comments by e-mail : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2083
+#, c-format
+msgid " Disallow comments : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2084
+#, c-format
+msgid " Backdated entry : %s "
+msgstr ""
+
+#: src/icqdialogs.cc:2092
 msgid "Posting subject: "
 msgstr ""
 
-#: src/icqdialogs.cc:2091
+#: src/icqdialogs.cc:2101
 msgid "Currently playing: "
 msgstr ""
 
-#: src/icqdialogs.cc:2093
+#: src/icqdialogs.cc:2103
 msgid "Current mood: "
 msgstr ""
 
-#: src/icqdialogs.cc:2094
+#: src/icqdialogs.cc:2104
 msgid "Tags for the entry: "
 msgstr ""
 
-#: src/icqdialogs.cc:2128
+#: src/icqdialogs.cc:2138
 msgid "pgp key quick search"
 msgstr ""
 
-#: src/icqdialogs.cc:2130
+#: src/icqdialogs.cc:2140
 #, c-format
 msgid "PGP key search: type to find, %s find again, Enter finish"
 msgstr ""
 
-#: src/icqdialogs.cc:2211
+#: src/icqdialogs.cc:2221
 msgid " Select PGP key to use "
 msgstr ""
 
-#: src/icqdialogs.cc:2232
+#: src/icqdialogs.cc:2242
 msgid " Use no key"
 msgstr ""
 
-#: src/icqdialogs.cc:2246
+#: src/icqdialogs.cc:2256
 msgid "pgp key selection"
 msgstr ""
 
-#: src/icqdialogs.cc:2248
+#: src/icqdialogs.cc:2258
 #, c-format
 msgid "PGP key selection: %s for quick lookup"
 msgstr ""
@@ -2398,7 +2398,7 @@ msgstr ""
 msgid "Offline"
 msgstr ""
 
-#: src/imcontact.cc:111 src/imlogger.cc:34 src/icqface.cc:1215
+#: src/imcontact.cc:111 src/imlogger.cc:34 src/icqface.cc:1227
 msgid "Online"
 msgstr ""
 
@@ -2438,86 +2438,86 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: src/imlogger.cc:49
+#: src/imlogger.cc:51
 msgid "message"
 msgstr ""
 
-#: src/imlogger.cc:50 src/icqface.cc:1075
+#: src/imlogger.cc:52 src/icqface.cc:1087
 msgid "URL"
 msgstr ""
 
-#: src/imlogger.cc:51
+#: src/imlogger.cc:53
 msgid "SMS"
 msgstr ""
 
-#: src/imlogger.cc:52
+#: src/imlogger.cc:54
 msgid "authorization"
 msgstr ""
 
-#: src/imlogger.cc:53
+#: src/imlogger.cc:55
 msgid "e-mail"
 msgstr ""
 
-#: src/imlogger.cc:54
+#: src/imlogger.cc:56
 msgid "notification"
 msgstr ""
 
-#: src/imlogger.cc:55
+#: src/imlogger.cc:57
 msgid "contacts"
 msgstr ""
 
-#: src/imlogger.cc:56
+#: src/imlogger.cc:58
 msgid "files"
 msgstr ""
 
-#: src/imlogger.cc:57
+#: src/imlogger.cc:59
 msgid "event"
 msgstr ""
 
-#: src/imlogger.cc:79
+#: src/imlogger.cc:83
 msgid "events log started"
 msgstr ""
 
-#: src/imlogger.cc:110
+#: src/imlogger.cc:115
 #, c-format
 msgid "outgoing %s to %s"
 msgstr ""
 
-#: src/imlogger.cc:111
+#: src/imlogger.cc:116
 #, c-format
 msgid "incoming %s from %s"
 msgstr ""
 
-#: src/imlogger.cc:123
+#: src/imlogger.cc:130
 msgid "ignored"
 msgstr ""
 
-#: src/imlogger.cc:137
+#: src/imlogger.cc:145
 #, c-format
 msgid "%s [%s] comes online"
 msgstr ""
 
-#: src/imlogger.cc:139
+#: src/imlogger.cc:147
 #, c-format
 msgid "%s went offline"
 msgstr ""
 
-#: src/imlogger.cc:141
+#: src/imlogger.cc:149
 #, c-format
 msgid "%s is now %s, was %s"
 msgstr ""
 
-#: src/imlogger.cc:170
+#: src/imlogger.cc:178
 #, c-format
 msgid "%s: went online, with status %s"
 msgstr ""
 
-#: src/imlogger.cc:172
+#: src/imlogger.cc:180
 #, c-format
 msgid "%s: went offline"
 msgstr ""
 
-#: src/imlogger.cc:174
+#: src/imlogger.cc:182
 #, c-format
 msgid "changed our %s status to %s from %s"
 msgstr ""
@@ -2576,79 +2576,79 @@ msgstr ""
 msgid " NickServ password (optional) : %s "
 msgstr ""
 
-#: src/accountmanager.cc:154
+#: src/accountmanager.cc:156
 #, c-format
 msgid " Request receipts: %s "
 msgstr ""
 
-#: src/accountmanager.cc:159
+#: src/accountmanager.cc:161
 #, c-format
 msgid " Send OS info: %s "
 msgstr ""
 
-#: src/accountmanager.cc:163
+#: src/accountmanager.cc:165
 msgid " Register "
 msgstr ""
 
-#: src/accountmanager.cc:168
+#: src/accountmanager.cc:170
 #, c-format
 msgid " OpenPGP key: %s "
 msgstr ""
 
-#: src/accountmanager.cc:173
+#: src/accountmanager.cc:175
 #, c-format
 msgid " Key passphrase: %s "
 msgstr ""
 
-#: src/accountmanager.cc:181
+#: src/accountmanager.cc:183
 msgid " Change nickname "
 msgstr ""
 
-#: src/accountmanager.cc:182
+#: src/accountmanager.cc:184
 msgid " Update user details "
 msgstr ""
 
-#: src/accountmanager.cc:185
+#: src/accountmanager.cc:187
 msgid " Set away message "
 msgstr ""
 
-#: src/accountmanager.cc:191
+#: src/accountmanager.cc:193
 msgid " Set external status "
 msgstr ""
 
-#: src/accountmanager.cc:194
+#: src/accountmanager.cc:196
 msgid " Drop "
 msgstr ""
 
-#: src/accountmanager.cc:213
+#: src/accountmanager.cc:215
 msgid " user name: "
 msgstr ""
 
-#: src/accountmanager.cc:218
+#: src/accountmanager.cc:220
 msgid " uin: "
 msgstr ""
 
-#: src/accountmanager.cc:223 src/accountmanager.cc:279
+#: src/accountmanager.cc:225 src/accountmanager.cc:281
 msgid " password: "
 msgstr ""
 
-#: src/accountmanager.cc:231
+#: src/accountmanager.cc:233
 msgid "Drop the account information first!"
 msgstr ""
 
-#: src/accountmanager.cc:245
+#: src/accountmanager.cc:247
 msgid "You have to disconnect the service first!"
 msgstr ""
 
-#: src/accountmanager.cc:254
+#: src/accountmanager.cc:256
 msgid " server address: "
 msgstr ""
 
-#: src/accountmanager.cc:298
+#: src/accountmanager.cc:300
 msgid " priority: "
 msgstr ""
 
-#: src/accountmanager.cc:312
+#: src/accountmanager.cc:314
 msgid "PGP key passphrase: "
 msgstr ""
 
@@ -2771,133 +2771,133 @@ msgstr ""
 msgid "registration is not supported"
 msgstr ""
 
-#: src/icqconf.cc:218
+#: src/icqconf.cc:220
 #, c-format
 msgid "I do really enjoy the default %s away message of %s %s."
 msgstr ""
 
-#: src/icqconf.cc:1098
+#: src/icqconf.cc:1109
 msgid "+ ERROR: captcha disabled: no questions found!"
 msgstr ""
 
-#: src/icqconf.cc:1358
+#: src/icqconf.cc:1371
 #, c-format
 msgid "+ launched the %s action command"
 msgstr ""
 
-#: src/icqconf.cc:1572
+#: src/icqconf.cc:1585
 msgid "event sending error: not enough parameters"
 msgstr ""
 
-#: src/icqconf.cc:1583
+#: src/icqconf.cc:1596
 msgid "event sending error: only UINs are allowed with icq protocol"
 msgstr ""
 
-#: src/icqconf.cc:1598
+#: src/icqconf.cc:1611
 msgid "event sending error: unknown IM type"
 msgstr ""
 
-#: src/icqconf.cc:1620
+#: src/icqconf.cc:1633
 msgid "event sending error: unknown event type"
 msgstr ""
 
-#: src/icqconf.cc:1637
+#: src/icqconf.cc:1650
 #, c-format
 msgid "%s to %s has been put to the queue"
 msgstr ""
 
-#: src/icqconf.cc:1643
+#: src/icqconf.cc:1656
 msgid "event sending error: error creating directory for the contact"
 msgstr ""
 
-#: src/icqconf.cc:1690
+#: src/icqconf.cc:1703
 msgid "unknown status character was given"
 msgstr ""
 
-#: src/icqconf.cc:1693
+#: src/icqconf.cc:1706
 msgid "unknown IM type"
 msgstr ""
 
-#: src/icqconf.cc:1696
+#: src/icqconf.cc:1709
 msgid "status change error: "
 msgstr ""
 
-#: src/icqconf.cc:1707
+#: src/icqconf.cc:1720
 msgid "Usage: "
 msgstr ""
 
-#: src/icqconf.cc:1707
+#: src/icqconf.cc:1720
 msgid " [OPTION]..."
 msgstr ""
 
-#: src/icqconf.cc:1709
+#: src/icqconf.cc:1722
 msgid "General options:"
 msgstr ""
 
-#: src/icqconf.cc:1710
+#: src/icqconf.cc:1723
 msgid ""
 "  --ascii, -a              use ASCII characters for windows and UI controls"
 msgstr ""
 
-#: src/icqconf.cc:1711
+#: src/icqconf.cc:1724
 msgid "  --basedir, -b <path>     set a custom base directory"
 msgstr ""
 
-#: src/icqconf.cc:1712
+#: src/icqconf.cc:1725
 msgid "  --bind, -B <host/ip>     bind a custom local IP"
 msgstr ""
 
-#: src/icqconf.cc:1713
+#: src/icqconf.cc:1726
 msgid "  --no-xtitles, -T         disable xterm titles"
 msgstr ""
 
-#: src/icqconf.cc:1714
+#: src/icqconf.cc:1727
 msgid ""
 "  --offline, -o            set all protocols status to offline upon start"
 msgstr ""
 
-#: src/icqconf.cc:1715
+#: src/icqconf.cc:1728
 msgid "  --debug, -d              enables debug info logging"
 msgstr ""
 
-#: src/icqconf.cc:1716
+#: src/icqconf.cc:1729
 msgid "  --help                   display this stuff"
 msgstr ""
 
-#: src/icqconf.cc:1717
+#: src/icqconf.cc:1730
 msgid "  --version, -v            show the program version info"
 msgstr ""
 
-#: src/icqconf.cc:1719
+#: src/icqconf.cc:1732
 msgid "Events sending options:"
 msgstr ""
 
-#: src/icqconf.cc:1720
+#: src/icqconf.cc:1733
 msgid "  -s, --send <event type>  event type; can be msg, sms or url"
 msgstr ""
 
-#: src/icqconf.cc:1721
+#: src/icqconf.cc:1734
 msgid ""
 "  -S, --status <status>    change the current IM status. Status; o, _, a, d, "
 "n, c, f, i"
 msgstr ""
 
-#: src/icqconf.cc:1722
+#: src/icqconf.cc:1735
 msgid ""
 "  -p, --proto <protocol>   protocol type; can be icq, yahoo, msn, aim, irc, "
 "jab, rss, lj, gg, matrix, mastodon, telegram, signal or infocard"
 msgstr ""
 
-#: src/icqconf.cc:1724
+#: src/icqconf.cc:1737
 msgid ""
 "  -t, --to <destination>   destination UIN or nick (depends on protocol)"
 msgstr ""
 
-#: src/icqconf.cc:1725
+#: src/icqconf.cc:1738
 msgid "  -n, --number <phone#>    mobile number to send an event to (sms only)"
 msgstr ""
 
-#: src/icqconf.cc:1727
+#: src/icqconf.cc:1740
 msgid "Report bugs to http://bugzilla.centerim.org/."
 msgstr ""
 
@@ -2905,27 +2905,27 @@ msgstr ""
 msgid "Empty authorization request message"
 msgstr ""
 
-#: src/imevents.cc:323
+#: src/imevents.cc:325
 msgid "* Authorization request : "
 msgstr ""
 
-#: src/imevents.cc:324
+#: src/imevents.cc:326
 msgid "* Authorization : "
 msgstr ""
 
-#: src/imevents.cc:383
+#: src/imevents.cc:385
 msgid "* SMS : "
 msgstr ""
 
-#: src/imevents.cc:519
+#: src/imevents.cc:521
 msgid "* Contacts : "
 msgstr ""
 
-#: src/imevents.cc:524
+#: src/imevents.cc:526
 msgid "<no nick>"
 msgstr ""
 
-#: src/imevents.cc:606
+#: src/imevents.cc:608
 msgid "* File transfer"
 msgstr ""
 
@@ -2937,11 +2937,11 @@ msgstr ""
 msgid "incorrect PGP passphrase"
 msgstr ""
 
-#: src/impgp.cc:134
+#: src/impgp.cc:133
 msgid "PGP sign error: "
 msgstr ""
 
-#: src/impgp.cc:234
+#: src/impgp.cc:233
 msgid "PGP encrypt error: "
 msgstr ""
 
@@ -3038,7 +3038,7 @@ msgid "yes/no"
 msgstr ""
 
 #: src/imotr.cc:433 src/imotr.cc:434 src/imotr.cc:436 src/icqface.cc:47
-#: src/icqface.cc:122
+#: src/icqface.cc:132
 msgid "no"
 msgstr ""
 
@@ -3158,752 +3158,752 @@ msgstr ""
 msgid "Female"
 msgstr ""
 
-#: src/icqface.cc:56
+#: src/icqface.cc:58
 msgid "Not specified"
 msgstr ""
 
-#: src/icqface.cc:61
+#: src/icqface.cc:63
 msgid "Ok"
 msgstr ""
 
-#: src/icqface.cc:62
+#: src/icqface.cc:64
 msgid "Next"
 msgstr ""
 
-#: src/icqface.cc:63
+#: src/icqface.cc:65
 msgid "Fwd"
 msgstr ""
 
-#: src/icqface.cc:64
+#: src/icqface.cc:66
 msgid "Reply"
 msgstr ""
 
-#: src/icqface.cc:65
+#: src/icqface.cc:67
 msgid "Open"
 msgstr ""
 
-#: src/icqface.cc:66
+#: src/icqface.cc:68
 msgid "Accept"
 msgstr ""
 
-#: src/icqface.cc:67
+#: src/icqface.cc:69
 msgid "Reject"
 msgstr ""
 
-#: src/icqface.cc:68
+#: src/icqface.cc:70
 msgid "User info"
 msgstr ""
 
-#: src/icqface.cc:70
+#: src/icqface.cc:72
 msgid "Prev"
 msgstr ""
 
-#: src/icqface.cc:78
+#: src/icqface.cc:82
 msgid "sound card"
 msgstr ""
 
-#: src/icqface.cc:79
+#: src/icqface.cc:83
 msgid "speaker"
 msgstr ""
 
-#: src/icqface.cc:80
+#: src/icqface.cc:84
 msgid "disable"
 msgstr ""
 
-#: src/icqface.cc:83 src/icqface.cc:92 src/icqface.cc:101
+#: src/icqface.cc:89 src/icqface.cc:100 src/icqface.cc:109
 msgid "don't change"
 msgstr ""
 
-#: src/icqface.cc:88
+#: src/icqface.cc:94
 msgid "dark"
 msgstr ""
 
-#: src/icqface.cc:89
+#: src/icqface.cc:95
 msgid "blue"
 msgstr ""
 
-#: src/icqface.cc:97
+#: src/icqface.cc:105
 msgid "protocol"
 msgstr ""
 
-#: src/icqface.cc:98
+#: src/icqface.cc:106
 msgid "status"
 msgstr ""
 
-#: src/icqface.cc:118
+#: src/icqface.cc:126
 msgid "mode 1"
 msgstr ""
 
-#: src/icqface.cc:119
+#: src/icqface.cc:127
 msgid "mode 2"
 msgstr ""
 
-#: src/icqface.cc:249
+#: src/icqface.cc:259
 #, c-format
 msgid " CENTERIM %s  UNSENT: %lu"
 msgstr ""
 
-#: src/icqface.cc:274
+#: src/icqface.cc:284
 msgid "Send an URL"
 msgstr ""
 
-#: src/icqface.cc:275
+#: src/icqface.cc:285
 msgid " Send an SMS"
 msgstr ""
 
-#: src/icqface.cc:276
+#: src/icqface.cc:286
 msgid "Send contacts"
 msgstr ""
 
-#: src/icqface.cc:277
+#: src/icqface.cc:287
 msgid " Request authorization"
 msgstr ""
 
-#: src/icqface.cc:278
+#: src/icqface.cc:288
 msgid "Edit details"
 msgstr ""
 
-#: src/icqface.cc:279
+#: src/icqface.cc:289
 msgid "Fetch away message"
 msgstr ""
 
-#: src/icqface.cc:280
+#: src/icqface.cc:290
 msgid "Add to list"
 msgstr ""
 
-#: src/icqface.cc:281
+#: src/icqface.cc:291
 msgid "Rename contact"
 msgstr ""
 
-#: src/icqface.cc:282
+#: src/icqface.cc:292
 msgid " Move to group.."
 msgstr ""
 
-#: src/icqface.cc:283
+#: src/icqface.cc:293
 msgid " Ping"
 msgstr ""
 
-#: src/icqface.cc:284
+#: src/icqface.cc:294
 msgid "Fetch version info"
 msgstr ""
 
-#: src/icqface.cc:285
+#: src/icqface.cc:295
 msgid " Send file(s)"
 msgstr ""
 
-#: src/icqface.cc:286
+#: src/icqface.cc:296
 msgid " Invite to conference.."
 msgstr ""
 
-#: src/icqface.cc:293
+#: src/icqface.cc:303
 msgid " Send a channel message   enter"
 msgstr ""
 
-#: src/icqface.cc:294
+#: src/icqface.cc:304
 msgid "Channel chat history"
 msgstr ""
 
-#: src/icqface.cc:295
+#: src/icqface.cc:305
 msgid " Remove channel             del"
 msgstr ""
 
-#: src/icqface.cc:296
+#: src/icqface.cc:306
 msgid " Join channel"
 msgstr ""
 
-#: src/icqface.cc:297
+#: src/icqface.cc:307
 msgid " Leave channel"
 msgstr ""
 
-#: src/icqface.cc:298
+#: src/icqface.cc:308
 msgid "List nicknames"
 msgstr ""
 
-#: src/icqface.cc:301
+#: src/icqface.cc:311
 msgid "UnBlock channel messages"
 msgstr ""
 
-#: src/icqface.cc:303
+#: src/icqface.cc:313
 msgid "Block channel messages"
 msgstr ""
 
-#: src/icqface.cc:310
+#: src/icqface.cc:320
 msgid "Send a message"
 msgstr ""
 
-#: src/icqface.cc:312
+#: src/icqface.cc:322
 msgid "Event history"
 msgstr ""
 
-#: src/icqface.cc:313
+#: src/icqface.cc:323
 msgid "Remove user"
 msgstr ""
 
-#: src/icqface.cc:314
+#: src/icqface.cc:324
 msgid "User's details"
 msgstr ""
 
-#: src/icqface.cc:315
+#: src/icqface.cc:325
 msgid "External actions.."
 msgstr ""
 
-#: src/icqface.cc:318
+#: src/icqface.cc:328
 msgid "Unset ignore user"
 msgstr ""
 
-#: src/icqface.cc:318
+#: src/icqface.cc:328
 msgid "Ignore user"
 msgstr ""
 
-#: src/icqface.cc:322
+#: src/icqface.cc:332
 msgid " Assign PGP key.."
 msgstr ""
 
-#: src/icqface.cc:322
+#: src/icqface.cc:332
 msgid " Unassign PGP key"
 msgstr ""
 
-#: src/icqface.cc:324
+#: src/icqface.cc:334
 #, c-format
 msgid " Turn PGP encryption %s"
 msgstr ""
 
-#: src/icqface.cc:328
+#: src/icqface.cc:338
 msgid "Force check"
 msgstr ""
 
-#: src/icqface.cc:435
+#: src/icqface.cc:445
 msgid "Change status"
 msgstr ""
 
-#: src/icqface.cc:436
+#: src/icqface.cc:446
 msgid "Go to contact.."
 msgstr ""
 
-#: src/icqface.cc:437
+#: src/icqface.cc:447
 msgid " Accounts.."
 msgstr ""
 
-#: src/icqface.cc:438
+#: src/icqface.cc:448
 msgid " CenterIM config options"
 msgstr ""
 
-#: src/icqface.cc:440
+#: src/icqface.cc:450
 msgid " OTR options and fingerprints"
 msgstr ""
 
-#: src/icqface.cc:442
+#: src/icqface.cc:452
 msgid " File transfers monitor"
 msgstr ""
 
-#: src/icqface.cc:444
+#: src/icqface.cc:454
 msgid " Find/add users"
 msgstr ""
 
-#: src/icqface.cc:445
+#: src/icqface.cc:455
 msgid " Join channel/conference"
 msgstr ""
 
-#: src/icqface.cc:447
+#: src/icqface.cc:457
 msgid " Link an RSS feed"
 msgstr ""
 
-#: src/icqface.cc:450
+#: src/icqface.cc:460
 msgid " View/edit ignore list"
 msgstr ""
 
-#: src/icqface.cc:451
+#: src/icqface.cc:461
 msgid " View/edit invisible list"
 msgstr ""
 
-#: src/icqface.cc:452
+#: src/icqface.cc:462
 msgid " View/edit visible list"
 msgstr ""
 
-#: src/icqface.cc:455
+#: src/icqface.cc:465
 msgid "Show offline users"
 msgstr ""
 
-#: src/icqface.cc:457
+#: src/icqface.cc:467
 msgid "Hide offline users"
 msgstr ""
 
-#: src/icqface.cc:460
+#: src/icqface.cc:470
 msgid " Organize contact groups"
 msgstr ""
 
-#: src/icqface.cc:461
+#: src/icqface.cc:471
 msgid " Mass group move.."
 msgstr ""
 
-#: src/icqface.cc:905 src/icqface.cc:909 src/icqface.cc:1940
+#: src/icqface.cc:917 src/icqface.cc:921 src/icqface.cc:1956
 msgid "Details"
 msgstr ""
 
-#: src/icqface.cc:905
+#: src/icqface.cc:917
 msgid "Message"
 msgstr ""
 
-#: src/icqface.cc:906 src/icqface.cc:910
+#: src/icqface.cc:918 src/icqface.cc:922
 msgid "New search"
 msgstr ""
 
-#: src/icqface.cc:924
+#: src/icqface.cc:936
 msgid "Contact to add"
 msgstr ""
 
-#: src/icqface.cc:934
+#: src/icqface.cc:946
 msgid "Searching contacts.."
 msgstr ""
 
-#: src/icqface.cc:1005
+#: src/icqface.cc:1017
 msgid "Search results [done]"
 msgstr ""
 
-#: src/icqface.cc:1016
+#: src/icqface.cc:1028
 #, c-format
 msgid "Information about %s"
 msgstr ""
 
-#: src/icqface.cc:1073 src/icqface.cc:1129
+#: src/icqface.cc:1085 src/icqface.cc:1141
 msgid "Nickname"
 msgstr ""
 
-#: src/icqface.cc:1081
+#: src/icqface.cc:1093
 msgid "This is your LiveJournal account. Use it to"
 msgstr ""
 
-#: src/icqface.cc:1082
+#: src/icqface.cc:1094
 msgid "post new entries to your journal."
 msgstr ""
 
-#: src/icqface.cc:1089
+#: src/icqface.cc:1101
 msgid "The following users have you listed as their friend:"
 msgstr ""
 
-#: src/icqface.cc:1112
+#: src/icqface.cc:1124
 msgid "found"
 msgstr ""
 
-#: src/icqface.cc:1114
+#: src/icqface.cc:1126
 msgid "used"
 msgstr ""
 
-#: src/icqface.cc:1114
+#: src/icqface.cc:1126
 msgid "not used"
 msgstr ""
 
-#: src/icqface.cc:1116
+#: src/icqface.cc:1128
 msgid "not found"
 msgstr ""
 
-#: src/icqface.cc:1131
+#: src/icqface.cc:1143
 msgid "E-mail"
 msgstr ""
 
-#: src/icqface.cc:1132
+#: src/icqface.cc:1144
 msgid "2nd e-mail"
 msgstr ""
 
-#: src/icqface.cc:1133
+#: src/icqface.cc:1145
 msgid "Old e-mail"
 msgstr ""
 
-#: src/icqface.cc:1134
+#: src/icqface.cc:1146
 msgid "Gender"
 msgstr ""
 
-#: src/icqface.cc:1135 src/icqface.cc:1422
+#: src/icqface.cc:1147 src/icqface.cc:1434
 msgid "Birthdate"
 msgstr ""
 
-#: src/icqface.cc:1136
+#: src/icqface.cc:1148
 msgid "Age"
 msgstr ""
 
-#: src/icqface.cc:1137
+#: src/icqface.cc:1149
 msgid "Languages"
 msgstr ""
 
-#: src/icqface.cc:1138
+#: src/icqface.cc:1150
 msgid "Last IP"
 msgstr ""
 
-#: src/icqface.cc:1161
+#: src/icqface.cc:1173
 msgid "Last seen"
 msgstr ""
 
-#: src/icqface.cc:1163 src/icqface.cc:1406 src/icqface.cc:1410
+#: src/icqface.cc:1175 src/icqface.cc:1418 src/icqface.cc:1422
 msgid "Never"
 msgstr ""
 
-#: src/icqface.cc:1176 src/icqface.cc:1200
+#: src/icqface.cc:1188 src/icqface.cc:1212
 msgid "days"
 msgstr ""
 
-#: src/icqface.cc:1180 src/icqface.cc:1204
+#: src/icqface.cc:1192 src/icqface.cc:1216
 msgid "hours"
 msgstr ""
 
-#: src/icqface.cc:1185 src/icqface.cc:1209
+#: src/icqface.cc:1197 src/icqface.cc:1221
 msgid "min"
 msgstr ""
 
-#: src/icqface.cc:1189
+#: src/icqface.cc:1201
 msgid "seconds"
 msgstr ""
 
-#: src/icqface.cc:1212
+#: src/icqface.cc:1224
 msgid "idle"
 msgstr ""
 
-#: src/icqface.cc:1221
+#: src/icqface.cc:1233
 msgid "Server-based contact"
 msgstr ""
 
-#: src/icqface.cc:1226
+#: src/icqface.cc:1238
 msgid "Awaiting authorization"
 msgstr ""
 
-#: src/icqface.cc:1238
+#: src/icqface.cc:1250
 msgid "Avatar file"
 msgstr ""
 
-#: src/icqface.cc:1253 src/icqface.cc:1296
+#: src/icqface.cc:1265 src/icqface.cc:1308
 msgid "Address"
 msgstr ""
 
-#: src/icqface.cc:1254 src/icqface.cc:1297
+#: src/icqface.cc:1266 src/icqface.cc:1309
 msgid "Location"
 msgstr ""
 
-#: src/icqface.cc:1255 src/icqface.cc:1298
+#: src/icqface.cc:1267 src/icqface.cc:1310
 msgid "Zip code"
 msgstr ""
 
-#: src/icqface.cc:1256 src/icqface.cc:1304
+#: src/icqface.cc:1268 src/icqface.cc:1316
 msgid "Phone"
 msgstr ""
 
-#: src/icqface.cc:1257 src/icqface.cc:1305
+#: src/icqface.cc:1269 src/icqface.cc:1317
 msgid "Fax"
 msgstr ""
 
-#: src/icqface.cc:1258
+#: src/icqface.cc:1270
 msgid "Cellular"
 msgstr ""
 
-#: src/icqface.cc:1259
+#: src/icqface.cc:1271
 msgid "Timezone"
 msgstr ""
 
-#: src/icqface.cc:1261 src/icqface.cc:1306
+#: src/icqface.cc:1273 src/icqface.cc:1318
 msgid "Homepage"
 msgstr ""
 
-#: src/icqface.cc:1300
+#: src/icqface.cc:1312
 msgid "Company"
 msgstr ""
 
-#: src/icqface.cc:1301
+#: src/icqface.cc:1313
 msgid "Department"
 msgstr ""
 
-#: src/icqface.cc:1302 src/icqface.cc:1381
+#: src/icqface.cc:1314 src/icqface.cc:1393
 msgid "Title"
 msgstr ""
 
-#: src/icqface.cc:1346
+#: src/icqface.cc:1358
 msgid "Interests"
 msgstr ""
 
-#: src/icqface.cc:1358
+#: src/icqface.cc:1370
 msgid "Background"
 msgstr ""
 
-#: src/icqface.cc:1376
+#: src/icqface.cc:1388
 msgid "Handle"
 msgstr ""
 
-#: src/icqface.cc:1377
+#: src/icqface.cc:1389
 msgid "RSS doc"
 msgstr ""
 
-#: src/icqface.cc:1378
+#: src/icqface.cc:1390
 msgid "Version"
 msgstr ""
 
-#: src/icqface.cc:1379
+#: src/icqface.cc:1391
 msgid "Encoding"
 msgstr ""
 
-#: src/icqface.cc:1382
+#: src/icqface.cc:1394
 msgid "Link"
 msgstr ""
 
-#: src/icqface.cc:1384
+#: src/icqface.cc:1396
 msgid "Frequency"
 msgstr ""
 
-#: src/icqface.cc:1385
+#: src/icqface.cc:1397
 msgid "Last check"
 msgstr ""
 
-#: src/icqface.cc:1386
+#: src/icqface.cc:1398
 msgid "Next check"
 msgstr ""
 
-#: src/icqface.cc:1387
+#: src/icqface.cc:1399
 msgid "Last result"
 msgstr ""
 
-#: src/icqface.cc:1401
+#: src/icqface.cc:1413
 #, c-format
 msgid "%lu minutes"
 msgstr ""
 
-#: src/icqface.cc:1404
+#: src/icqface.cc:1416
 msgid "Now"
 msgstr ""
 
-#: src/icqface.cc:1423
+#: src/icqface.cc:1435
 msgid "Full name"
 msgstr ""
 
-#: src/icqface.cc:1442
+#: src/icqface.cc:1454
 #, c-format
 msgid "%s to URLs, %s external actions, %s close"
 msgstr ""
 
-#: src/icqface.cc:1447
+#: src/icqface.cc:1459
 #, c-format
 msgid "user info for %s"
 msgstr ""
 
-#: src/icqface.cc:1456 src/icqface.cc:1460 src/icqface.cc:1466
-#: src/icqface.cc:1472
+#: src/icqface.cc:1468 src/icqface.cc:1472 src/icqface.cc:1478
+#: src/icqface.cc:1484
 msgid "Info"
 msgstr ""
 
-#: src/icqface.cc:1456
+#: src/icqface.cc:1468
 msgid "Check"
 msgstr ""
 
-#: src/icqface.cc:1456 src/icqface.cc:1473
+#: src/icqface.cc:1468 src/icqface.cc:1485
 msgid "Edit"
 msgstr ""
 
-#: src/icqface.cc:1456
+#: src/icqface.cc:1468
 msgid "LJ"
 msgstr ""
 
-#: src/icqface.cc:1460
+#: src/icqface.cc:1472
 msgid "Retreive"
 msgstr ""
 
-#: src/icqface.cc:1466
+#: src/icqface.cc:1478
 msgid "Friend of"
 msgstr ""
 
-#: src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "Home"
 msgstr ""
 
-#: src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "Work"
 msgstr ""
 
-#: src/icqface.cc:1472
+#: src/icqface.cc:1484
 msgid "More"
 msgstr ""
 
-#: src/icqface.cc:1473
+#: src/icqface.cc:1485
 msgid "Retrieve"
 msgstr ""
 
-#: src/icqface.cc:1573
+#: src/icqface.cc:1585
 msgid " [icq] ICQ network"
 msgstr ""
 
-#: src/icqface.cc:1574
+#: src/icqface.cc:1586
 msgid " [yahoo] YAIM"
 msgstr ""
 
-#: src/icqface.cc:1575
+#: src/icqface.cc:1587
 msgid " [msn] M$ Messenger"
 msgstr ""
 
-#: src/icqface.cc:1576
+#: src/icqface.cc:1588
 msgid " [aim] AOL TOC"
 msgstr ""
 
-#: src/icqface.cc:1577
+#: src/icqface.cc:1589
 msgid " [irc] IRC"
 msgstr ""
 
-#: src/icqface.cc:1578
+#: src/icqface.cc:1590
 msgid " [jab] Jabber"
 msgstr ""
 
-#: src/icqface.cc:1580
+#: src/icqface.cc:1592
 msgid " [lj] LiveJournal"
 msgstr ""
 
-#: src/icqface.cc:1581
+#: src/icqface.cc:1593
 msgid " [gg] Gadu-Gadu"
 msgstr ""
 
-#: src/icqface.cc:1622
+#: src/icqface.cc:1638
 msgid " All protocols"
 msgstr ""
 
-#: src/icqface.cc:1623
+#: src/icqface.cc:1639
 msgid " Already logged in only"
 msgstr ""
 
-#: src/icqface.cc:1724
+#: src/icqface.cc:1740
 msgid " <Space> or <Enter> confirm, <Esc> cancel "
 msgstr ""
 
-#: src/icqface.cc:1754
+#: src/icqface.cc:1770
 msgid " <Space> confirm, <Esc> cancel "
 msgstr ""
 
-#: src/icqface.cc:1940
+#: src/icqface.cc:1956
 msgid "Move to contacts"
 msgstr ""
 
-#: src/icqface.cc:1952
+#: src/icqface.cc:1968
 msgid "Ignore list"
 msgstr ""
 
-#: src/icqface.cc:1953
+#: src/icqface.cc:1969
 msgid "Visible list"
 msgstr ""
 
-#: src/icqface.cc:1954
+#: src/icqface.cc:1970
 msgid "Invisible list"
 msgstr ""
 
-#: src/icqface.cc:1976
+#: src/icqface.cc:1992
 msgid "Select contacts to add to the list"
 msgstr ""
 
-#: src/icqface.cc:1981
+#: src/icqface.cc:1997
 #, c-format
 msgid "Remove the %d contacts from the contact list as well?"
 msgstr ""
 
-#: src/icqface.cc:2040
+#: src/icqface.cc:2056
 msgid "Event recipients"
 msgstr ""
 
-#: src/icqface.cc:2269
+#: src/icqface.cc:2285
 #, c-format
 msgid "QuickSearch: type to find, %s find again, Enter finish"
 msgstr ""
 
-#: src/icqface.cc:2272
+#: src/icqface.cc:2288
 msgid "contact list quick search"
 msgstr ""
 
-#: src/icqface.cc:2374
+#: src/icqface.cc:2390
 msgid "+ no URLs within the current context"
 msgstr ""
 
-#: src/icqface.cc:2387
+#: src/icqface.cc:2403
 msgid "URLs within the current context"
 msgstr ""
 
-#: src/icqface.cc:2403
+#: src/icqface.cc:2419
 #, c-format
 msgid "+ no external actions defined for %s"
 msgstr ""
 
-#: src/icqface.cc:2423
+#: src/icqface.cc:2439
 #, c-format
 msgid "Result of the external action %s:"
 msgstr ""
 
-#: src/icqface.cc:2441
+#: src/icqface.cc:2457
 #, c-format
 msgid ""
 "%s send, %s multi, %s/%s pr/nxt chat, %s hist, %s URLs, %s expand, %s memb"
 msgstr ""
 
-#: src/icqface.cc:2442
+#: src/icqface.cc:2458
 #, c-format
 msgid ""
 "%s send, %s multi, %s/%s pr/nxt chat, %s hist, %s URLs, %s expand, %s info"
 msgstr ""
 
-#: src/icqface.cc:2477
+#: src/icqface.cc:2493
 #, c-format
 msgid "Outgoing %s"
 msgstr ""
 
-#: src/icqface.cc:2610
+#: src/icqface.cc:2626
 msgid "Send contacts.."
 msgstr ""
 
-#: src/icqface.cc:2670
+#: src/icqface.cc:2686
 msgid "file name: "
 msgstr ""
 
-#: src/icqface.cc:3131
+#: src/icqface.cc:3149
 #, c-format
 msgid "Outgoing %s to %s"
 msgstr ""
 
-#: src/icqface.cc:3132
+#: src/icqface.cc:3150
 #, c-format
 msgid "Sent on %s"
 msgstr ""
 
-#: src/icqface.cc:3135
+#: src/icqface.cc:3153
 #, c-format
 msgid "Incoming %s from %s"
 msgstr ""
 
-#: src/icqface.cc:3136
+#: src/icqface.cc:3154
 #, c-format
 msgid "Received on %s"
 msgstr ""
 
-#: src/icqface.cc:3182
+#: src/icqface.cc:3202
 #, c-format
 msgid "%s to URLs, %s to full-screenize, %s close"
 msgstr ""
 
-#: src/icqface.cc:3229
+#: src/icqface.cc:3251
 #, c-format
 msgid "%s from %s, received on %s"
 msgstr ""
 
-#: src/icqface.cc:3230
+#: src/icqface.cc:3252
 #, c-format
 msgid "%s to %s, sent on %s"
 msgstr ""
 
-#: src/icqface.cc:3239
+#: src/icqface.cc:3263
 msgid "full-screen view"
 msgstr ""
 
-#: src/icqface.cc:3245
+#: src/icqface.cc:3269
 #, c-format
 msgid "%s or %s to close, Up/Down and PgUp/PgDn to scroll"
 msgstr ""
 
-#: src/icqface.cc:3333
+#: src/icqface.cc:3357
 #, c-format
 msgid "History for %s, %d events total"
 msgstr ""
 
-#: src/icqface.cc:3339
+#: src/icqface.cc:3363
 #, c-format
 msgid "%s search, %s again, %s cancel"
 msgstr ""
 
-#: src/icqface.cc:3348
+#: src/icqface.cc:3372
 msgid "search for: "
 msgstr ""

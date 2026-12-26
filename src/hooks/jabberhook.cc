@@ -2191,7 +2191,7 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		    } else if(ns == NS_DISCOITEMS) {
 			for(y = xmlnode_get_tag(x, "item"); y; y = xmlnode_get_nextsibling(y)) {
 			    if ((p = xmlnode_get_attrib(y, "jid"))) {
-				jhook.agents.push_back(agent(p, p, _(""), agent::atUnknown));
+				jhook.agents.push_back(agent(p, p, "", agent::atUnknown));
 				x = jutil_iqnew(JPACKET__GET, NS_DISCOINFO);
 				char *pid = jab_getid(conn);
 				jhook.ignore_ids.insert((string)pid);
