@@ -1,3 +1,7 @@
+2026-12-26  4.24.2
+
+	No more "`u' modifier ignored" messages from ar during the build
+
 2026-12-26  4.24.1
 
 	No compiler warnings any more with GCC 13/14 and Clang 18, ICQ, AIM,
