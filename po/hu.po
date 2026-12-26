@@ -2,7 +2,6 @@
 # Copyright (C) 2003 Free Software Foundation, Inc.
 # Ferenc Veres <lion@netngine.hu>, 2002.
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 2.0.0\n"

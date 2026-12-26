@@ -3,7 +3,6 @@
 # First translation by Leandro Noferini <lnoferin@cybervalley.org>
 # Updated by Stéphane Bisinger <stephane.bisinger@gmail.com> Dec, 2007
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 3.13.3\n"

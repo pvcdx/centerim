@@ -4,7 +4,6 @@
 # Khairulanuar Abd Majid <khairul236@yahoo.com>, 2002
 # Khairulanuar Abd Majid <khairul@ikhlas.com>, 2002
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.6.9\n"

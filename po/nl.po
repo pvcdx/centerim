@@ -4,7 +4,6 @@
 # Marino Vande Walle <marino@pebbels.be>, 2002.
 # Sander Devrieze <s.devrieze@pandora.be>, 2004.
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: nl\n"

@@ -2,7 +2,6 @@
 # Copyright (C) 2002 Free Software Foundation, Inc.
 # Ovidiu Ghineţ <oghinet@umfiasi.ro> September, 2002.
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.8.3\n"

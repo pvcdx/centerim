@@ -4,7 +4,6 @@
 # Konstantin Klyagin <k@thekonst.net>, 2001.
 # Stefan Ilivanov <ep98@mail.bg>, 2004.
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: bg\n"

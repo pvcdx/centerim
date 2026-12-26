@@ -16,7 +16,6 @@
 # If you find that those translations are not suitable, or not
 # acceptable, just drop me a few lines on my personnal email :o)
 #
-#: src/hooks/jabberhook.cc:2194
 #, fuzzy
 msgid ""
 msgstr ""

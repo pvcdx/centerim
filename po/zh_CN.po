@@ -4,7 +4,6 @@
 # Ying-Chieh Liao <ijliao@csie.nctu.edu.tw>, 2000-2005
 # Minor corrections by Ambrose Li <acli@ada.dhs.org>, 2001
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.20.0\n"

@@ -2,7 +2,6 @@
 # Copyright (C) 2002 Free Software Foundation, Inc.
 # Olexander Kunytsa <kunia@ukma.kiev.ua>, 2001.
 #
-#: src/hooks/jabberhook.cc:2194
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.7.2\n"

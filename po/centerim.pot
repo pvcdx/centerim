@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the centerim package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: src/hooks/jabberhook.cc:2194
 #, fuzzy
 msgid ""
 msgstr ""
