@@ -195,9 +195,9 @@ On Debian and Ubuntu:
 
     ./configure && make && make install
 
-If you have changed configure.ac or a Makefile.am, or there is no
-"configure" script, run "autoreconf -fi" first (needs autoconf, automake and
-autopoint).
+The source from git has no "configure" script. Run "autoreconf -fi" first to
+make it (needs autoconf, automake and autopoint). The same goes for when you
+have changed configure.ac or a Makefile.am.
 
 The official ICQ, Yahoo!, AIM and MSN servers have been shut down, so these
 protocols are not built by default. They are still there for those who use
