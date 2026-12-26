@@ -7,9 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: bg\n"
-"Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
-"listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 01:59+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/pvcdx/centerim/issues\n"
+"POT-Creation-Date: 2026-12-26 09:20+0100\n"
 "PO-Revision-Date: 2010-02-22 12:59+0100\n"
 "Last-Translator: Damyan Yordanov <damyan@web.de>\n"
 "Language-Team: Bulgarian <bg@li.org>\n"
@@ -2946,7 +2945,8 @@ msgid "  -n, --number <phone#>    mobile number to send an event to (sms only)"
 msgstr "  -n, --number <тел. ном.> мобилен номер на получателя (само за sms)"
 
 #: src/icqconf.cc:1740
-msgid "Report bugs to http://bugzilla.centerim.org/."
+#, fuzzy
+msgid "Report bugs to https://github.com/pvcdx/centerim/issues"
 msgstr "Изпращай грешки на http://bugzilla.centerim.org/."
 
 #: src/imevents.cc:299

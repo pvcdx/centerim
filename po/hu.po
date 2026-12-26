@@ -5,9 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 2.0.0\n"
-"Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
-"listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 01:59+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/pvcdx/centerim/issues\n"
+"POT-Creation-Date: 2026-12-26 09:20+0100\n"
 "PO-Revision-Date: 2004-01-12 20:47+0100\n"
 "Last-Translator: Mihály Gyulai <gyulai@fbi.hu>\n"
 "Language-Team: hungarian <translation-team-hu@lists.sourceforge.net>\n"
@@ -2970,7 +2969,7 @@ msgstr "  -n, --number <tel.szám>  eseményközlés céljaként megadott mobils
 
 #: src/icqconf.cc:1740
 #, fuzzy
-msgid "Report bugs to http://bugzilla.centerim.org/."
+msgid "Report bugs to https://github.com/pvcdx/centerim/issues"
 msgstr "Hibák jelentése angolul ide: http://bugzilla.centerim.org."
 
 #: src/imevents.cc:299

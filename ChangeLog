@@ -1,3 +1,11 @@
+2026-12-26  4.24.3
+
+	The README was revised: what this version is, what was tested, current
+	protocols, defaults and options. The man page, too
+
+	centerim.org doesn't belong to the project any more, so links to it
+	were removed from the documentation, --help and the IRC client
+
 2026-12-26  4.24.2
 
 	No more "`u' modifier ignored" messages from ar during the build

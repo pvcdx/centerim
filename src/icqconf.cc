@@ -1737,7 +1737,7 @@ void icqconf::usage() const {
     cout << _("  -t, --to <destination>   destination UIN or nick (depends on protocol)") << endl;
     cout << _("  -n, --number <phone#>    mobile number to send an event to (sms only)") << endl;
 
-    cout << endl << _("Report bugs to http://bugzilla.centerim.org/.") << endl;
+    cout << endl << _("Report bugs to https://github.com/pvcdx/centerim/issues") << endl;
 }
 
 void icqconf::setproxy() {

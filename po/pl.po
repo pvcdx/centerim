@@ -6,9 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.13.0\n"
-"Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
-"listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 01:59+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/pvcdx/centerim/issues\n"
+"POT-Creation-Date: 2026-12-26 09:20+0100\n"
 "PO-Revision-Date: 2004-12-29 20:48+0100\n"
 "Last-Translator: Piotr KUCHARSKI <chopin@sgh.waw.pl>\n"
 "Language-Team: Polish\n"
@@ -2959,7 +2958,7 @@ msgstr ""
 
 #: src/icqconf.cc:1740
 #, fuzzy
-msgid "Report bugs to http://bugzilla.centerim.org/."
+msgid "Report bugs to https://github.com/pvcdx/centerim/issues"
 msgstr "Zgłaszanie problemów do http://bugzilla.centerim.org."
 
 #: src/imevents.cc:299

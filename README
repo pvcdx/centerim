@@ -3,7 +3,10 @@ CenterIM documentation.
 This document was originally written by Konstantin Klyagin <k@thekonst.net>.
 2001-2005
 
-Currently modified by the CenterIM community. 2007, version 1.0
+Modified by the CenterIM community. 2007, version 1.0
+
+Revised in December 2026 for version 4.24. The parts about ICQ and the other
+networks that are gone were kept where they still describe the program.
 
 Contents
 --------
@@ -13,6 +16,7 @@ Contents
     1.2. Features overview
     1.3. Requirements
     1.4. First time start
+    1.5. About this version
 2. IM accounts registration
     2.1. ICQ accounts
     2.2. Yahoo! accounts
@@ -21,6 +25,7 @@ Contents
 	2.4.1. IRC channels
     2.5. Jabber accounts
 	2.5.1. Jabber groupchat conferences
+	2.5.2. End-to-end encryption in Jabber
     2.6. LiveJournal
     2.7. Gadu-gadu
     2.8. MSN
@@ -51,6 +56,8 @@ Contents
 	4.6.6. LiveJournal
 	4.6.7. Gadu-gadu
 	4.6.8. MSN
+	4.6.9. Matrix, Mastodon, Telegram and Signal
+	4.6.10. HTTP proxy
     4.7. Binding to various IP addresses
 5. Online status
     5.1. "Auto Away" and "Auto N/A"
@@ -91,11 +98,9 @@ Contents
     9.5. Protocol debug mode
     9.6. "Friendly" logging
     9.7. Custom base directories
-    9.8. Latest CVS snapshots
+    9.8. Getting the source
 10. Lynx
     10.1. The program homepage
-	10.1.1. CenterIM mailing list
-	10.1.2. German fan-club of the program :-)
     10.2. IM protocols
 11. Help to the project I would appreciate
     11.1. Feedback
@@ -105,24 +110,24 @@ Contents
 1. Introduction
 ---------------
 
-  CenterIM is a text mode menu- and window-driven IM interface. ICQ,
-Jabber, IRC, Matrix, Mastodon, Telegram, Signal, Gadu-Gadu (and, for
-other than the original servers, ICQ, Yahoo!, AIM and MSN) are currently
-supported. It allows you to send, receive, and forward messages, URLs,
-SMSes and, contacts, mass message send, search for users (including extended
-"whitepages search"), view users' details, maintain your contact list
-directly from the program (including non-icq contacts), view the
-messages history, register a new UIN and update your details, be
-informed on receiving email messages, automatically set away after the
-defined period of inactivity (on any console), and have your own ignore,
-visible and invisible lists. It can also associate events with sounds,
-has support for Hebrew and Arabic languages and allows to arrange
-contacts into groups. There is also an internal RSS reader and even a
-LiveJournal client!
+  CenterIM is a text mode menu- and window-driven IM interface. Jabber
+(XMPP), IRC, Matrix, Mastodon, Telegram, Signal and Gadu-Gadu are
+currently supported. ICQ, Yahoo!, AIM and MSN can be built in for other
+than the original servers, which were shut down. It allows you to send,
+receive, and forward messages, URLs, SMSes and, contacts, mass message
+send, search for users (including extended "whitepages search"), view
+users' details, maintain your contact list directly from the program
+(including non-icq contacts), view the messages history, register a new
+UIN and update your details, be informed on receiving email messages,
+automatically set away after the defined period of inactivity (on any
+console), and have your own ignore, visible and invisible lists. It can
+also associate events with sounds, has support for Hebrew and Arabic
+languages and allows to arrange contacts into groups. There is also an
+internal RSS reader and even a LiveJournal client!
 
-  CenterIM is known to build and work well under Linux, FreeBSD,
-OpenBSD, NetBSD, Sun Solaris, MacOS X/Darwin and Microsoft
-Windows (built with cygwin).
+  This version has been built and tested under Linux only. Older ones were
+known to work under FreeBSD, OpenBSD, NetBSD, Sun Solaris, MacOS X/Darwin
+and Microsoft Windows (built with cygwin), too.
 
 
 1.1. Creation history
@@ -161,10 +166,23 @@ lot in it.
 1.2. Features overview
 ----------------------
 
+  What the networks can do in CenterIM:
+
+    Jabber      chats, conferences, file transfer, delivery receipts,
+                avatars, OpenPGP and OTR, registration of accounts
+    IRC         private chats, channels, file transfer
+    Matrix      rooms and direct chats, invitations, read receipts;
+                no end-to-end encryption
+    Mastodon    home timeline, posting, replies, boosts, favourites,
+                direct messages
+    Telegram    private chats and groups, but no secret chats
+    Signal      private chats and groups, as a linked device
+    Gadu-Gadu   chats, registration of accounts
+    RSS         feeds as contacts
+    LiveJournal posting, and friends' feeds
+
   CenterIM's ICQ module has almost all the functionality including
-extended issues that Mirabilis client has. Speaking of other protocols,
-it has quite full support for features of Yahoo!, AIM, IRC and
-Jabber.
+extended issues that Mirabilis client has.
 
   Beside simple things like sending and receiving messages, changing
 online status and basic user information, CenterIM advanced features
@@ -193,11 +211,22 @@ On Debian and Ubuntu:
         libcurl4-openssl-dev libexpat1-dev libssl-dev nlohmann-json3-dev \
         libgadu-dev libjpeg-dev libgpgme-dev
 
+Then, with the source from a release (centerim-x.y.z.tar.gz):
+
     ./configure && make && make install
 
-The source from git has no "configure" script. Run "autoreconf -fi" first to
-make it (needs autoconf, automake and autopoint). The same goes for when you
-have changed configure.ac or a Makefile.am.
+The source from git has no "configure" script. It has to be made first:
+
+    apt install autoconf automake autopoint
+    autoreconf -fi
+
+The same goes for when you have changed configure.ac or a Makefile.am.
+
+If configure says that the package "ncurses" was not found, the header files
+of ncurses are missing (libncurses-dev, on Fedora ncurses-devel).
+
+Telegram and Signal need another program or library when they are used, but
+not for building. See 2.12 and 2.13.
 
 The official ICQ, Yahoo!, AIM and MSN servers have been shut down, so these
 protocols are not built by default. They are still there for those who use
@@ -221,14 +250,47 @@ problems to customize your CenterIM. As soon as you're finished with
 it, using the right allow key, move cursor to the "Done" button and
 press Enter.
 
-  Russian speaking users should pay attention to the "Russian
-translation" item of the registration dialog. It's vital to set its
-value to "yes" to be able to use cyrillic. In most cases. Unless you use
-win1251 as a default charset, about what I doubt a lot :) Unfortunately
-we have two different encodings for our language, koi8-r is default for
-UNIX like systems and win1251 is used in Windows. Since ICQ comes from
-Windows we need to recode every sent and received message in order for
-it to be readable.
+  Text is converted between the network and the character set of your
+locale, so with a UTF-8 terminal there is usually nothing to set. For contacts
+with old programs that send another character set, see "Codepages conversion"
+in the configuration dialog. It has presets for Russian and Polish.
+
+
+1.5. About this version
+-----------------------
+
+  This is CenterIM 4.22.10 from 2010, brought up to date in December 2026.
+It isn't an official release of the CenterIM project, and it isn't CenterIM 5,
+which is another program, built on libpurple.
+
+  The changes since 4.22.10 were vibe coded: written by an AI, Claude by
+Anthropic, as asked for by the owner of the repository. Take that into account
+if you want to rely on it. The commits in git show every step, beginning with
+the original source, and ChangeLog has the details. In short:
+
+    - Matrix, Mastodon, Telegram and Signal were added.
+    - Jabber has new code for the connection and the login: TLS with a
+      check of the certificate, SCRAM, DNS SRV records, IPv6.
+    - RSS and LiveJournal go over libcurl, so HTTPS works.
+    - It builds with current compilers and libraries, without warnings.
+    - ICQ, Yahoo!, AIM and MSN are off by default.
+    - Many crashes and memory errors were fixed.
+
+  What has been tested, and how:
+
+    Jabber      with a real account, and with Prosody and ejabberd
+    Matrix      with a local Synapse server
+    IRC, RSS, Mastodon, Telegram, Signal
+                with simulated servers only
+
+  Not tested: LiveJournal, Gadu-Gadu, file transfers between two Jabber
+clients, OpenPGP and OTR over the new Jabber connection, and ICQ, Yahoo!,
+AIM and MSN beyond that they compile. The translations have not been updated,
+new texts appear in English.
+
+  Settings, contacts and history in ~/.centerim from older versions are used
+as they are. It's still a good idea to make a copy of that directory first.
+Passwords are stored there in plain text.
 
 
 2. IM accounts registration
@@ -244,32 +306,31 @@ item.
 2.1. ICQ accounts
 -----------------
 
-  To be able to use the ICQ IM service you should have a UIN (I think it
-stands for something like "user identification number"). You can either
-use an already existing UIN or register a new one selecting appropriate
-items in the "Account manager" dialog. Some attention should only be
-paid to the "server address" field. The default value will be
-substituted unless something is set there, i.e. empty "server" field is
-quite ok. In the majority of cases you do not need to change it. The
-only exception is if you have your own ICQ server on LAN.
+  This network was shut down in June 2024. The code is still there and
+compiles, but isn't built by default. It is only of use with another
+server that speaks the old protocol. Build it with --enable-icq, and set
+the server address in the account manager.
+
+  The account is a UIN (I think it stands for something like "user
+identification number") and a password.
 
 
 2.2. Yahoo! accounts
 --------------------
 
-  CenterIM doesn't support registering new Yahoo! IDs, so if you don't
-have one yet, just visit the homepage Yahoo! messenger at
-http://messenger.yahoo.com/ and select the "Acct info" link in the top
-right corner.
+  This network was shut down in July 2018. The code is still there and
+compiles, but isn't built by default. It is only of use with another
+server that speaks the old protocol. Build it with --enable-yahoo, and set
+the server address in the account manager.
 
 
 2.3. AIM accounts
 -----------------
 
-  AIM accounts can be created with the AOL's web interface at
-http://my.screenname.aol.com/ by clicking on the "Get a Screen Name"
-link. Don't also forget to set your profile information with "Update
-your details" item in the Account manager dialog.
+  This network was shut down in December 2017. The code is still there and
+compiles, but isn't built by default. It is only of use with another
+server that speaks the old protocol. Build it with --enable-aim, and set
+the server address in the account manager.
 
 
 2.4. IRC accounts
@@ -287,6 +348,9 @@ used to protect your nickname from overtaking on a specific IRC network.
 CenterIM does support this too, providing a non-obligatory password
 field.
 
+  Connections to IRC are NOT encrypted, TLS is not supported there. That goes
+for the NickServ password, too.
+
 
 2.4.1. IRC channels
 -------------------
@@ -302,11 +366,9 @@ automatically.
 2.5. Jabber accounts
 --------------------
 
-  Jabber is the most advanced open source and free instant messaging
-solution. Since the version 4.8.8 it's been supported by CenterIM. Due
-to its being open and developed by the wide community, CenterIM can
-register new nicknames in it very easily.
-
+  Jabber, also called XMPP, is an open and free network that anybody can run
+a server for. CenterIM has supported it since version 4.8.8, and can register
+a new account if the server allows that.
 
   Enter your Jabber ID as the login, "me@example.org". The server is found
 through DNS. If that doesn't work, or you want another one, change the server
@@ -330,10 +392,21 @@ computer. Even then the password itself is never sent in the clear.
 the method from before XMPP if the server is that old. After a refused login
 it doesn't try again until you change the status or the account.
 
+
 2.5.1. Jabber groupchat conferences
 -----------------------------------
 
-   Like IRC channels, they're controlled like usual contacts, too.
+  Like IRC channels, they're controlled like usual contacts, too. Join
+"#room@conference.example.org". A room that doesn't exist yet is created.
+
+
+2.5.2. End-to-end encryption in Jabber
+--------------------------------------
+
+  OpenPGP is there if CenterIM was built with gpgme. Choose your key in the
+account manager. OTR (Off-the-Record) needs libotr 4 and has to be switched
+on with "./configure --with-libotr". OMEMO, which most other Jabber programs
+use today, is not supported.
 
 
 2.6. LiveJournal
@@ -341,12 +414,10 @@ it doesn't try again until you change the status or the account.
 
   Though LiveJournal is not actually an IM service, but I hope you
 forgive me for that. LiveJournal is a weblogs community. Its URL is
-http://www.livejournal.com/. CenterIM makes use of their open source
+https://www.livejournal.com/. CenterIM makes use of their open source
 and well-documented client-server protocol, and makes it possible to
 post items and read friends' RSS feeds directly from its interface. So
-if you want an account, go to http://www.livejournal.com/ and see how to
-get it. If you don't like the rules, you can always download their
-server software and install it on your own. Long live open source!
+if you want an account, go there and see how to get it.
 
 
 2.7. Gadu-gadu
@@ -354,16 +425,17 @@ server software and install it on your own. Long live open source!
 
   If you have libjpeg installed in your system and the configure script
 does find it, CenterIM can register a UIN on this network for you.
-Otherwise you can only register one with the official client that can be
-downloaded from the official site at http://www.gadu-gadu.pl/
+Otherwise you can only register one with the official client, see
+https://www.gg.pl/
 
 
 2.8. MSN
 --------
 
-  An account for MSN can also be registered through a web interface at
-http://chat.msn.com/ though it seems that they block access from Linux
-based web browsers.
+  This network was shut down in 2013. The code is still there and
+compiles, but isn't built by default. It is only of use with another
+server that speaks the old protocol. Build it with --enable-msn, and set
+the server address in the account manager.
 
 
 2.9. Updating details
@@ -548,7 +620,7 @@ a button name to access the function behind it.
 wanna tell you about. Here they go.
 
     Ctrl-L
-      Redraws the screen in any place of program execution. If output of    
+      Redraws the screen in any place of program execution. If output of
     some kind of background programs or system messages spoil your screen
     just press it so CenterIM display is refreshed.
 
@@ -593,8 +665,8 @@ have a need to you something else in parallel, there is a way to convert
 the contact list. This means you can migrate without loosing your
 contacts and history.
 
-  How to do it? There is a Perl script named cicqconv. It's usually
-installed on "make install" under @prefix@/bin (/usr/local/bin in the
+  How to do it? There is a Perl script named cimconv. It's usually
+installed on "make install" under <prefix>/bin (/usr/local/bin in the
 majority of cases). Its usage is very simple. You should only pass one
 parameter to it, telling from what kind of ICQ software it's to convert
 your data. To see the list of supported software, run the script without
@@ -609,17 +681,14 @@ It's done the following way. Upon, say, receiving a message, CenterIM
 executes an external command. Actually it can be whatever you want, but
 original idea is to execute a command line WAV player.
 
-  There are three WAV sound files which CenterIM has by default. They
-are sounds taken from Mirabilis ICQ. When you set "Change sound device
-to" item to "sound card", the program generates a file named sounds in
-the .centerim/ directory in your home folder. The default file has
-commands to execute a "play" utility (from sox package) with a name of a
-file to play, one of the default ones. If you wanna change the player or
-a sound simply edit ~/.centerim/sounds.
-
-  If you use ESD (Enlightenment Sound Daemon) to have some extra sound
-facilities such as mixing streams, or playing on another computer, you
-might wish to change the "play" command to "esdplay".
+  There are three WAV sound files which CenterIM has by default. They are
+sounds taken from Mirabilis ICQ. When you set "Change sound device to"
+item to "sound card", the program generates a file named sounds in the
+.centerim/ directory in your home folder. The default file has commands to
+execute the "aplay" utility (from the alsa-utils package) with a name of a
+file to play, one of the default ones. If you wanna change the player or a
+sound simply edit ~/.centerim/sounds. With PulseAudio or PipeWire you can
+use "paplay" or "pw-play" instead.
 
 
 4.3. Color schemes
@@ -638,11 +707,7 @@ Configuration dialog proposes. Also its contents are re-written every
 time you change color scheme from the dialog.
 
   To define your own color scheme, feel free to modify the default
-colors configuration file or choose one of contributed ones that can be
-found under the contrib/ directory of the source tarball.
-
-  More "visual" explanation can be found here at the CenterIM.de:
-http://centericq.de/misc/colorscheme_helper.png
+colors configuration file.
 
 
 4.4. Key bindings
@@ -663,7 +728,11 @@ No need to have a big attention to notice "F2 to URLs" text in the
 status bar when you view either a message or user's details. The "open
 URL" action starts right after you make a selection in the menu invoked.
 The ~/.centerim/actions file is responsible for this. By default it has
-a command to execute netscape, but you can change to whatever you want.
+a command that is made for the old Mozilla, so you will want to change it.
+On most of today's desktops this is enough:
+
+    openurl xdg-open '$url$' >/dev/null 2>&1 &
+
 Please only note that you cannot put lynx or any other text mode based
 browser starting in the same console there. The commands from "actions"
 run in parallel with CenterIM, so please only pass your URLs to scripts
@@ -687,26 +756,21 @@ them here.
 4.6.1. ICQ
 ----------
 
-  Hostname: login.icq.com
+  Hostname: login.icq.com (no longer in service)
   Port: 5190
-
-  Here a small note is needed. To a great displeasure of network admins,
-the ICQ main server listens on all the TCP ports, from 1 to 65535. So
-if in your network the 5190 is blocked, don't be upset, set it to 80 or
-to 21 or whatever is not restricted by firewall and it will work :)
 
 
 4.6.2. Yahoo!
 -------------
 
-  Hostname: scs.msg.yahoo.com
+  Hostname: scs.msg.yahoo.com (no longer in service)
   Port: 5050
 
 
 4.6.3. AIM TOC
 --------------
 
-  Hostname: toc.oscar.aol.com
+  Hostname: toc.oscar.aol.com (no longer in service)
   Port: 9898
 
 
@@ -717,33 +781,29 @@ to 21 or whatever is not restricted by firewall and it will work :)
 auditory of people you chat with and other things depend exactly on this
 choice. However, by default, CenterIM sets the following parameters:
 
-  Hostname: irc.freenode.net
+  Hostname: irc.oftc.net
   Port: 6667
 
 
 4.6.5. Jabber
 -------------
 
-  There are many Jabber servers in the world, also the solution is
-widely used for in-house communications inside various companies, so you
-can choose the server yourself. At the other hand, the default server
-open to the public is the following:
+  The server is taken from your Jabber ID. Its DNS records (SRV) say which
+host and port to use, for STARTTLS as well as for TLS from the start. Without
+such records these are used:
 
-  Hostname: jabber.com
-  Port: 5222
+  Hostname: the part of the Jabber ID after the "@"
+  Ports: 5222 (STARTTLS) and 5223 (TLS)
+
+  If you change the server address in the account manager, only that host and
+port are used.
 
 
 4.6.6. LiveJournal
 ------------------
 
-  Since LiveJournal, despite of its being not an IM network, is also a
-completely open source and free (in the "free speech" sense) solution,
-you can find LiveJournal servers installed anywhere. You can even
-install one on your own. Just in case, here I'm giving you parameters of
-their main server:
-
   Hostname: livejournal.com
-  Port: 80
+  Port: 443
 
 
 4.6.7. Gadu-gadu
@@ -756,8 +816,23 @@ their main server:
 4.6.8. MSN
 ----------
 
-  Hostname: messenger.hotmail.com
+  Hostname: messenger.hotmail.com (no longer in service)
   Port: 1863
+
+
+4.6.9. Matrix, Mastodon, Telegram and Signal
+--------------------------------------------
+
+  Matrix and Mastodon use HTTPS, port 443, on the server of your account.
+Telegram is up to TDLib, and Signal to signal-cli.
+
+
+4.6.10. HTTP proxy
+------------------
+
+  A proxy can be set in the "Configuration" dialog. Jabber, Matrix, Mastodon,
+RSS and LiveJournal use it. IRC, Gadu-Gadu, Telegram and Signal don't, they
+always connect directly.
 
 
 4.7. Binding to various IP addresses
@@ -766,13 +841,13 @@ their main server:
   If the box you're running CenterIM on has several IPs and you would
 like to use a certain one of them for IM connections, there is a command
 line parameter made especially for you, --bind <IP address> or shortly,
--B <IP address>.
+-B <IP address>. It has no effect on IRC, Gadu-Gadu, Telegram and Signal.
 
 
 5. Online status
 ----------------
 
-  With CenterIM you can be either on or off the ICQ network. The status
+  With CenterIM you can be either on or off a network. The status
 can be changed with the "Status" menu invoked either with F3 or "S" key
 or from the global menu. It provides you with a choice to switch between
 online statuses along with an ability to go offline. If one of online
@@ -836,8 +911,14 @@ just type in a first name ("Konstantin") and fill in the "last name" field
 with "Klyag*". The same trick can be done with other fields: "city",
 "nickname", "company", etc..
 
-  The Yahoo!, AIM, IRC and Jabber networks support in CenterIM
-does only allow to add users by nicknames.
+  In the other networks people are added by their name:
+
+    Jabber      me@example.org, conferences #room@conference.example.org
+    IRC         the nickname, channels #name
+    Matrix      @me:example.org, rooms #room:example.org
+    Mastodon    me@example.org
+    Telegram    @name or +number, groups by the name or a t.me link
+    Signal      +number
 
   With IRC it's possible to get users from channels. For more info on
 channels and other IRC related stuff, please refer to http://www.irc.org/.
@@ -854,23 +935,21 @@ are currently talking on both channels.
   You can skip the finding step by issuing one of the following shell
 commands to add a user (depends on an IM type):
 
-    $ mkdir ~/.centerim/<UIN of a user to add>
-	This one is for ICQ
-
-    $ mkdir ~/.centerim/y<nickname>
-	For Yahoo!
-
-    $ mkdir ~/.centerim/a<nickname>
-	For AIM
+    $ mkdir ~/.centerim/j<nickname>
+	For Jabber
 
     $ mkdir ~/.centerim/i<nickname>
 	For IRC
 
-    $ mkdir ~/.centerim/j<nickname>
-	For Jabber
-	
-	$ mkdir ~/.centerim/i<msn-mailaddress>
-	For MSN
+    $ mkdir ~/.centerim/g<number>
+	For Gadu-Gadu
+
+    $ mkdir ~/.centerim/<UIN>
+	For ICQ. Yahoo! has the letter "y", AIM "a" and MSN "m"
+
+The same letters (and "x" for Matrix, "d" for Mastodon, "t" for Telegram, "s"
+for Signal, "r" for RSS, "l" for LiveJournal) tell you whose directory is
+whose. For Matrix, Mastodon, Telegram and Signal use the find/add procedure.
 
 Don't forget to restart CenterIM so that it re-reads the contact list.
 Though, it's better anyway to follow the usual find/add procedure.
@@ -1001,11 +1080,7 @@ forget to include all the international and regional prefixes.
 
   If an SMS you sent is rejected, the appropriate message is displayed
 in the log window. This usually happens because ICQ does not support some
-cellular networks. To see the list of supported ones use the following
-links:
-
-    http://www.icq.com/sms/smsnetworks.html
-    http://www.icq.com/sms/eg_networks.html
+cellular networks.
 
   Both ways of sending SMSes are supported by libicq2000, and this means
 CenterIM does so too.
@@ -1024,12 +1099,13 @@ interface. Much easier than typing or cut'n'pasting UINs.
 7.5. Files
 ----------
 
-  It's only possible to send files to your remote buddies within the IRC
-network so far. In order to do it, it's enough to choose the "Send
-file(s)" item from the context menu (the one invoked with F2), and point
-out the files you want to send. In order to receive files you should
-press the "Accept" button in the dialog you'll see as soon as someone
-sends a file to you.
+  It's possible to send files to your remote buddies within the IRC and
+Jabber networks. In Jabber this works over IPv4 only, and the other side
+has to be able to reach your computer directly. In order to do it, it's
+enough to choose the "Send file(s)" item from the context menu (the one
+invoked with F2), and point out the files you want to send. In order to
+receive files you should press the "Accept" button in the dialog you'll
+see as soon as someone sends a file to you.
 
 
 7.6. E-mail express messages
@@ -1149,7 +1225,7 @@ allows not to type, but only read messages in Hebrew and Arabic. It's
 possible to enable only on the ./configure stage, because the program
 needs to be linked against FriBiDi library. This means first you need to
 have the latter installed. The library homepage is located at
-    http://fribidi.sourceforge.net/
+    https://github.com/fribidi/fribidi
 
   Once you have successfully installed FriBiDi, you need to execute
 CenterIM's ./configure script with "--with-fribidi" parameter. If it
@@ -1188,8 +1264,8 @@ outgoing queue:
 -p or --proto <protocol type>
 
     This one specifies to which IM network the destination contact
-    belongs to. Can be either "icq", "yahoo", "aim", "irc", "jab"
-    or "lj".
+    belongs to. Can be "jab", "irc", "matrix", "mastodon", "telegram",
+    "signal", "gg", "lj", "icq", "yahoo", "aim" or "msn".
 
 -t or --to
 
@@ -1204,16 +1280,16 @@ outgoing queue:
     through the ICQ network.
 
 The message text is read from the standard input, so use pipes in shell
-to pass it. For example, you can say "hi" to me through the ICQ network
-with the following command:
+to pass it. For example, you can say "hi" to somebody through Jabber with
+the following command:
 
-    $ echo "hi" | centerim -s msg -p icq -t 17502151
+    $ echo "hi" | centerim -s msg -p jab -t friend@example.org
 
 In case you want to send an URL, the URL itself and its description are
 separated with a newline character the following way:
 
-    $ echo -e "http://thekonst.net/\nMy modest homepage." \
-    | CenterIM -s url -p icq -t 17502151
+    $ printf 'https://example.org/\nMy modest homepage.\n' \
+    | centerim -s url -p jab -t friend@example.org
 
 Finally, a small example of sending SMSes:
 
@@ -1240,22 +1316,21 @@ engine is to be affected.
 	n (N/A)                 c (Occupied)
 	f (Free for chat)       i (Invisible)
 
--p or --protocol <protocol name>
+-p or --proto <protocol name>
 
-    This one specifies to which IM network the destination contact
-    belongs to. Can be either "icq", "yahoo", "aim", "msn", "irc",
-    "jab" or "lj".
+    This one specifies to which IM network the status belongs. The names
+    are the same as above.
 
 Examples:
 
-    $ centerim -S _ -p icq
+    $ centerim -S _ -p jab
 
-This will set the icq status to offline. In other words, it'll be
+This will set the Jabber status to offline. In other words, it'll be
 disconnected immediately.
 
-    $ centerim -S a -p yahoo
+    $ centerim -S a -p matrix
 
-And this command will switch your yahoo status to away.
+And this command will switch your Matrix status to away.
 
 
 9.3. External actions and auto-responses
@@ -1291,9 +1366,9 @@ recommended just cut'n'paste the following text.
 #
 # proto
 # -----
-# Can be "icq", "yahoo", "aim", "irc", "msn", "lj", "rss" or "jab". Or
-# combination of these words. "all" can be used as a synonym for all of
-# them.
+# Can be "jab", "irc", "matrix", "mastodon", "telegram", "signal", "gg",
+# "lj", "rss", "icq", "yahoo", "aim" or "msn". Or combination of these
+# words. "all" can be used as a synonym for all of them.
 #
 # status
 # ------
@@ -1323,8 +1398,8 @@ recommended just cut'n'paste the following text.
 event           msg
 # Reacts only on events of message type ..
 
-proto           icq yahoo
-# .. only for icq and yahoo protocols
+proto           jab matrix
+# .. only for the Jabber and Matrix protocols
 
 status          away na
 # .. when we are in away or n/a status
@@ -1384,8 +1459,8 @@ EVENT_TYPE
 
 EVENT_NETWORK
 
-    The IM network name through which the event was received. Can be
-    "icq", "yahoo", "aim", "irc", "msn", "lj" or "jab".
+    The IM network name through which the event was received, as in
+    the "proto" parameter above.
 
 CONTACT_UIN
 
@@ -1409,7 +1484,7 @@ CONTACT_INFODIR
     "info" file of any user to find out what lines mean. Here I'll
     describe the most useful ones:
 
-    - the 2nd and 3rd lines contain user's first and last names 
+    - the 2nd and 3rd lines contain user's first and last names
 	respectively;
     - the 4th one contains user's e-mail address;
     - the 7th has the home city;
@@ -1561,7 +1636,7 @@ options         stdin
 #!/bin/sh
 
 msg=`cat`
-echo $msg | CenterIM -s sms -p icq -t 0
+echo $msg | centerim -s sms -p icq -t 0
 
 [ -------------------------------------------------------------------------- ]
 
@@ -1648,7 +1723,8 @@ CenterIM. It's called RSS or just "Really Simple Syndication". It's
 about a uniform XML format which is used to describe recent changes at
 various web sites and not only web sites. Theoretically you can describe
 updates of any kind of information resources with it. See
-http://backend.userland.com/rss for more info about the format.
+https://www.rssboard.org/rss-specification for more info about the format.
+Feeds can be read over HTTP and HTTPS.
 
   Now, what CenterIM can do about it. Since version 4.9.5 it allows you
 to add RSS feeds to contact list just like they were usual contacts. You
@@ -1662,19 +1738,9 @@ saying something like "RSS" or "XML". Then take a link and add it to
 CenterIM. If there are no such a button, ask web master to setup the
 feature.
 
-  Also, there is a feed URL for you to try: http://thekonst.net/rss_en.xml
-Having added it to your CenterIM you can stay tuned about updates on
-the program author's site. You'll be announced about new releases of
-CenterIM and other cool pieces of free software, as well as on
-publication of various articles and photos which I take sometimes with
-my digital camera.
-
   LiveJournal syndications will also work. In order to subscribe to
 someone's updates, use the following URL:
-    http://www.livejournal.com/users/USERNAME/rss/.
-As an example, you can try
-    http://www.livejournal.com/users/thekonst/rss/
-(it's mainly in Russian though).
+    https://USERNAME.livejournal.com/data/rss
 
 
 9.5. Protocol debug mode
@@ -1688,7 +1754,8 @@ to the unofficial ICQ protocol specification, icqlib sources, whatever..
 
   To enable this feature, just run CenterIM with --debug parameter.
 Protocol debug messages will be in the log window, and also they'll be
-written into the ~/.centerim/debug file.
+written into the ~/.centerim/debug file. Look through that file before you
+give it to somebody, it can contain your messages.
 
 
 9.6. "Friendly" logging
@@ -1715,21 +1782,18 @@ the same networks under the same UNIX account. To make it possible, the
 simple "-b <directory name>"
 
 
-9.8. Latest snapshots
--------------------------
+9.8. Getting the source
+-----------------------
 
-  If you wanna always have the recent version of the program, there is
-an anonymous GIT repository available to get the code.
+  This version is kept at
 
-You can find documentation at our website to get the latest (development) 
-source code, using the GIT at: http://repo.or.cz/w/centerim.git
+    https://github.com/pvcdx/centerim
 
-At our website is a description how to get it.
-- http://www.centerim.org/index.php/Contribute_Code
+Finished versions are under "Releases" there. To get the latest state:
 
-You can also get complete packages from:
-- http://www.centerim.org/download/
-- ftp://ftp.centerim.org/
+    git clone https://github.com/pvcdx/centerim
+    cd centerim
+    autoreconf -fi && ./configure && make
 
 
 10. Lynx
@@ -1742,30 +1806,19 @@ you.
 10.1. The program homepage
 --------------------------
 
-The CenterIM homepage can be found at
-    http://www.centerim.org/
+    https://github.com/pvcdx/centerim
 
-
-10.1.1. CenterIM mailing list
-------------------------------
-
-  There are two mailing lists for CenterIM, one is used by program
-users and the other is used by developers to discuss their ideas, bug 
-reports, fixes, and other stuff.
-
-  To subscribe go to the CenterIM home page and fill out the appropriate form.
-  For CenterIM users
-  - http://centerim.org/mailman/listinfo/centerim-users
-
-  For CenterIM developers
-  - http://centerim.org/mailman/listinfo/centerim-devel
+  The CenterIM project itself has no homepage any more. The address
+centerim.org, which you will find in older documents, now belongs to somebody
+else and has nothing to do with the program. Its bug tracker and mailing lists
+are gone, too.
 
 
 10.2. IM protocols
 ------------------
 
-  Here we want to say thanks to authors of libraries CenterIM uses to support various
-IM protocols.
+  Here we want to say thanks to authors of libraries CenterIM uses to
+support various IM protocols.
 
   Barnaby Gray <barnaby@beedesign.co.uk>, who wrote a great library
   for icq2000 protocol and a GTK+ based ICQ client for UNIX.
@@ -1788,14 +1841,10 @@ IM protocols.
 
   The Jabber Team http://jabber.org/ for their GNU Jabber library.
 
-  Since CenterIM contains support for the ICQ protocol taken from the
-original software made by Israeli company named "Mirabilis", you might
-wish to know more about it. So, visit the ICQ website at
-
-    http://www.icq.com/
-
-  It provides information about the company itself along with a lot of
-community services including SMS messaging, web directory, and so on.
+  The authors of TDLib (https://github.com/tdlib/td), signal-cli
+  (https://github.com/AsamK/signal-cli), libgadu (https://libgadu.net/),
+  libcurl (https://curl.se/) and JSON for Modern C++
+  (https://github.com/nlohmann/json).
 
 
 11. Help to the project is appreciated
@@ -1806,7 +1855,7 @@ instant messaging program around? What if CenterIM is the application
 you'd been waiting whole of your life, and want to express your
 appreciation somehow? Helping the authors, you help the project itself to
 keep rolling. It's not something vital we require to keep on writing and
-improving CenterIM, neither you have to do it. 
+improving CenterIM, neither you have to do it.
 
 
 11.1. Feedback
@@ -1815,11 +1864,11 @@ improving CenterIM, neither you have to do it.
   You can write some feedback saying what you liked and what is missing
 in the program. Also, don't be silent if you notice bugs. Just check
 everything attentively and put a detailed bug-report on
-http://bugzilla.centerim.org/ or drop a detailed email on our developers
-mailing list if you think you've found a bug.
 
-If you have questions about how CenterIM works, you can also say hallo on 
-our irc channel #centerim on freenode.
+    https://github.com/pvcdx/centerim/issues
+
+if you think you've found a bug. Please don't bother the authors of the
+original CenterIM with problems of this version.
 
 
 11.2. Patches
@@ -1829,10 +1878,8 @@ our irc channel #centerim on freenode.
 CenterIM. Please have in mind that whole the source code is available
 and you can modify it yourself, then make a patch and send it to us.
 
-At our website is written how to get the code and how you can contribute
-patches.
+See 9.8 for how to get the code.
 
 We'd like you to follow our style of formatting the code. Please
 don't make any changes not related to the feature you implement, it
 makes your patch difficult to commit.
-

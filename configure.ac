@@ -2,7 +2,7 @@
 # Process this file with autoreconf -fi to produce a configure script.
 
 AC_PREREQ([2.69])
-AC_INIT([centerim], [4.24.2])
+AC_INIT([centerim], [4.24.3])
 AC_CONFIG_SRCDIR([src/centerim.cc])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIRS([m4])

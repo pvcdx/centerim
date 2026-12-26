@@ -20,9 +20,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.9.4\n"
-"Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
-"listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 01:59+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/pvcdx/centerim/issues\n"
+"POT-Creation-Date: 2026-12-26 09:20+0100\n"
 "PO-Revision-Date: 2002-01-01 01:01+0020\n"
 "Last-Translator: Thomas Nemeth <tnemeth@free.fr>\n"
 "Language-Team: fr <fr@li.org>\n"
@@ -2983,7 +2982,7 @@ msgstr ""
 
 #: src/icqconf.cc:1740
 #, fuzzy
-msgid "Report bugs to http://bugzilla.centerim.org/."
+msgid "Report bugs to https://github.com/pvcdx/centerim/issues"
 msgstr "Rapporter les bugs à http://bugzilla.centerim.org."
 
 #: src/imevents.cc:299

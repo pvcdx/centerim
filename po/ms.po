@@ -7,9 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: centerim 4.6.9\n"
-"Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
-"listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 01:59+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/pvcdx/centerim/issues\n"
+"POT-Creation-Date: 2026-12-26 09:20+0100\n"
 "PO-Revision-Date: 2003-07-01 14:44+0800\n"
 "Last-Translator: Khairulanuar Abd Majid <khairul@enemy.org>\n"
 "Language-Team: Bahasa Melayu <gabai-penyumbang@lists.sourceforge.net>\n"
@@ -2984,7 +2983,7 @@ msgstr ""
 
 #: src/icqconf.cc:1740
 #, fuzzy
-msgid "Report bugs to http://bugzilla.centerim.org/."
+msgid "Report bugs to https://github.com/pvcdx/centerim/issues"
 msgstr "Laporkan pepijat ke http://bugzilla.centerim.org."
 
 #: src/imevents.cc:299

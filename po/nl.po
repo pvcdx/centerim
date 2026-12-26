@@ -7,9 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: nl\n"
-"Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
-"listinfo/centerim-devel/projects/centerim\n"
-"POT-Creation-Date: 2026-12-26 01:59+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/pvcdx/centerim/issues\n"
+"POT-Creation-Date: 2026-12-26 09:20+0100\n"
 "PO-Revision-Date: 2008-08-03 19:52+0100\n"
 "Last-Translator: Matthias Nieuwenhuisen <git@nieuwenhuisen.de>\n"
 "Language-Team: Nederlands <i18n@kde.nl>\n"
@@ -2983,7 +2982,7 @@ msgstr ""
 
 #: src/icqconf.cc:1740
 #, fuzzy
-msgid "Report bugs to http://bugzilla.centerim.org/."
+msgid "Report bugs to https://github.com/pvcdx/centerim/issues"
 msgstr "Rapporteer bugs op http://bugzilla.centerim.org."
 
 #: src/imevents.cc:299

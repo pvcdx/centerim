@@ -761,7 +761,7 @@ static fte_t
 	for (i = 0; (pw->pw_gecos[i] != 0) && (pw->pw_gecos[i] != ',') && (i < sizeof(buf)-1); i++)
 		buf[i] = pw->pw_gecos[i];
 	if (i == 0) {
-		snprintf(buf, sizeof(buf), "http://www.centerim.org user");
+		snprintf(buf, sizeof(buf), "CenterIM user");
 		i = strlen(buf);
 	}
 	buf[i] = 0;
