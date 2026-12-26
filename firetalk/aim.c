@@ -28,7 +28,7 @@ char	*aim_interpolate_variables(const char *const input, const char *const nickn
 	static char output[16384]; /* 2048 / 2 * 16 + 1 (max size with a string full of %n's, a 16-char nick and a null at the end) */
 	int o = 0,gotpercent = 0;
 	size_t nl,dl,tl,l,i;
-	char date[15],tim[15];
+	char date[40],tim[40];
 
 	{ /* build the date and time */
 		int hour;

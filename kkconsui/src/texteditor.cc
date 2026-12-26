@@ -112,10 +112,9 @@ int texteditor::load(FILE *f, const string id) {
     if(!fstat(fileno(f), &st)) {
 	p = new char[st.st_size+1];
 	fseek(f, 0, SEEK_SET);
-	fread(p, st.st_size, 1, f);
-	p[st.st_size] = 0;
-	i = load(p, strdup(id.c_str()));
-	delete p;
+	p[fread(p, 1, st.st_size, f)] = 0;
+	i = load(p, id);
+	delete[] p;
     }
 
     return i;
@@ -132,8 +131,8 @@ int texteditor::load(ifstream &f, const string id) {
     buf = new char[size+1];
     f.read(buf, size);
     buf[size] = 0;
-    ret = load(buf, strdup(id.c_str()));
-    delete buf;
+    ret = load(buf, id);
+    delete[] buf;
 
     return ret;
 }
@@ -458,8 +457,8 @@ void texteditor::copymark(char *p, int maxlen) {
 void texteditor::delmark() {
     CHECKLOADED;
 
-    int i, newcol, newrow, line = 0;
-    char *c, *p, *sl, *el;
+    int i, newcol = 0, newrow = 0, line = 0;
+    char *c, *p, *sl = 0, *el;
     string deltext;
     textblock *mb = curfile->markblock;
 
@@ -473,7 +472,7 @@ void texteditor::delmark() {
 	    deltext = c+mb->x1;
 	    deltext.resize(mb->x2-mb->x1);
 
-	    p = new char[strlen(c)];
+	    p = (char *) malloc(strlen(c)+1);
 	    strncpy(p, c, newcol = mb->x1);
 	    strcpy(p + mb->x1, c + mb->x2);
 	    p[strlen(c) - mb->x2 + mb->x1] = 0;
@@ -495,7 +494,7 @@ void texteditor::delmark() {
 	    if(i == mb->y2) {
 		deltext.resize(deltext.size()-strlen(lch)+mb->x2);
 		el = strdup(c + mb->x2);
-		p = new char[strlen(sl)+strlen(el)+1];
+		p = (char *) malloc(strlen(sl)+strlen(el)+1);
 		strcpy(p, sl);
 		strcat(p, el);
 		curfile->lines->remove(i-line);
@@ -524,17 +523,14 @@ void texteditor::clearmark() {
 
 void texteditor::insert(FILE *f) {
     struct stat sb;
-    int fsize;
     char *buf;
 
-    if(f) {
+    if(f && !fstat(fileno(f), &sb)) {
 	fseek(f, 0, SEEK_SET);
-	fstat(fileno(f), &sb);
-	buf = new char[(fsize = sb.st_size)+1];
-	fread(buf, fsize, 1, f);
-	buf[fsize] = 0;
+	buf = new char[sb.st_size+1];
+	buf[fread(buf, 1, sb.st_size, f)] = 0;
 	insert(buf);
-	delete buf;
+	delete[] buf;
     }
 }
 
@@ -555,37 +551,24 @@ void texteditor::insert(const string abuf) {
     }
 
     if(!sbuf.empty()) {
-	char *sl = strdup(CURSTRING), *el = strdup(CURSTRING+CURCOL), buf[1024], *s;
-	const char *curpos = sbuf.c_str();
-	bool firstpass = true;
+	const string cur = CURSTRING;
+	const string::size_type col = CURCOL < cur.size() ? CURCOL : cur.size();
+	string rest = sbuf + cur.substr(col), row = cur.substr(0, col);
+	string::size_type pos;
 	int line = 0;
+	bool last;
 
-	sl[CURCOL] = 0;
+	do {
+	    last = (pos = rest.find('\n')) == string::npos;
+	    row += rest.substr(0, pos);
 
-	while(1) {
-	    if(!firstpass) {
-		if(curpos = strchr(curpos, '\n')) curpos++;
-		else break;
-	    }
+	    if(!line) curfile->lines->replace(CURLINE, strdup(row.c_str()));
+		else curfile->lines->insert(CURLINE+line+1, strdup(row.c_str()));
 
-	    strncpy(buf, curpos, 1024);
-	    if(s = strchr(buf, '\n')) *s = 0;
-	    curpos += strlen(buf);
-
-	    if(!line++) {
-		strinsert(buf, 0, sl);
-		if(!*curpos) strcat(buf, el);
-		curfile->lines->replace(CURLINE, strdup(buf));
-	    } else {
-		if(!*curpos) strcat(buf, el);
-		curfile->lines->insert(CURLINE+line, strdup(buf));
-	    }
-	    
-	    firstpass = false;
-	}
-    
-	delete el;
-	delete sl;
+	    if(!last) rest.erase(0, pos+1);
+	    row = "";
+	    line++;
+	} while(!last);
 
 	modification(uinsblock, sbuf);
     }
@@ -711,7 +694,7 @@ int texteditor::hl_comment(char *cp, char *txt, int color) {
     const char *p;
 
     r = 0;
-    if(p = strqstr(cp, txt, "\"'"))
+    if((p = strqstr(cp, txt, "\"'")))
 	r = hl_comment(cp, p-cp, strlen(cp), color);
 
     return r;
@@ -823,7 +806,7 @@ void texteditor::showline(int ln, int startx, int distance, int extrax) {
 	    switch(hi->kind) {
 		case h_alone:
 		    for(sr = r = strdup(hi->text.c_str()); r && r != sr+hi->text.size(); ) {
-			if(nr = strchr(r, ';')) {
+			if((nr = strchr(r, ';'))) {
 			    *nr = 0;
 			    nr++;
 			}
@@ -836,7 +819,7 @@ void texteditor::showline(int ln, int startx, int distance, int extrax) {
 			p = cp;
 			lastoccur = 0;
 			
-			while(p = strqstr(p+lastoccur, r, colors.synt_quote.c_str(), colors.synt_qescape.c_str())) {
+			while((p = strqstr(p+lastoccur, r, colors.synt_quote.c_str(), colors.synt_qescape.c_str()))) {
 			    if(eolstart) eolstart += lastoccur;
 			    if(p-cp > eolstart) {
 				r = 0;
@@ -868,8 +851,8 @@ void texteditor::showline(int ln, int startx, int distance, int extrax) {
 		    break;
 
 		case h_block:
-		    while(p = strqpbrk(cp, p-cp+lastoccur, hi->text.c_str(),
-		    colors.synt_quote.c_str(), colors.synt_qescape.c_str())) {
+		    while((p = strqpbrk(cp, p-cp+lastoccur, hi->text.c_str(),
+		    colors.synt_quote.c_str(), colors.synt_qescape.c_str()))) {
 			if(eolstart) eolstart += lastoccur;
 			if(p-cp > eolstart) break;
 			lastoccur = strspn(p, hi->text.c_str());
@@ -1492,7 +1475,7 @@ void texteditor::edmove(int k, int options) {
 		    char *p = CURSTRING+CURCOL+1, *r = 0;
 
 		    if(*(CURSTRING+CURCOL)) {
-			if(r = strpbrk(p, NONCHAR_DELIM))
+			if((r = strpbrk(p, NONCHAR_DELIM)))
 			for(; *r && strchr(NONCHAR_DELIM, *r); r++);
 		    }
 
@@ -1897,8 +1880,8 @@ void texteditor::close() {
 bool texteditor::find(const char *needle, const char *options, int *col, int *line) {
     const char *f;
     char *p;
-    int i, plus;
-    enum {fromcur, fromstart, backward} fdirection;
+    int i = 0, plus;
+    enum {fromcur, fromstart, backward} fdirection = fromstart;
     bool casesens = (bool) strchr(options, 's');
 
     if(strchr(options, 't')) {
@@ -2022,7 +2005,7 @@ void texteditor::shiftident(int x1, int y1, int x2, int y2, int delta) {
 	p = (char *) curfile->lines->at(i);
 
 	if(delta > 0) {
-	    newp = new char[strlen(p)+delta+1];
+	    newp = (char *) malloc(strlen(p)+delta+1);
 	    sprintf(newp, "%*s%s", delta, "", p);
 	} else {
 	    if(strspn(p, " ") >= -delta) {
@@ -2223,10 +2206,10 @@ void texteditor::mergeline(int ln, bool force, int &px, int &py)
 	    char *anext = strdup(next), *asub, *atsub;
 	    anext[able] = 0;
 
-	    if(asub = strpbrk(anext, WORD_DELIM)) {
+	    if((asub = strpbrk(anext, WORD_DELIM))) {
 		int pxdeltamerge;
-		for(; atsub = strpbrk(asub+1, WORD_DELIM); asub = atsub);
-		char *newline = new char[strlen(p)+asub-anext+2];
+		for(; (atsub = strpbrk(asub+1, WORD_DELIM)); asub = atsub);
+		char *newline = (char *) malloc(strlen(p)+(asub-anext)+2);
 		strcpy(newline, p);
 		if ((ln==(py-1)) && (px<(asub-anext+1))) { // move to previous line
 		    px += strlen(newline);
@@ -2252,7 +2235,7 @@ void texteditor::mergeline(int ln, bool force, int &px, int &py)
 	} else { // whole next line fits on this one
 	    int nextlen;
 	    if(next) nextlen = strlen(next); else nextlen = 0;
-	    char *newline = new char[nextlen+strlen(p)+1];
+	    char *newline = (char *) malloc(nextlen+strlen(p)+1);
 
 	    if (ln == (py-1)) {
 		px += strlen(p);

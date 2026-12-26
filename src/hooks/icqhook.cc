@@ -217,6 +217,8 @@ void icqhook::sendinvisible() {
 		    todo.push_back(pair<unsigned int, contactstatus>
 			(i->getdesc().uin, i->getstatus()));
 		    break;
+		default:
+		    break;
 	    }
 	}
     }
@@ -232,6 +234,8 @@ void icqhook::sendinvisible() {
 	    switch(iv->second) {
 		case csvisible: cli.removeVisible(iv->first); break;
 		case csinvisible: cli.removeInvisible(iv->first); break;
+		default:
+		    break;
 	    }
 	}
     }
@@ -240,6 +244,8 @@ void icqhook::sendinvisible() {
 	switch(it->second) {
 	    case csvisible: cli.addVisible(new Contact(it->first)); break;
 	    case csinvisible: cli.addInvisible(new Contact(it->first)); break;
+	    default:
+		break;
 	}
     }
 
@@ -478,6 +484,8 @@ bool icqhook::send(const imevent &ev) {
 		    c->setbasicinfo(bi);
 		}
 		break;
+	    default:
+		break;
 	}
 
     } else if(ev.gettype() == imevent::contacts) {
@@ -499,7 +507,7 @@ bool icqhook::send(const imevent &ev) {
 
     if(sev) {
 	if(ic->getStatus() == STATUS_DND || ic->getStatus() == STATUS_OCCUPIED)
-	if(iev = dynamic_cast<ICQMessageEvent *>(sev))
+	if((iev = dynamic_cast<ICQMessageEvent *>(sev)))
 	    iev->setUrgent(true);
 
 	cli.SendEvent(sev);
@@ -926,7 +934,7 @@ void icqhook::processemailevent(const string &sender, const string &email, const
     icqcontact *c = clist.getemail(email);
 
     if(!c)
-    if(c = clist.addnew(imcontact(0, infocard), true)) {
+    if((c = clist.addnew(imcontact(0, infocard), true))) {
 	c->setdispnick(email);
 	c->setnick(email);
 
@@ -1215,7 +1223,7 @@ void icqhook::messaged_cb(MessageEvent *ev) {
 	icqcontact *c = clist.getmobile(r->getSender());
 
 	if(!c)
-	if(c = clist.addnew(imcontact(0, infocard), true)) {
+	if((c = clist.addnew(imcontact(0, infocard), true))) {
 	    icqcontact::basicinfo b = c->getbasicinfo();
 	    b.cellular = r->getSender();
 	    c->setbasicinfo(b);
@@ -1323,7 +1331,7 @@ void icqhook::messageack_cb(MessageEvent *ev) {
 		if(ev->isDelivered()) {
 		    AwayMessageEvent *r;
 
-		    if(r = dynamic_cast<AwayMessageEvent *>(ev)) {
+		    if((r = dynamic_cast<AwayMessageEvent *>(ev))) {
 			em.store(imnotification(ic, string() + _("Away message:") + "\n\n" +
 			    rusconv("wk", r->getAwayMessage())));
 		    }
@@ -1331,6 +1339,8 @@ void icqhook::messageack_cb(MessageEvent *ev) {
 		    face.log(_("+ [icq] cannot fetch away msg from %s, %s (maybe no away msg set)"),
 			c->getdispnick().c_str(), ic.totext().c_str());
 		}
+		break;
+	    default:
 		break;
 	}
     } else {
@@ -1391,11 +1401,11 @@ void icqhook::contact_userinfo_change_signal_cb(UserInfoChangeEvent *ev) {
 
 	oldip = c->getlastip();
 	addr.s_addr = ntohl(ic->getExtIP());
-	if(p = inet_ntoa(addr)) lastip = p;
+	if((p = inet_ntoa(addr))) lastip = p;
 
 	if(lastip.find_first_not_of(".0") != -1) {
 	    addr.s_addr = ntohl(ic->getLanIP());
-	    if(p = inet_ntoa(addr)) {
+	    if((p = inet_ntoa(addr))) {
 		sbuf = p;
 
 		if(sbuf.find_first_not_of(".0") != -1 && lastip != sbuf) {
@@ -1615,7 +1625,7 @@ void icqhook::sbl_received_cb(SBLReceivedEvent *ev) {
 	    }
 	    nc->setAuthAwait((*ig)->getAuthAwait());
 
-	    if(cc = clist.get(ic)) {
+	    if((cc = clist.get(ic))) {
 		icqcontact::basicinfo bi = cc->getbasicinfo();
 		bi.authawait = nc->getAuthAwait();
 		bi.serverbased = true;

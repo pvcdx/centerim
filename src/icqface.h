@@ -63,7 +63,7 @@ class icqface {
 		icqprogress();
 		~icqprogress();
 
-		void log(const char *fmt, ...);
+		void log(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 		void show(const string &title = "");
 		void hide();
 	} progress;
@@ -221,13 +221,13 @@ class icqface {
 	void fillcontactlist();
 
 	void log(const string &text);
-	void log(const char *fmt, ...);
+	void log(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
 	void status(const string &text);
-	void status(const char *fmt, ...);
+	void status(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
 	void xtermtitle(const string &text = "");
-	void xtermtitle(const char *fmt, ...);
+	void xtermtitle(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 	void xtermtitlereset();
 
 	bool changestatus(vector<protocolname> &pnames, imstatus &st);

@@ -77,12 +77,12 @@ void centerim::exec() {
     conf->load();
     face.init();
 
-    if(regmode = !conf->getouridcount()) {
+    if((regmode = !conf->getouridcount())) {
 	bool rus = false;
 	char *p = setlocale(LC_MESSAGES, NULL);
 
 	if(p)
-	if(rus = ((string(p)).substr(0, 2) == "ru")) {
+	if((rus = ((string(p)).substr(0, 2) == "ru"))) {
 	    conf->setcharsets("cp1251", "koi8-r");
 	    for(protocolname pname = icq; pname != protocolname_size; pname++)
 		conf->setcpconvert(pname, true);
@@ -336,7 +336,7 @@ void centerim::mainloop() {
 		break;
 
 	    case ACT_GROUPMOVE:
-		if(gid = face.selectgroup(_("Select a group to move the user to"))) {
+		if((gid = face.selectgroup(_("Select a group to move the user to")))) {
 		    c->setgroupid(gid);
 		    face.fillcontactlist();
 		    face.update();
@@ -518,7 +518,7 @@ void centerim::joindialog() {
 	if(h.getCapabs().count(hookcapab::conferencesaretemporary)) {
 	    createconference(imcontact("", s.pname));
 
-	} else if(c = cicq.addcontact(ic)) {
+	} else if((c = cicq.addcontact(ic))) {
 	    icqcontact::basicinfo cb = c->getbasicinfo();
 
 	    if(h.getCapabs().count(hookcapab::channelpasswords))
@@ -540,7 +540,7 @@ void centerim::linkfeed() {
     s.checkfrequency = 120;
 
     if(face.finddialog(s, icqface::fsrss)) {
-	if(c = cicq.addcontact(imcontact(0, rss))) {
+	if((c = cicq.addcontact(imcontact(0, rss)))) {
 	    icqcontact::workinfo wi = c->getworkinfo();
 	    wi.homepage = s.url; // syndication url
 	    c->setworkinfo(wi);
@@ -562,7 +562,7 @@ void centerim::find() {
     icqcontact *c;
 
     while(ret) {
-	if(ret = face.finddialog(s, icqface::fsuser)) {
+	if((ret = face.finddialog(s, icqface::fsuser))) {
 	    switch(s.pname) {
 		case infocard:
 		    c = clist.addnew(imcontact(0, infocard), true);
@@ -622,7 +622,7 @@ bool centerim::updateconf() {
     icqconf::regsound snd = icqconf::rsdontchange;
     icqconf::regcolor clr = icqconf::rcdontchange;
 
-    if(r = face.updateconf(snd, clr)) {
+    if((r = face.updateconf(snd, clr))) {
 	if(snd != icqconf::rsdontchange) {
 	    conf->setregsound(snd);
 	    unlink(conf->getconfigfname("sounds").c_str());
@@ -663,8 +663,8 @@ void centerim::checkmail() {
     bool lts, lo;
     conf->getlogoptions(lts, lo);
 
-    if(conf->getmailcheck())
-    if(!stat(fname.c_str(), &st)) 
+    if(!conf->getmailcheck() || stat(fname.c_str(), &st)) return;
+
     if(st.st_size != fsize && (st.st_mode & S_IFREG)) {
 
 	if(fsize != -1 && st.st_size > fsize) {
@@ -674,7 +674,7 @@ void centerim::checkmail() {
 	    *
 	    */
 
-	    if(f = fopen(fname.c_str(), "r")) {
+	    if((f = fopen(fname.c_str(), "r"))) {
 		prevempty = header = true;
 
 		while(!feof(f)) {
@@ -688,7 +688,7 @@ void centerim::checkmail() {
 			lastfrom = strim(buf+6);
 		    }
 
-		    if(prevempty = !buf[0]) header = false;
+		    if((prevempty = !buf[0])) header = false;
 		}
 		fclose(f);
 	    }
@@ -722,8 +722,7 @@ void centerim::checkmail() {
 
 	dname = (string) fname + "/new/";
 
-	if(!stat(dname.c_str(), &st) && st.st_mode & S_IFDIR)
-	if(d = opendir(dname.c_str())) {
+	if(!stat(dname.c_str(), &st) && (st.st_mode & S_IFDIR) && (d = opendir(dname.c_str()))) {
 	    fname = "";
 
 	    while((e = readdir(d)))
@@ -737,7 +736,7 @@ void centerim::checkmail() {
 
 	    closedir(d);
 
-	    if(f = fopen(fname.c_str(), "r")) {
+	    if((f = fopen(fname.c_str(), "r"))) {
 		header = true;
 		while(header && !feof(f)) {
 		    freads(f, buf, sizeof(buf));
@@ -776,7 +775,7 @@ void centerim::checkconfigs() {
     struct stat st;
     const char *p;
 
-    for(int i = 0; p = configs[i]; i++) {
+    for(int i = 0; (p = configs[i]); i++) {
 	if(stat(conf->getconfigfname(p).c_str(), &st))
 	    st.st_mtime = 0;
 
@@ -862,7 +861,7 @@ void centerim::checkparallel() {
     if(!(fname = readlink((string) "/proc/" + i2str(pid) + "/exe")).empty() && (pid != getpid())) {
 	if(justfname(fname) == "centerim") {
 	    face.log(_("! another running copy of centerim detected"));
-	    face.log(_("! this may cause problems. pid %lu"), pid);
+	    face.log(_("! this may cause problems. pid %lu"), (unsigned long) pid);
 	}
     } else {
 	pid = 0;
@@ -986,6 +985,8 @@ bool centerim::sendevent(const imevent &ev, icqface::eventviewresult r) {
 		/* reply to an URL is a message */
 		sendev = new immessage(m->getcontact(), imevent::outgoing, "");
 		break;
+	    default:
+		break;
 	}
 
     } else if(ev.gettype() == imevent::authorization) {
@@ -1004,6 +1005,8 @@ bool centerim::sendevent(const imevent &ev, icqface::eventviewresult r) {
 	    case icqface::reply:
 		/* reply to an URL is a message */
 		sendev = new immessage(m->getcontact(), imevent::outgoing, text);
+		break;
+	    default:
 		break;
 	}
 
@@ -1056,6 +1059,8 @@ bool centerim::sendevent(const imevent &ev, icqface::eventviewresult r) {
 		/* reply to contacts is a message */
 		sendev = new immessage(m->getcontact(), imevent::outgoing, "");
 		break;
+	    default:
+		break;
 	}
 
     } else if(ev.gettype() == imevent::file) {
@@ -1079,15 +1084,17 @@ bool centerim::sendevent(const imevent &ev, icqface::eventviewresult r) {
 
     }
 
-    if(proceed = sendev) {
+    if((proceed = sendev)) {
 	switch(r) {
 	    case icqface::forward:
-		if(proceed = face.multicontacts())
+		if((proceed = face.multicontacts()))
 		    proceed = !face.muins.empty();
 		break;
 	    case icqface::reply:
 	    case icqface::ok:
 		face.muins.push_back(ev.getcontact());
+		break;
+	    default:
 		break;
 	}
 
@@ -1095,8 +1102,8 @@ bool centerim::sendevent(const imevent &ev, icqface::eventviewresult r) {
 	    if(r == icqface::forward)
 		sendev->setcontact(*(face.muins.begin()));
 
-	    if(proceed = face.eventedit(*sendev))
-	    if(proceed = !sendev->empty()) {
+	    if((proceed = face.eventedit(*sendev)))
+	    if((proceed = !sendev->empty())) {
 		for(i = face.muins.begin(); i != face.muins.end(); ++i) {
 		    sendev->setcontact(*i);
 		    em.store(*sendev);
@@ -1178,8 +1185,8 @@ icqface::eventviewresult centerim::readevent(const imevent &ev, bool &enough, bo
 		case imevent::file:
 		    tmp = face.inputdir(_("directory to save the file(s) to: "), getenv("HOME"));
 
-		    if(enough = (!tmp.empty() && !access(tmp.c_str(), X_OK))) {
-			if(enough = !access(tmp.c_str(), W_OK)) {
+		    if((enough = (!tmp.empty() && !access(tmp.c_str(), X_OK)))) {
+			if((enough = !access(tmp.c_str(), W_OK))) {
 			    const imfile *f = static_cast<const imfile *>(&ev);
 			    gethook(ev.getcontact().pname).replytransfer(*f, true, tmp);
 			} else {
@@ -1190,6 +1197,8 @@ icqface::eventviewresult centerim::readevent(const imevent &ev, bool &enough, bo
 			face.status(_("The specified directory does not exist"));
 
 		    }
+		    break;
+		default:
 		    break;
 	    }
 
@@ -1205,6 +1214,8 @@ icqface::eventviewresult centerim::readevent(const imevent &ev, bool &enough, bo
 		case imevent::file:
 		    gethook(ev.getcontact().pname).replytransfer(*static_cast<const imfile *>(&ev), false);
 		    break;
+		default:
+		    break;
 	    }
 
 	    enough = true;
@@ -1214,9 +1225,12 @@ icqface::eventviewresult centerim::readevent(const imevent &ev, bool &enough, bo
 	    cicq.userinfo(cont);
 	    break;
 
-	case icqface::add:
+	case icqface::add: {
 	    icqcontact *c = cicq.addcontact(cont);
 	    if(c) c->setdispnick(nickname);
+	    break;
+	}
+	default:
 	    break;
     }
 
@@ -1309,6 +1323,8 @@ void centerim::history(const imcontact &cont) {
 			    im = *i;
 			}
 			break;
+		    default:
+			break;
 		}
 	    }
 	}
@@ -1346,7 +1362,7 @@ icqcontact *centerim::addcontact(const imcontact &ic, bool reqauth) {
     icqcontact *c;
     int groupid = 0;
 
-    if(c = clist.get(ic)) {
+    if((c = clist.get(ic))) {
 	if(c->inlist()) {
 	    face.log(_("+ user %s is already on the list"), ic.totext().c_str());
 	    return 0;
@@ -1785,9 +1801,9 @@ void centerim::massmove() {
 
     if(face.multicontacts(_("Select contacts to move")))
     if(!face.muins.empty())
-    if(gid = face.selectgroup(_("Mass move selected users to.."))) {
+    if((gid = face.selectgroup(_("Mass move selected users to..")))) {
 	for(im = face.muins.begin(); im != face.muins.end(); ++im) {
-	    if(c = clist.get(*im)) {
+	    if((c = clist.get(*im))) {
 		c->setgroupid(gid);
 	    }
 	}

@@ -22,6 +22,7 @@
 *
 */
 
+#include <stdint.h>
 #include <wchar.h>
 #include "cmenus.h"
 
@@ -90,13 +91,13 @@ void verticalmenu::additemf(int color, void *ref, const char *fmt, ...) {
 }
 
 void verticalmenu::additem(int color, int ref, const string &text) {
-    additem(color, (void *) ref, text);
+    additem(color, (void *) (intptr_t) ref, text);
 }
 
 void verticalmenu::additemf(int color, int ref, const char *fmt, ...) {
     string buf;
     VGETSTRING(buf, fmt);
-    additem(color, (void *) ref, buf);
+    additem(color, (void *) (intptr_t) ref, buf);
 }
 
 void verticalmenu::addline() {
@@ -110,7 +111,7 @@ void verticalmenu::addline(int color, const char *fmt, ...) {
 
     if(fmt) {
 	va_start(ap, fmt);
-	vsprintf(buf, fmt, ap);
+	vsnprintf(buf, sizeof(buf), fmt, ap);
 	va_end(ap);
 	i.text = buf;
 	i.kind = ITEM_SEP;
@@ -137,7 +138,7 @@ bool verticalmenu::shownelem(int n, int selected) {
 	if(item.kind == ITEM_LINE) {
 	    if(!selected) mvhline(y1+n-firstdisp, x1, HLINE, x2-x1);
 	} else if(!item.text.empty()) {
-	    mvprintw(y1+n-firstdisp, x1, "");
+	    wmove(stdscr, y1+n-firstdisp, x1);
 
 	    buf = item.text; //makebidi(item.text, x2-x1);
 
@@ -145,7 +146,7 @@ bool verticalmenu::shownelem(int n, int selected) {
 		if(i-x1 < buf.size()) {
 		    switch(c = buf[i-x1]) {
 			case 1:
-			    if(hlight = !hlight)
+			    if((hlight = !hlight))
 				attrset(selected && (item.kind == ITEM_NORM) ? 
 				    scolor : item.color);
 			    else attrset(ncolor);
@@ -307,7 +308,7 @@ int verticalmenu::open() {
 				firstdisp += y2 - y1;
 				intredraw();
 			    } else {
-				bool lastone;
+				bool lastone = false;
 				int savecur = curelem-1;
 			
 				while(curelem < items.size()) {
@@ -329,7 +330,7 @@ int verticalmenu::open() {
 	
 		case KEY_PPAGE:
 		    if((curelem -= y2-y1) < 0) {
-			if(finished = exitonedges) continue;
+			if((finished = exitonedges)) continue;
 			curelem = 0;
 		    }
 
@@ -340,7 +341,7 @@ int verticalmenu::open() {
 		case KEY_NPAGE:
 		    if(!items.empty()) {
 			if((curelem += y2-y1) > items.size()-1) {
-			    if(finished = exitonedges) continue;
+			    if((finished = exitonedges)) continue;
 			    curelem = items.size()-1;
 			}
 
@@ -520,7 +521,7 @@ void horizontalmenu::additemf(int color, const char *fmt, ...) {
     va_list ap;
     char buf[1024];
     va_start(ap, fmt);
-    vsprintf(buf, fmt, ap);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
     additem(color, buf);
 }
@@ -529,7 +530,7 @@ void horizontalmenu::additemf(const char *fmt, ...) {
     va_list ap;
     char buf[1024];
     va_start(ap, fmt);
-    vsprintf(buf, fmt, ap);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
     additem(0, buf);
 }

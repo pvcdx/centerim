@@ -50,7 +50,7 @@ void icqlist::load() {
 	    tok = getword(buf);
 
 	    if(!tok.empty())
-	    if(i = atoi(tok.c_str())) {
+	    if((i = atoi(tok.c_str()))) {
 		nick = unmime(getword(buf));
 
 		if(!nick.empty() && !buf.empty()) {

@@ -227,7 +227,7 @@ void imeventmanager::eventwrite(const imevent &ev, eventwritemode mode) {
     string fname, lockfname;
     icqcontact *c;
 
-    if(c = clist.get(ev.getcontact())) {
+    if((c = clist.get(ev.getcontact()))) {
 	switch(mode) {
 	    case history:
 		fname = c->getdirname() + "history";
@@ -255,7 +255,7 @@ void imeventmanager::eventwrite(const imevent &ev, eventwritemode mode) {
 imevent *imeventmanager::eventread(ifstream &f) const {
     imevent *rev, ev(f);
 
-    if(rev = ev.getevent()) {
+    if((rev = ev.getevent())) {
 	rev->read(f);
 
 	if(rev->gettype() == imevent::imeventtype_size) {

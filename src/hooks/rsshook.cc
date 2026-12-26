@@ -280,7 +280,7 @@ void rsshook::parsedocument(const httpresponse &resp, icqcontact *c) {
 	    if(bi.city.empty()) bi.city = "rdf";
 	}
 
-	for(k = 0; item = channel->getBranch(atom ? "entry" : "item", k); k++) {
+	for(k = 0; (item = channel->getBranch(atom ? "entry" : "item", k)); k++) {
 	    text = "";
 
 	    rhook.fetchRSSParam(text, item, enc, "title", "", _("Title: "));
@@ -311,7 +311,7 @@ void rsshook::parsedocument(const httpresponse &resp, icqcontact *c) {
 		while((k = ii->find("\r")) != -1) ii->erase(k, 1);
 
 		for (ei=events.rbegin(), cnt=is; cnt != 0 && ei < events.rend(); --cnt, ++ei ) {
-		    if (ev = dynamic_cast<immessage*>(*ei)) {
+		    if ((ev = dynamic_cast<immessage*>(*ei))) {
 			string evtext = ev->gettext();
 
 			while((k = evtext.find("\r")) != -1) evtext.erase(k, 1);

@@ -410,8 +410,8 @@ void icqcontact::remove() {
 
     gethook(cdesc.pname).removeuser(cdesc);
 
-    if(d = opendir(dname.c_str())) {
-	while(e = readdir(d)) {
+    if((d = opendir(dname.c_str()))) {
+	while((e = readdir(d))) {
 	    fname = dname + "/" + e->d_name;
 	    if(!stat(fname.c_str(), &st) && !S_ISDIR(st.st_mode))
 		unlink(fname.c_str());
@@ -424,7 +424,7 @@ void icqcontact::remove() {
 void icqcontact::excludefromlist() {
     FILE *f;
     string fname = getdirname() + "excluded";
-    if(f = fopen(fname.c_str(), "w")) fclose(f);
+    if((f = fopen(fname.c_str(), "w"))) fclose(f);
     finlist = false;
 }
 

@@ -364,7 +364,7 @@ bool abstracthook::regattempt(unsigned int &auin, const string &apassword, const
     return false;
 }
 
-void abstracthook::log(logevent ev, ...) {
+void abstracthook::log(int ev, ...) {
     va_list ap;
     char buf[NOTIFBUF];
     static map<logevent, string> lst;
@@ -381,7 +381,7 @@ void abstracthook::log(logevent ev, ...) {
     }
 
     va_start(ap, ev);
-    vsnprintf(buf, NOTIFBUF, lst[ev].c_str(), ap);
+    vsnprintf(buf, NOTIFBUF, lst[(logevent) ev].c_str(), ap);
     va_end(ap);
 
     face.log((string) "+ [" + conf->getprotocolname(proto)  + "] " + buf);
@@ -914,6 +914,8 @@ abstracthook &gethook(protocolname pname) {
 #ifdef BUILD_SIGNAL
 	case signalim: return sghook;
 #endif
+	default:
+	    break;
     }
 
     return abshook;

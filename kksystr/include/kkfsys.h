@@ -45,6 +45,11 @@ string pathfind(const string &name, const string &path, int amode = F_OK);
 bool mksubdirs(string dir);
 bool samefile(const string &fname1, const string &fname2);
 
+// Writes everything, restarting after short writes and signals.
+bool writeall(int fd, const void *data, size_t len);
+// Reads a regular file; false if it is something else or can't be read whole.
+bool readfile(const string &fname, string &data);
+
 __KTOOL_BEGIN_C
 
 unsigned long kfilesize(char *fname);

@@ -66,7 +66,7 @@ void textbrowser::draw(int line) {
     attrset(ncolor);
 
     for(i = line; (i-line < y2-y1) && (i < lines.size()); i++) {
-	mvprintw(y1+i-line, x1, "");
+	wmove(stdscr, y1+i-line, x1);
 	buf = makebidi(lines[i], x2-x1);
 	printstring(buf);
 	for(k = buf.size(); k < x2-x1; k++) printw(" ");
@@ -88,7 +88,7 @@ void textbrowser::setbuf(const string &p) {
 
 int textbrowser::open() {
     bool go;
-    int res, ch;
+    int res = 0, ch;
 
     finished = aborted = false;
     

@@ -25,7 +25,7 @@
 
 
 #ifdef DEBUG
-	void jdebug(char *zone, const char *msgfmt, ...);
+	void jdebug(char *zone, const char *msgfmt, ...) __attribute__((format(printf, 2, 3)));
 #else
 	#define jdebug if(0) warn
 #endif

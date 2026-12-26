@@ -28,7 +28,10 @@
 #define __KTOOL_BEGIN_NAMESPACE         namespace ktool {
 #define __KTOOL_END_NAMESPACE           }
 
+#ifdef __cplusplus
+#include <string>
 using namespace std;
+#endif
 
 #else
 

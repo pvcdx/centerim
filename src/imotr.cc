@@ -56,7 +56,7 @@ static int is_logged_in_cb(void *opdata, const char *accountname, const char *pr
     string recipientname = recipient;
     recipientname = recipientname.substr(0, recipientname.find_last_of('/'));                      // removing "/<instandmessager>"
 
-    if (c = clist.get(imcontact(recipientname, jabber)))
+    if ((c = clist.get(imcontact(recipientname, jabber))))
     {
         if (c->getstatus() == offline)
         {
@@ -91,7 +91,7 @@ static void inject_message_cb(void *opdata, const char *accountname, const char 
     face.log("[OTR-DEBUG] inject_message_cp(" + string(accountname) + ", " + string(protocol) + ", " + recipientname + ", " + string(message) + ")");
 #endif
 
-    if (c = clist.get(imcontact(recipientname, jabber)))
+    if ((c = clist.get(imcontact(recipientname, jabber))))
     {
         jhook.send(immessage(c->getdesc(), imevent::outgoing, string(message)));
     } else
@@ -489,9 +489,9 @@ void imotr::dialog()
         {
             snprintf(hash, sizeof(hash), "%s", _("Error calculating Fingerprint"));
         }
-        n = t.addnode(node, 0, 0,   (_(" Account: ") + accountname + " ").c_str());
-        t.addleaff(n, 0, 0, (_(" Protocol:    ") + protocol    + " ").c_str());
-        t.addleaff(n, 0, 0, (_(" Fingerprint: ") + string(hash) + " ").c_str());
+        n = t.addnodef(node, 0, 0, "%s", (_(" Account: ") + accountname + " ").c_str());
+        t.addleaff(n, 0, 0, "%s", (_(" Protocol:    ") + protocol    + " ").c_str());
+        t.addleaff(n, 0, 0, "%s", (_(" Fingerprint: ") + string(hash) + " ").c_str());
         t.addleaff(n, 0, citem++, _(" Forget key "));
         action.push_back(pair<int, void*>(0x100, privkey));
 //        t.addleaff(n, 0, citem++, " Generate new key ");
@@ -505,9 +505,9 @@ void imotr::dialog()
         string username    = context->username;
         string accountname = context->accountname;
         string protocol    = context->protocol;
-        n = t.addnode(node, 0, 0, (_(" User: ") + username + " ").c_str());
-        t.addleaff(n, 0, 0,       (_(" Protocol: ")   + protocol    + " ").c_str());
-        t.addleaff(n, 0, 0,       (_(" Account:  ")   + accountname + " ").c_str());
+        n = t.addnodef(node, 0, 0, "%s", (_(" User: ") + username + " ").c_str());
+        t.addleaff(n, 0, 0,       "%s", (_(" Protocol: ")   + protocol    + " ").c_str());
+        t.addleaff(n, 0, 0,       "%s", (_(" Account:  ")   + accountname + " ").c_str());
 
         for (Fingerprint *fingerprint = context->fingerprint_root.next; fingerprint != NULL; fingerprint = fingerprint->next)
         {
@@ -515,8 +515,8 @@ void imotr::dialog()
             string verified = (fingerprint->trust && (string(fingerprint->trust) == "yes")) ? _("Yes") : _("No");
            
             otrl_privkey_hash_to_human(hash, fingerprint->fingerprint);
-            newnode = t.addnode(n, 0, 0, (_(" Fingerprint: ") + string(hash) + " ").c_str());
-            t.addleaff(newnode, 0, citem++, (_(" Verified: ") + verified).c_str());
+            newnode = t.addnodef(n, 0, 0, "%s", (_(" Fingerprint: ") + string(hash) + " ").c_str());
+            t.addleaff(newnode, 0, citem++, "%s", (_(" Verified: ") + verified).c_str());
             action.push_back(pair<int, void*>(0x200, fingerprint));
             t.addleaff(newnode, 0, citem++, _(" Forget key "));
             action.push_back(pair<int, void*>(0x201, fingerprint));
@@ -524,7 +524,7 @@ void imotr::dialog()
         if (context->active_fingerprint)
         {
             otrl_privkey_hash_to_human(hash, context->active_fingerprint->fingerprint);
-            t.addleaff(n, 0, 0, (_(" Active fingerprint: ") + string(hash) + " ").c_str());
+            t.addleaff(n, 0, 0, "%s", (_(" Active fingerprint: ") + string(hash) + " ").c_str());
         }
 
     }

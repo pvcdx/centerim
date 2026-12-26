@@ -175,7 +175,7 @@ xmlnode jid_xres(jid id)
     x = _xmlnode_new(id->p, cur, NTYPE_TAG);
 
     cur = qmark;
-    while(cur != '\0')
+    while(*cur != '\0')
     {
 	eq = strstr(cur, "=");
 	if(eq == NULL) break;

@@ -7,7 +7,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: centerim 4.24.0\n"
+"Project-Id-Version: centerim 4.24.1\n"
 "Report-Msgid-Bugs-To: CenterIM developers List http://centerim.org/mailman/"
 "listinfo/centerim-devel/projects/centerim\n"
 "POT-Creation-Date: 2026-12-26 00:34+0100\n"

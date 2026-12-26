@@ -340,7 +340,7 @@ void irchook::sendnewuser(const imcontact &ic) {
 	    if(find(ch.begin(), ch.end(), ic.nickname) == ch.end()) {
 		ch.push_back(ic.nickname);
 		ch.back().joined = true;
-		if(c = clist.get(ic)) {
+		if((c = clist.get(ic))) {
 		    ch.back().passwd = c->getbasicinfo().zip;
 		}
 		setautochannels(ch);
@@ -637,14 +637,11 @@ void irchook::rawcommand(const string &cmd) {
     if(online()) {
 	firetalk_getsockets(firetalk_find_protocol("IRC"), &r, &w, &e);
 
-	if(*r) {
-	    write(*r, cmd.c_str(), cmd.size());
-	    write(*r, "\n", 1);
-	}
+	if(r && *r) writeall(*r, (cmd + "\n").data(), cmd.size()+1);
 
-	delete r;
-	delete w;
-	delete e;
+	free(r);
+	free(w);
+	free(e);
     }
 }
 
@@ -1234,7 +1231,7 @@ void irchook::errorhandler(void *connection, void *cli, ...) {
 	    // Cannot fetch user's info
 	    if(subject)
 	    if(strlen(subject))
-	    if(c = clist.get(imcontact(subject, irc)))
+	    if((c = clist.get(imcontact(subject, irc))))
 		c->setstatus(offline);
 	    break;
     }
@@ -1252,7 +1249,7 @@ void irchook::nickchanged(void *connection, void *cli, ...) {
 
     if(oldnick && newnick)
     if(strcmp(oldnick, newnick)) {
-	if(c = clist.get(imcontact(oldnick, irc))) {
+	if((c = clist.get(imcontact(oldnick, irc)))) {
 	    if(!clist.get(imcontact(newnick, irc))) {
 		if(!c->inlist()) {
 		    if(c->getdispnick() == oldnick) c->setdispnick(newnick);
@@ -1320,7 +1317,7 @@ const char * const command, const char * const args) {
 	map<string, time_t>::iterator i = irhook.pingtime.find(up(nick));
 
 	if(i != irhook.pingtime.end()) {
-	    snprintf(buf, NOTIFBUF, _("PING reply from the user: %d second(s)"), time(0)-i->second);
+	    snprintf(buf, NOTIFBUF, _("PING reply from the user: %d second(s)"), (int) (time(0)-i->second));
 	    em.store(imnotification(imcontact(nick, irc), buf));
 	}
 

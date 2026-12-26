@@ -188,6 +188,8 @@ void icqconf::setourid(const imaccount &im) {
 		if(i->password.size() > 8)
 		    i->password = i->password.substr(0, 8);
 		break;
+	    default:
+		break;
 	}
     }
 }
@@ -727,17 +729,20 @@ void icqconf::save() {
 	    f << "smtp\t" << getsmtphost() << ":" << getsmtpport() << endl;
 	    f << "browser\t" << getbrowser() << endl;
 
-	    if(!gethttpproxyhost().empty())
+	    if(!gethttpproxyhost().empty()) {
 		if (!gethttpproxyuser().empty())
 		    f << "http_proxy\t" << gethttpproxyuser() << ":" << gethttpproxypasswd() << "@" << gethttpproxyhost() << ":" << gethttpproxyport() << endl;
 		else
 		    f << "http_proxy\t" << gethttpproxyhost() << ":" << gethttpproxyport() << endl;
+	    }
 
 	    f << "ptp\t" << ptpmin << "-" << ptpmax << endl;
 
 	    switch(getgroupmode()) {
 		case group1: f << "group1" << endl; break;
 		case group2: f << "group2" << endl; break;
+		default:
+		    break;
 	    }
 
 	    switch(getcolormode()) {
@@ -754,6 +759,8 @@ void icqconf::save() {
 		case sort_by_status_and_name: f << "sort_by_status_and_name" << endl; break;
 		case sort_by_activity: f << "sort_by_activity" << endl; break;
 		case sort_by_name: f << "sort_by_name" << endl; break;
+		default:
+		    break;
 	    }
             
 	    if(getmakelog()) f << "log" << endl;
@@ -856,6 +863,8 @@ void icqconf::loadcolors() {
 	    schemer.push(cp_clist_not_in_list, "clist_not_in_list   white/transparent   bold");
 	    schemer.push(cp_clist_unread, "clist_unread black/blue	bold");
 	    break;
+	default:
+	    break;
     }
 
     if(access(tname.c_str(), F_OK)) {
@@ -926,6 +935,8 @@ void icqconf::loadsounds() {
 		    fo << "*\turl\t!spk2" << endl;
 		    fo << "*\tsms\t!spk3" << endl;
 		    fo << "*\temail\t!spk5" << endl;
+		    break;
+		default:
 		    break;
 	    }
 
@@ -1034,7 +1045,7 @@ void icqconf::loadactions() {
 
 	    if(name == "openurl" || name == "detectmusic") {
 		if(!buf.empty())
-		if(cont = buf.substr(buf.size()-1, 1) == "\\")
+		if((cont = buf.substr(buf.size()-1, 1) == "\\"))
 		    buf.erase(buf.size()-1, 1);
 
 		actions[name] += buf;
@@ -1258,6 +1269,8 @@ bool icqconf::getchatmode(protocolname pname) {
 	case infocard:
 	case rss:
 	    return false;
+	default:
+	    break;
     }
 
     return chatmode[pname];

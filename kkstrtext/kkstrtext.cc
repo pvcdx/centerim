@@ -63,7 +63,7 @@ char *trim(char *str, char *chr) {
 
 char *time2str(const time_t *t, char *mask, char *sout) {
     struct tm *s;
-    char ch, b[10], b1[20];
+    char ch, b1[20];
     int len, i, j;
     
     sout[0] = 0;
@@ -75,20 +75,20 @@ char *time2str(const time_t *t, char *mask, char *sout) {
 	if(strchr("DMYhms", ch = mask[i])) {
 	    j = i; len = 1;
 	    while(mask[++j] == ch) len++;
-	    sprintf(b, "%%0%dd", len);
 	    i += len-1;
+	    if(len > 9) len = 9;
       
 	    switch(ch) {
-		case 'D': sprintf(b1, b, s->tm_mday); break;
-		case 'M': sprintf(b1, b, s->tm_mon+1); break;
+		case 'D': snprintf(b1, sizeof(b1), "%0*d", len, s->tm_mday); break;
+		case 'M': snprintf(b1, sizeof(b1), "%0*d", len, s->tm_mon+1); break;
 		case 'Y':
 		    j = s->tm_year + 1900;
-		    sprintf(b1, b, j);
+		    snprintf(b1, sizeof(b1), "%0*d", len, j);
 		    if(len <= 3) strcut(b1, 0, 2);
 		    break;
-		case 'h': sprintf(b1, b, s->tm_hour); break;
-		case 'm': sprintf(b1, b, s->tm_min); break;
-		case 's': sprintf(b1, b, s->tm_sec); break;
+		case 'h': snprintf(b1, sizeof(b1), "%0*d", len, s->tm_hour); break;
+		case 'm': snprintf(b1, sizeof(b1), "%0*d", len, s->tm_min); break;
+		case 's': snprintf(b1, sizeof(b1), "%0*d", len, s->tm_sec); break;
 	    }
 	    strcat(sout, b1);
 	} else {
@@ -224,7 +224,7 @@ vector<int> getquotelayout(const string &haystack, const string &qs, const strin
     vector<int> r;
     string needle, escs;
     int pos, prevpos, curpos;
-    char cchar, qchar, prevchar;
+    char cchar, qchar, prevchar = 0;
 
     qchar = 0;
     curpos = prevpos = 0;
@@ -309,7 +309,7 @@ const char *strqpbrk(const char *s, int offset, const char *accept, const char *
     strcpy(cset, accept);
     strcat(cset, q);
 
-    while(p = strpbrk(p, cset)) {
+    while((p = strpbrk(p, cset))) {
 	if(strchr(q, *p)) {
 	    if(strcmp(esc, q))
 		CHECKESC(p, s, esc);
@@ -336,8 +336,9 @@ const char *strqcasestr(const char *s, const char *str, const char *q, const cha
 
     for(i = 0; i < strlen(s); i++) {
 	if(strchr(q, s[i])) {
-	    if(strcmp(esc, q))
-		CHECKESC(s+i, s, esc);
+	    // an escaped quote is just a character
+	    if(strcmp(esc, q) && i > 1 && strchr(esc, s[i-1]) && !strchr(esc, s[i-2]))
+		continue;
 	    quote = !quote;
 	}
 
@@ -353,11 +354,11 @@ const char *strqstr(const char *s, const char *str, const char *q, const char *e
     const char *ret = 0, *p, *ss, *r;
     p = ss = s;
 
-    while(p = strstr(ss, str)) {
+    while((p = strstr(ss, str))) {
 	quote = 0;
 	r = s;
 
-	while(r = strpbrk(r, q)) {
+	while((r = strpbrk(r, q))) {
 	    if(r > p) break;
 	    if(strcmp(esc, q))
 		CHECKESC(r, s, esc);
@@ -395,7 +396,7 @@ char *strcinsert(char *buf, int pos, char ins) {
 int strchcount(char *s, char *accept) {
     char *p = s-1;
     int ret = 0;
-    while(p = strpbrk(p+1, accept)) ret++;
+    while((p = strpbrk(p+1, accept))) ret++;
     return ret;
 }
 
@@ -842,7 +843,7 @@ bool getstring(istream &f, string &sbuf) {
     static char buf[2048];
     bool r;
 
-    if(r = !f.eof()) {
+    if((r = !f.eof())) {
 	sbuf = "";
 
 	do {

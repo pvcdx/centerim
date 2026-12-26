@@ -35,8 +35,8 @@ void fileselector::generatemenu() {
     if(dcurrent.substr(dcurrent.size()-1) != "/")
 	dcurrent += "/";
 
-    if(d = opendir(dcurrent.c_str())) {
-	while(de = readdir(d)) {
+    if((d = opendir(dcurrent.c_str()))) {
+	while((de = readdir(d))) {
 	    fname = dcurrent + de->d_name;
 
 	    if(options & FSEL_DIRSELECT)
@@ -98,7 +98,8 @@ void fileselector::exec() {
     }
 
     if(chdir(dcurrent.c_str())) {
-	chdir((dcurrent = "/").c_str());
+	dcurrent = "/";
+	if(chdir("/")) return;
     }
 
     if(spoint.substr(spoint.size()-1) != "/")
@@ -110,7 +111,7 @@ void fileselector::exec() {
 	fin = !(n = m.open()) || finish;
 
 	if(!fin) {
-	    if(i = (item *) m.getref(n-1)) {
+	    if((i = (item *) m.getref(n-1))) {
 		setdcurrent = "";
 		if(!chdir(i->fname.c_str())) {
 		    di = dhistitem();
@@ -128,7 +129,8 @@ void fileselector::exec() {
 			if(!dhist.empty()) {
 			    di = *(dhist.end()-1);
 			    dhist.erase(dhist.end()-1);
-			    chdir((dcurrent = di.dirname).c_str());
+			    dcurrent = di.dirname;
+			    if(chdir(dcurrent.c_str())) dcurrent = getcwd(buf, 511) ? buf : "/";
 			    m.setpos(di.pos, di.fpos);
 			} else {
 			    setdcurrent = justfname(di.dirname.substr(0,
@@ -140,7 +142,7 @@ void fileselector::exec() {
 			dhist.push_back(di);
 		    }
 		} else {
-		    if(fin = (!S_ISDIR(i->mode) || (options & FSEL_DIRSELECT))) {
+		    if((fin = (!S_ISDIR(i->mode) || (options & FSEL_DIRSELECT)))) {
 			bool multibutempty = (options & FSEL_MULTI) && selected.empty();
 
 			if(!(options & FSEL_MULTI) || multibutempty) {

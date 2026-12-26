@@ -75,7 +75,7 @@ const string fname, int fsize, int dir, struct tm *timestamp) {
 	fprintf(f, "\f\n");
 	fprintf(f, "%s\nFILE\n", dir == HIST_MSG_OUT ? "OUT" : "IN");
 	fprintf(f, "%lu\n%lu\n", mktime(timestamp), time(0));
-	fprintf(f, "%lu\n%s\n%lu\n", seq, fname.c_str(), fsize);
+	fprintf(f, "%lu\n%s\n%d\n", seq, fname.c_str(), fsize);
 	fclose(f);
     }
 }
@@ -88,7 +88,7 @@ bool icqhistory::opencontact(const imcontact cinfo, time_t lastread) {
     bool ret = true;
     FILE *f;
 
-    if(f = open(cinfo, "r")) {
+    if((f = open(cinfo, "r"))) {
 	opens.push_back(storedopen(f));
     } else {
 	ret = false;
@@ -307,7 +307,7 @@ void icqhistory::fillmenu(const imcontact cinfo, verticalmenu *m) {
 	}
 
 	for(ii = --hitems.end(); ; ii--) {
-	    m->additemf(ii->color, (void *) ii->lastread, "%s", ii->text.c_str());
+	    m->additemf(ii->color, (void *) (intptr_t) ii->lastread, "%s", ii->text.c_str());
 	    if(ii == hitems.begin()) break;
 	}
 

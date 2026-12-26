@@ -28,8 +28,8 @@ class textwindow: public abstractuicontrol {
 	void write(int x, int y, int c, const string &text);
 	void write(int x, int y, const string &text);
 
-	void writef(int x, int y, int c, const char *fmt, ...);
-	void writef(int x, int y, const char *fmt, ...);
+	void writef(int x, int y, int c, const char *fmt, ...) __attribute__((format(printf, 5, 6)));
+	void writef(int x, int y, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
 
 	void separatey(int y);
 	void separatex(int x);
@@ -37,7 +37,7 @@ class textwindow: public abstractuicontrol {
 	void setoptions(int aoptions);
 	void setcolor(int awc);
 	void setcoords(int x1, int y1, int x2, int y2);
-	void set_titlef(int color, const char *fmt, ...);
+	void set_titlef(int color, const char *fmt, ...) __attribute__((format(printf, 3, 4)));
 	void set_title(int color, const string &atitle);
 
 	void gotoxy(int x, int y);

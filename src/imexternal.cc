@@ -85,7 +85,7 @@ int imexternal::exec(imevent *ev, bool &eaccept, int option) {
 bool imexternal::execmanual(const imcontact &ic, int id, string &outbuf) {
     bool r;
 
-    if(r = (id < actions.size() && id >= 0)) {
+    if((r = (id < actions.size() && id >= 0))) {
 	vector<action>::iterator ia = actions.begin()+id;
 	r = ia->exec(ic, outbuf);
     }
@@ -118,8 +118,8 @@ bool imexternal::action::exec(const imcontact &ic, string &outbuf) {
     char buf[512];
     abstracthook &hook = gethook(ic.pname);
 
-    if(r = enabled)
-    if(r = (options & aomanual)) {
+    if((r = enabled))
+    if((r = (options & aomanual))) {
 	currentev = new immessage(ic, imevent::incoming, "");
 
 	writescript();
@@ -268,7 +268,7 @@ int imexternal::action::execscript() {
 	pid = fork();
 
 	if(!pid) {
-	    if(c = clist.get(currentev->getcontact())) {
+	    if((c = clist.get(currentev->getcontact()))) {
 		setenv("EVENT_TYPE", geteventname(currentev->gettype()).c_str(), 1);
 		setenv("EVENT_NETWORK", conf->getprotocolname(c->getdesc().pname).c_str(), 1);
 
@@ -290,7 +290,7 @@ int imexternal::action::execscript() {
 		rename(sname.c_str(), nsname.c_str());
 		sname = nsname;
 
-		if(r = open("/dev/null", 0))
+		if((r = open("/dev/null", 0)))
 		    inpipe[1] = outpipe[0] = r;
 	    }
 
@@ -310,9 +310,11 @@ int imexternal::action::execscript() {
 
 	    if(options & aostdin) {
 		text = currentev->gettext();
-		write(outpipe[1], text.c_str(), text.size());
-		close(outpipe[1]);
+		writeall(outpipe[1], text.data(), text.size());
 	    }
+
+	    // the script sees the end of its input now
+	    close(outpipe[1]);
 
 	    r = 0;
 	    text = "";
@@ -338,7 +340,6 @@ int imexternal::action::execscript() {
 	    }
 
 	    close(inpipe[0]);
-	    close(outpipe[1]);
 	    output = text;
 	}
     }
@@ -348,7 +349,7 @@ int imexternal::action::execscript() {
 }
 
 bool imexternal::action::load(ifstream &f) {
-    int pos, npos, i;
+    int pos = 0, npos, i;
     string buf, sect, param, aname;
     bool action, wasexec = false;
 
@@ -480,6 +481,8 @@ string imexternal::action::geteventname(imevent::imeventtype et) {
 	    return "contacts";
 	case imevent::file:
 	    return "file";
+	default:
+	    break;
     }
 
     return "";

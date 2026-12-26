@@ -96,7 +96,7 @@ class irchook: public abstracthook {
 	    const char * const args);
 
 	void rawcommand(const string &cmd);
-	void channelfatal(string room, const char *fmt, ...);
+	void channelfatal(string room, const char *fmt, ...) __attribute__((format(printf, 3, 4)));
 
 	vector<channelInfo> getautochannels() const;
 	void setautochannels(vector<channelInfo> &achannels);

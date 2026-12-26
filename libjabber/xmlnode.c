@@ -325,7 +325,7 @@ xmlnode xmlnode_get_tag(xmlnode parent, const char* name)
     char *str, *slash, *qmark, *equals;
     xmlnode step, ret;
 
-    if(parent == NULL || parent->firstchild == NULL || name == NULL || name == '\0') return NULL;
+    if(parent == NULL || parent->firstchild == NULL || name == NULL || *name == '\0') return NULL;
 
     if(strstr(name, "/") == NULL && strstr(name,"?") == NULL)
         return _xmlnode_search(parent->firstchild, name, NTYPE_TAG);
@@ -547,14 +547,14 @@ int xmlnode_get_datasz(xmlnode node)
 {
     if (node != NULL)
         return node->data_sz;
-    return (int)NULL;
+    return 0;
 }
 
 int xmlnode_get_type(xmlnode node)
 {
     if (node != NULL)
         return node->type;
-    return (int)NULL;
+    return 0;
 }
 
 int xmlnode_has_children(xmlnode node)

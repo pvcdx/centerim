@@ -76,6 +76,8 @@ const char *strsortmode(icqconf::sortmode smode) {
 	case icqconf::sort_by_status_and_name: return _("Status and Name");
 	case icqconf::sort_by_activity: return _("Activity");
 	case icqconf::sort_by_name: return _("Name");
+	default:
+	    break;
     }
 
     return "";
@@ -238,6 +240,8 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
 	    db.setbar(new horizontalbar(conf->getcolor(cp_dialog_text), conf->getcolor(cp_dialog_selected),
 		_("cLear"), _("Change"), _("lInk"), (char*)0));
 	    break;
+	default:
+	    break;
     }
 
     struct {
@@ -289,6 +293,8 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
 			s.service = *iservice;
 			s.flexparams = gethook(s.pname).getsearchparameters(s.service);
 		    }
+		    break;
+		default:
 		    break;
 	    }
 
@@ -390,7 +396,7 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
 	if(subj == fsrss) {
 	    i = tree.addnode(_(" Feed Parameters "));
 	    tree.addleaff(i, 0, 33, _(" XML export URL : %s "), s.url.c_str());
-	    tree.addleaff(i, 0, 34, _(" Check frequency (minutes) : %lu "), s.checkfrequency);
+	    tree.addleaff(i, 0, 34, _(" Check frequency (minutes) : %lu "), (unsigned long) s.checkfrequency);
 	}
 
 	if((subj == fsuser) && s.pname == irc && s.nick.empty()) {
@@ -471,7 +477,7 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
 	    case 1:
 		tname = inputstr(_("New profile name: "));
 
-		if(proceed = !tname.empty())
+		if((proceed = !tname.empty()))
 		if(ts.load(tname))
 		    proceed = ask(_("The profile with this name already exists. Do you want to overwrite it?"),
 			ASK_YES | ASK_NO, ASK_NO) == ASK_YES;
@@ -492,7 +498,7 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
 			if(++ipname == penabled.end())
 			    ipname = penabled.begin();
 
-			if(protchanged = s.pname != *ipname) {
+			if((protchanged = s.pname != *ipname)) {
 			    s.service = "";
 			    s.flexparams.clear();
 			}
@@ -557,7 +563,7 @@ bool icqface::finddialog(imsearchparams &s, findsubject subj) {
     return ret;
 }
 
-#define CHECKGENERAL if(!i) i = tree->addnode(_(" General "));
+#define CHECKGENERAL do { if(!i) i = tree->addnode(_(" General ")); } while(0)
 
 void icqface::gendetails(treeview *tree, icqcontact *c) {
     int saveitem, savefirst, i;
@@ -623,8 +629,8 @@ void icqface::gendetails(treeview *tree, icqcontact *c) {
 	    string(ri.password.size(), '*').c_str());
     }
 
-    if(passinfo.pname != rss)
-    if(passinfo.pname == icq && c->getdesc() == contactroot || !ourdetails ||
+    if(passinfo.pname != rss) {
+    if((passinfo.pname == icq && c->getdesc() == contactroot) || !ourdetails ||
     (ourdetails && capab.count(hookcapab::flexiblereg) && ri.params.empty())) {
 	CHECKGENERAL;
 
@@ -692,6 +698,8 @@ void icqface::gendetails(treeview *tree, icqcontact *c) {
 	tree->addleaff(i, 0, 17, _(" City : %s "), bi.city.c_str());
 	tree->addleaff(i, 0, 14, _(" Gender : %s "), strgender(mi.gender));
     }
+    }
+
     if(passinfo.pname == jabber)
     {
 	i = tree->addnode(_(" Miscellaneous "));
@@ -701,7 +709,7 @@ void icqface::gendetails(treeview *tree, icqcontact *c) {
     if(passinfo.pname == rss) {
 	i = tree->addnode(_(" Feed Parameters "));
 	tree->addleaff(i, 0, 48, _(" XML export URL : %s "), wi.homepage.c_str());
-	tree->addleaff(i, 0, 49, _(" Check frequency (minutes) : %lu "), mi.checkfreq);
+	tree->addleaff(i, 0, 49, _(" Check frequency (minutes) : %lu "), (unsigned long) mi.checkfreq);
     }
 
     if(capab.count(hookcapab::changeabout))
@@ -783,6 +791,8 @@ bool icqface::updatedetails(icqcontact *c, protocolname upname) {
 			case livejournal:
 			case rss:
 			    c->setdispnick(c->getnick());
+			    break;
+			default:
 			    break;
 		    }
 		    break;
@@ -1445,12 +1455,12 @@ bool icqface::updateconf(icqconf::regsound &s, icqconf::regcolor &c) {
 		    case 31:
 		        tmp = inputstr(_("HTTP browser to use: "), browser);
 			if(!tmp.empty()) browser = tmp;
-		        break;
+			break;
 		    case 32:    
 		        conf->setleftpanelwidth(atol(inputstr(_("Left panel width: "), 
 		            strint(conf->getleftpanelwidth())).c_str()));
 		        needredraw = true;
-		        break;
+			break;
 		    case 33:
 		        conf->setlogpanelheight(atol(inputstr(_("Log panel height: "), 
 		            strint(conf->getlogpanelheight())).c_str()));
@@ -1460,11 +1470,11 @@ bool icqface::updateconf(icqconf::regsound &s, icqconf::regcolor &c) {
 		        conf->setchatpanelheight(atol(inputstr(_("Chat panel height: "), 
 		            strint(conf->getchatpanelheight())).c_str()));
 		        needredraw = true;
-		        break;
+			break;
 		    case 35:
 		        conf->setDefaultAuthMessage(inputstr(_("Default authorization request message: "),
 		            conf->getDefaultAuthMessage()));
-		        break;
+			break;
  
  		    case 48:
 		        timestampstothesecond = !timestampstothesecond; break;
@@ -1661,7 +1671,7 @@ void icqface::detailsidle(dialogbox &db) {
     icqcontact *c;
 
     if(!face.detailsfetched)
-    if(c = clist.get(contactroot))
+    if((c = clist.get(contactroot)))
 	if(c->updated()) {
 		face.gendetails(db.gettree());
 		db.gettree()->redraw();
@@ -2215,7 +2225,7 @@ bool icqface::selectpgpkey(string &keyid, bool secretonly) {
 	conf->getcolor(cp_dialog_selected)));
 
     db.setbar(new horizontalbar(conf->getcolor(cp_dialog_text),
-	conf->getcolor(cp_dialog_selected), _("Select"), 0));
+	conf->getcolor(cp_dialog_selected), _("Select"), (char *) 0));
 
     db.addautokeys();
 

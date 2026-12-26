@@ -31,7 +31,7 @@ done(false), item(0), previtem(-1), scolor(sc), ncolor(nc) {
 
     setcoords(x, y);
     va_start(ap, sc);
-    while(p = va_arg(ap, char *)) items.push_back((string) p);
+    while((p = va_arg(ap, char *))) items.push_back((string) p);
     va_end(ap);
 }
 
@@ -41,7 +41,7 @@ done(false), item(0), previtem(-1), scolor(sc), ncolor(nc) {
     va_list ap;
 
     va_start(ap, sc);
-    while(p = va_arg(ap, char *)) items.push_back((string) p);
+    while((p = va_arg(ap, char *))) items.push_back((string) p);
     va_end(ap);
 }
 

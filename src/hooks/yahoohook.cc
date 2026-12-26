@@ -365,6 +365,8 @@ bool yahoohook::send(const imevent &ev) {
 			case imauthorization::Rejected:
 				yahoo_confirm_buddy(cid, ev.getcontact().nickname.c_str(), 1, 0);
 				break;
+			default:
+			    break;
 		}
 		
 		return true;
@@ -637,6 +639,8 @@ void yahoohook::lookup(const imsearchparams &params, verticalmenu &dest) {
     switch(params.gender) {
 	case genderMale: gender = YAHOO_GENDER_MALE; break;
 	case genderFemale: gender = YAHOO_GENDER_FEMALE; break;
+	default:
+	    break;
     }
 
     searchonlineonly = params.onlineonly;
@@ -655,7 +659,7 @@ void yahoohook::lookup(const imsearchparams &params, verticalmenu &dest) {
 	i = confmembers[room].begin();
 
 	while(i != confmembers[room].end()) {
-	    if(c = clist.get(imcontact(*i, proto)))
+	    if((c = clist.get(imcontact(*i, proto))))
 		searchdest->additem(conf->getcolor(cp_clist_yahoo),
 		    c, (string) " " + *i);
 
@@ -774,25 +778,25 @@ void yahoohook::login_response(int id, int succ, const char *url) {
 	    break;
 	
 	case YAHOO_LOGIN_LOGOFF:
-	    yhook.fonline = yhook.fonline = false;
+	    yhook.fonline = false;
 	    yahoo_close(yhook.cid);
 	    face.log(_("+ [yahoo] cannot login"));
 	    break;
 
 	case YAHOO_LOGIN_PASSWD:
-	    yhook.fonline = yhook.fonline = false;
+	    yhook.fonline = false;
 	    yahoo_close(yhook.cid);
 	    face.log(_("+ [yahoo] cannot login: username and password mismatch"));
 	    break;
 
 	case YAHOO_LOGIN_UNAME:
-	    yhook.fonline = yhook.fonline = false;
+	    yhook.fonline = false;
 	    yahoo_close(yhook.cid);
 	    face.log(_("+ [yahoo] cannot login: username doesn't exist"));
 	    break;
 
 	case YAHOO_LOGIN_LOCK:
-	    yhook.fonline = yhook.fonline = false;
+	    yhook.fonline = false;
 	    yahoo_close(yhook.cid);
 	    face.log(_("+ [yahoo] cannot login: the account has been blocked"));
 	    face.log(_("+ to reactivate visit %s"), url);
@@ -1052,7 +1056,7 @@ void yahoohook::mail_notify(int id, const char *from, const char *subj, int cnt)
 
     if(from && subj) {
 	snprintf(buf, NOTIFBUF, _("+ [yahoo] e-mail from %s, %s"), from, subj);
-	face.log(buf);
+	face.log((string) buf);
 	clist.get(contactroot)->playsound(imevent::email);
     }
 }
@@ -1310,7 +1314,7 @@ int yahoohook::ylog(const char *fmt, ...) {
 	vsnprintf(buf, NOTIFBUF, fmt, ap);
 	va_end(ap);
 
-	face.log(buf);
+	face.log((string) buf);
     }
 
     return 0;

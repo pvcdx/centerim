@@ -194,12 +194,12 @@ namespace ICQ2000
   }
 
   unsigned short Client::NextSeqNum() {
-    m_client_seq_num = ++m_client_seq_num & 0x7fff;
+    m_client_seq_num = (m_client_seq_num + 1) & 0x7fff;
     return m_client_seq_num;
   }
 
   unsigned int Client::NextRequestID() {
-    m_requestid = ++m_requestid & 0x7fffffff;
+    m_requestid = (m_requestid + 1) & 0x7fffffff;
     return m_requestid;
   }
 

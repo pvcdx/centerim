@@ -39,6 +39,8 @@ static const char* imstatus2name(imstatus st) {
 	case notavail: return _("N/A");
 	case outforlunch: return _("Out for Lunch");
 	case away: return _("Away");
+	default:
+	    break;
     }
 
     return "";
@@ -55,6 +57,8 @@ const char *streventname(imevent::imeventtype type) {
 	case imevent::contacts: return _("contacts");
 	case imevent::file: return _("files");
 	case imevent::xml: return _("event");
+	default:
+	    break;
     }
     return "";
 }
@@ -101,7 +105,8 @@ void imlogger::putmessage(const string &text) {
 }
 
 void imlogger::putevent(const imevent &ev) {
-    char buf[512], *fmt;
+    char buf[512];
+    const char *fmt = "";
     string text, name;
     icqcontact *c;
 
@@ -109,10 +114,12 @@ void imlogger::putevent(const imevent &ev) {
 	switch(ev.getdirection()) {
 	    case imevent::outgoing: fmt = _("outgoing %s to %s"); break;
 	    case imevent::incoming: fmt = _("incoming %s from %s"); break;
+	    default:
+		break;
 	}
 
 	name = ev.getcontact().totext();
-	if(c = clist.get(ev.getcontact())) {
+	if((c = clist.get(ev.getcontact()))) {
 	    name += " (" + c->getdispnick() + ")";
 	}
 
@@ -128,7 +135,8 @@ void imlogger::putevent(const imevent &ev) {
 }
 
 void imlogger::putonline(const imcontact &cont, const imstatus &oldst, const imstatus &st) {
-    char buf[512], *fmt;
+    char buf[512];
+    const char *fmt = "";
     string name;
     icqcontact *c;
 
@@ -142,7 +150,7 @@ void imlogger::putonline(const imcontact &cont, const imstatus &oldst, const ims
 	}
 
 	name = cont.totext();
-	if(c = clist.get(cont)) {
+	if((c = clist.get(cont))) {
 	    name += " (" + c->getdispnick() + ")";
 	}
 

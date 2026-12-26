@@ -137,6 +137,8 @@ void accountmanager::exec() {
 			t.addleaff(n, 0, citem+12, _(" NickServ password (optional) : %s "),
 			    string(a.additional["nickpass"].size(), '*').c_str());
 			break;
+		    default:
+			break;
 		}
 
 		if(!a.empty()) {

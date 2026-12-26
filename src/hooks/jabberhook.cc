@@ -526,6 +526,8 @@ bool jabberhook::send(const imevent &ev) {
 		case imauthorization::Request:
 		    x = jutil_presnew(JPACKET__SUBSCRIBE, cjid, 0);
 		    break;
+		default:
+		    break;
 	    }
 
 	    if(x) {
@@ -641,7 +643,7 @@ void jabberhook::sendnewuser(const imcontact &ic, bool report) {
 
 	roster[cjid] = "";
 
-	if(c = clist.get(ic)) {
+	if((c = clist.get(ic))) {
 	    vector<icqgroup>::const_iterator ig = find(groups.begin(), groups.end(), c->getgroupid());
 	    if(ig != groups.end()) {
 		z = xmlnode_insert_tag(z, "group");
@@ -653,7 +655,7 @@ void jabberhook::sendnewuser(const imcontact &ic, bool report) {
 	jab_send(jc, x);
 	xmlnode_free(x);
 
-	if(c = clist.get(ic)) {
+	if((c = clist.get(ic))) {
 	    imcontact icc(jidtodisp(ic.nickname), proto);
 	    if(ic.nickname != icc.nickname) {
 		c->setdesc(icc);
@@ -673,7 +675,7 @@ void jabberhook::sendnewuser(const imcontact &ic, bool report) {
 	
 	free (cjid);
     } else {
-	if(c = clist.get(ic)) {
+	if((c = clist.get(ic))) {
 	    cname = ic.nickname.substr(1);
 
 	    if(!cname.empty()) {
@@ -743,7 +745,7 @@ void jabberhook::removeuser(const imcontact &ic, bool report) {
 	free (cjid);
 
     } else {
-	if(c = clist.get(ic)) {
+	if((c = clist.get(ic))) {
 	    cname = ic.nickname.substr(1);
 
 	    if(!cname.empty()) {
@@ -784,6 +786,9 @@ void jabberhook::setautostatus(imstatus st) {
 		case available:
 		case freeforchat:
 		    msg = conf->getextstatus(proto, st); //external online status
+		    break;
+		default:
+		    break;
 	    }
 
 	    setjabberstatus(ourstatus = st, msg);
@@ -918,6 +923,8 @@ void jabberhook::setjabberstatus(imstatus st, string msg) {
 	case offline:
 	    xmlnode_put_attrib(x, "type", "unavailable");
 	    break;
+	default:
+	    break;
 
     }
 
@@ -929,9 +936,10 @@ void jabberhook::setjabberstatus(imstatus st, string msg) {
 
     if(msg.empty())
 	msg = imstatus2str(st);
-	int pos = 0;
+
+	string::size_type pos = 0;
 	while( (pos = msg.find( '\r' )) != string::npos ) {
-		if( msg[pos+1] == '\n' ) {
+		if( pos+1 < msg.size() && msg[pos+1] == '\n' ) {
 			msg.erase(pos, 1);
 		} else {
 			msg.replace(pos, 1, "\n");
@@ -1065,15 +1073,15 @@ void jabberhook::gotagentinfo(xmlnode x) {
 
     while(ia != jhook.agents.end()) {
 	if(ia->jid == from)
-	if(y = xmlnode_get_tag(x, "query")) {
+	if((y = xmlnode_get_tag(x, "query"))) {
 	    p = xmlnode_get_attrib(y, "xmlns"); if(p) ns = p;
 	    if (ns == NS_DISCOINFO) {
 	    for(y = xmlnode_get_firstchild(y); y; y = xmlnode_get_nextsibling(y)) {
 		p = xmlnode_get_name(y); name = p ? p : "";
 		if (name == "identity") {
-		    if (q = xmlnode_get_attrib(y, "name"))
+		    if ((q = xmlnode_get_attrib(y, "name")))
 			ia->desc = q;
-		    if (q = (xmlnode_get_attrib(y, "category"))) {
+		    if ((q = (xmlnode_get_attrib(y, "category")))) {
 			data = q;
 			if (data == "conference") {
 			    ia->type = agent::atGroupchat;
@@ -1195,7 +1203,7 @@ void jabberhook::lookup(const imsearchparams &params, verticalmenu &dest) {
 	icqcontact *c;
 	string room = params.room.substr(1);
 
-	if(c = clist.get(imcontact(params.room, proto))) {
+	if((c = clist.get(imcontact(params.room, proto)))) {
 	    vector<string>::const_iterator im = chatmembers[room].begin();
 	    while(im != chatmembers[room].end()) {
 		foundguys.push_back(c = new icqcontact(imcontact(*im, proto)));
@@ -1261,7 +1269,7 @@ void jabberhook::gotsearchresults(xmlnode x) {
     if(!searchdest)
 	return;
 
-    if(y = xmlnode_get_tag(x, "query"))
+    if((y = xmlnode_get_tag(x, "query")))
     for(y = xmlnode_get_tag(y, "item"); y; y = xmlnode_get_nextsibling(y)) {
 	jid = xmlnode_get_attrib(y, "jid");
 	nick = first = last = email = 0;
@@ -1364,7 +1372,7 @@ void jabberhook::gotroster(xmlnode x) {
 	    ic = imcontact(jidtodisp(alias), proto);
 	    clist.updateEntry(ic, grp);
 
-	    if(c = clist.get(ic)) {
+	    if((c = clist.get(ic))) {
 		if(name) c->setdispnick(rusconv("uk", name)); else {
 		    string u, h, r;
 		    jidsplit(alias, u, h, r);
@@ -1671,29 +1679,29 @@ void jabberhook::gotvcard(const imcontact &ic, xmlnode v) {
 		mi.birth_day = atoi(getword(data, "-").c_str());
 	    } else
 	    if(name == "ORG") {
-		if(p = xmlnode_get_tag_data(ad, "ORGNAME")) wi.company = rusconv("uk", p);
-		if(p = xmlnode_get_tag_data(ad, "ORGUNIT")) wi.dept = rusconv("uk", p);
+		if((p = xmlnode_get_tag_data(ad, "ORGNAME"))) wi.company = rusconv("uk", p);
+		if((p = xmlnode_get_tag_data(ad, "ORGUNIT"))) wi.dept = rusconv("uk", p);
 	    } else
 	    if(name == "N") {
-		if(p = xmlnode_get_tag_data(ad, "GIVEN")) bi.fname = rusconv("uk", p);
-		if(p = xmlnode_get_tag_data(ad, "FAMILY")) bi.lname = rusconv("uk", p);
+		if((p = xmlnode_get_tag_data(ad, "GIVEN"))) bi.fname = rusconv("uk", p);
+		if((p = xmlnode_get_tag_data(ad, "FAMILY"))) bi.lname = rusconv("uk", p);
 	    } else
 	    if(name == "ADR") {
 		if(xmlnode_get_tag(ad, "HOME")) {
-		    if(p = xmlnode_get_tag_data(ad, "STREET")) bi.street = rusconv("uk", p);
-		    if(p = xmlnode_get_tag_data(ad, "LOCALITY")) bi.city = rusconv("uk", p);
-		    if(p = xmlnode_get_tag_data(ad, "REGION")) bi.state = rusconv("uk", p);
-		    if(p = xmlnode_get_tag_data(ad, "PCODE")) bi.zip = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "STREET"))) bi.street = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "LOCALITY"))) bi.city = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "REGION"))) bi.state = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "PCODE"))) bi.zip = rusconv("uk", p);
 
 		    if((p = xmlnode_get_tag_data(ad, "CTRY"))
 		    || (p = xmlnode_get_tag_data(ad, "COUNTRY")))
 			bi.country = getCountryByName(p);
 
 		} else if(xmlnode_get_tag(ad, "WORK")) {
-		    if(p = xmlnode_get_tag_data(ad, "STREET")) wi.street = rusconv("uk", p);
-		    if(p = xmlnode_get_tag_data(ad, "LOCALITY")) wi.city = rusconv("uk", p);
-		    if(p = xmlnode_get_tag_data(ad, "REGION")) wi.state = rusconv("uk", p);
-		    if(p = xmlnode_get_tag_data(ad, "PCODE")) wi.zip = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "STREET"))) wi.street = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "LOCALITY"))) wi.city = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "REGION"))) wi.state = rusconv("uk", p);
+		    if((p = xmlnode_get_tag_data(ad, "PCODE"))) wi.zip = rusconv("uk", p);
 
 		    if((p = xmlnode_get_tag_data(ad, "CTRY"))
 		    || (p = xmlnode_get_tag_data(ad, "COUNTRY")))
@@ -1701,7 +1709,7 @@ void jabberhook::gotvcard(const imcontact &ic, xmlnode v) {
 		}
 	    } else
 	    if(name == "TEL") {
-		if(p = xmlnode_get_tag_data(ad, "NUMBER")) {
+		if((p = xmlnode_get_tag_data(ad, "NUMBER"))) {
 		    if(xmlnode_get_tag(ad, "VOICE")) {
 			if(xmlnode_get_tag(ad, "HOME")) bi.phone = rusconv("uk", p); else
 			if(xmlnode_get_tag(ad, "WORK")) wi.phone = rusconv("uk", p);
@@ -1716,14 +1724,14 @@ void jabberhook::gotvcard(const imcontact &ic, xmlnode v) {
 	    {
 		    if(!isourid(ic.nickname)) {
 			    string contact_dir = c->getdirname() + "avatar";
-			    if(p = xmlnode_get_tag_data(ad, "TYPE"))
+			    if((p = xmlnode_get_tag_data(ad, "TYPE")))
 			    {
 
 				    string ext;
 				    if( get_img_ext(p, ext) )
 				    {
 					    contact_dir += (string)"." + ext;
-					    if(p = xmlnode_get_tag_data(ad, "BINVAL")) {
+					    if((p = xmlnode_get_tag_data(ad, "BINVAL"))) {
 						    int len;
 						    char *ptr = base64_decode( p, &len );
 						    if( ptr )
@@ -1731,13 +1739,18 @@ void jabberhook::gotvcard(const imcontact &ic, xmlnode v) {
 							    int ggg = open(contact_dir.c_str(), O_CREAT | O_WRONLY | O_TRUNC,  S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH );
 							    if( ggg >= 0 )
 							    {
-								    write(ggg, ptr, len);
+								    bool saved = writeall(ggg, ptr, len);
 								    close(ggg);
-								    if( justpathname( bi.avatar ).empty()  )
-									    bi.avatar = c->getdirname() + bi.avatar;
-								    if( (contact_dir != bi.avatar) && !bi.avatar.empty() ) //clear old avatar
-									    unlink(bi.avatar.c_str());
-								    bi.avatar = "avatar." + ext;
+								    if( saved )
+								    {
+									    if( justpathname( bi.avatar ).empty()  )
+										    bi.avatar = c->getdirname() + bi.avatar;
+									    if( (contact_dir != bi.avatar) && !bi.avatar.empty() ) //clear old avatar
+										    unlink(bi.avatar.c_str());
+									    bi.avatar = "avatar." + ext;
+								    }
+								    else
+									    unlink(contact_dir.c_str());
 							    }
 							    free(ptr);
 						    }
@@ -1824,20 +1837,20 @@ void jabberhook::gotversion(const imcontact &ic, xmlnode x) { //fix version pars
     char *p;
     string vinfo;
     if(y) {
-	if(z = xmlnode_get_tag(y, "name"))
-	if(p = xmlnode_get_data(z))
+	if((z = xmlnode_get_tag(y, "name")))
+	if((p = xmlnode_get_data(z)))
 	{
 	    if(p) vinfo = rusconv("uk", p);
 	}
 
-	if(z = xmlnode_get_tag(y, "version"))
-	if(p = xmlnode_get_data(z)) {
+	if((z = xmlnode_get_tag(y, "version")))
+	if((p = xmlnode_get_data(z))) {
 	    if(!vinfo.empty()) vinfo += ", ";
 	    vinfo += rusconv("uk", p);
 	}
 
-	if(z = xmlnode_get_tag(y, "os"))
-	if(p = xmlnode_get_data(z)) {
+	if((z = xmlnode_get_tag(y, "os")))
+	if((p = xmlnode_get_data(z))) {
 	    if(!vinfo.empty()) vinfo += " / ";
 	    vinfo += rusconv("uk", p);
 	}
@@ -2034,8 +2047,8 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 	    x = xmlnode_get_tag(packet->x, "body");
 	    p = xmlnode_get_data(x); if(p) body = p;
 
-	    if(x = xmlnode_get_tag(packet->x, "subject"))
-	    if(p = xmlnode_get_data(x))
+	    if((x = xmlnode_get_tag(packet->x, "subject")))
+	    if((p = xmlnode_get_data(x)))
 		body = (string) p + ": " + body;
 
 	    /* there can be multiple <x> tags. we're looking for one with
@@ -2044,7 +2057,7 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 	    for(x = xmlnode_get_firstchild(packet->x); x; x = xmlnode_get_nextsibling(x)) {
 		if((p = xmlnode_get_name(x)) && !strcmp(p, "x"))
 		if((p = xmlnode_get_attrib(x, "xmlns")) && !strcasecmp(p, "jabber:x:encrypted"))
-		if(p = xmlnode_get_data(x)) {
+		if((p = xmlnode_get_data(x))) {
 		    enc = p;
 		    break;
 		}
@@ -2053,49 +2066,49 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 	    if(!body.empty())
 		jhook.gotmessage(type, from, body, enc);
 
-		if(jhook.getstatus() != invisible) {
-	    	if(x = xmlnode_get_tag(packet->x, "request"))
-			if(NSCHECK(x, NS_RECEIPTS)) {
-				const char *id = xmlnode_get_attrib(packet->x, "id");
-				xmlnode receipt = jutil_receiptnew(from.c_str(), id);
-				jab_send(conn, receipt);
-				xmlnode_free(receipt);
-				icqcontact *c = clist.get(ic);
-				vector<imevent *> events = em.getevents(ic, 1);
+	    if(jhook.getstatus() != invisible) {
+	    	if((x = xmlnode_get_tag(packet->x, "request")))
+	    	if(NSCHECK(x, NS_RECEIPTS)) {
+	    		const char *id = xmlnode_get_attrib(packet->x, "id");
+	    		xmlnode receipt = jutil_receiptnew(from.c_str(), id);
+	    		jab_send(conn, receipt);
+	    		xmlnode_free(receipt);
+	    		icqcontact *c = clist.get(ic);
+	    		vector<imevent *> events = em.getevents(ic, 1);
 
-				/* anybody can send this */
-				if(c && !events.empty()) {
-					c->sentAcks.insert(events.back()->getsenttimestamp());
-					face.relaxedupdate();
-					if(c->isopenedforchat())
-						c->sethasevents(true);
-				}
+	    		/* anybody can send this */
+	    		if(c && !events.empty()) {
+	    			c->sentAcks.insert(events.back()->getsenttimestamp());
+	    			face.relaxedupdate();
+	    			if(c->isopenedforchat())
+	    				c->sethasevents(true);
+	    		}
 
-				while(!events.empty()) {
-					delete events.back();
-					events.pop_back();
-				}
-			}
-		}
+	    		while(!events.empty()) {
+	    			delete events.back();
+	    			events.pop_back();
+	    		}
+	    	}
+	    }
 
-		if(x = xmlnode_get_tag(packet->x, "received"))
-		{
-			if(p = xmlnode_get_attrib(packet->x, "id"))
-			{
-				if(icqcontact *c = clist.get(ic)) {
-					c->receivedAcks.insert(strtoul(p, 0, 0));
-					face.relaxedupdate();
-					if(c->isopenedforchat())
-						c->sethasevents(true);
-				}
-			}
-		}
+	    if((x = xmlnode_get_tag(packet->x, "received")))
+	    {
+	    	if((p = xmlnode_get_attrib(packet->x, "id")))
+	    	{
+	    		if(icqcontact *c = clist.get(ic)) {
+	    			c->receivedAcks.insert(strtoul(p, 0, 0));
+	    			face.relaxedupdate();
+	    			if(c->isopenedforchat())
+	    				c->sethasevents(true);
+	    		}
+	    	}
+	    }
 
 	    break;
 
 	case JPACKET_IQ:
 	    if(type == "result") {
-		if(p = xmlnode_get_attrib(packet->x, "id")) {
+		if((p = xmlnode_get_attrib(packet->x, "id"))) {
 		    if(!strcmp(p, "VCARDreq")) {
 			x = xmlnode_get_firstchild(packet->x);
 			if(!x) x = packet->x;
@@ -2110,7 +2123,7 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		    }
 		}
 
-		if(x = xmlnode_get_tag(packet->x, "query")) {
+		if((x = xmlnode_get_tag(packet->x, "query"))) {
 		    p = xmlnode_get_attrib(x, "xmlns"); if(p) ns = p;
 
 		    if(ns == NS_ROSTER) {
@@ -2177,7 +2190,7 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 			}
 		    } else if(ns == NS_DISCOITEMS) {
 			for(y = xmlnode_get_tag(x, "item"); y; y = xmlnode_get_nextsibling(y)) {
-			    if (p = xmlnode_get_attrib(y, "jid")) {
+			    if ((p = xmlnode_get_attrib(y, "jid"))) {
 				jhook.agents.push_back(agent(p, p, _(""), agent::atUnknown));
 				x = jutil_iqnew(JPACKET__GET, NS_DISCOINFO);
 				char *pid = jab_getid(conn);
@@ -2195,8 +2208,8 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		}
 
 	    } else if(type == "get") {
-		    if( x = xmlnode_get_tag(packet->x, "query") )
-			    if( p = xmlnode_get_attrib( x, "xmlns" ) )
+		    if( (x = xmlnode_get_tag(packet->x, "query")) )
+			    if( (p = xmlnode_get_attrib( x, "xmlns" )) )
 			    {		    
 				    if(!strcmp(p, NS_VERSION)) { //user request our version
 					    jhook.full_jids[ic.nickname] = from;
@@ -2222,9 +2235,9 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 			jab_send(conn, x);
 			xmlnode_free(x);
 	    } else if(type == "set") {
-		    if( x = xmlnode_get_tag(packet->x, "query") )
+		    if( (x = xmlnode_get_tag(packet->x, "query")) )
 		    {
-			    if( p = xmlnode_get_attrib( x, "xmlns" ) )
+			    if( (p = xmlnode_get_attrib( x, "xmlns" )) )
 			    {		    
 				    if(!strcmp(p, NS_BYTESTREAMS)) {
 					    jhook.full_jids[ic.nickname] = from;
@@ -2242,11 +2255,11 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 				    }
 			    }
 		    }
-		    else if( x = xmlnode_get_tag(packet->x, "si") )
-			    if( p = xmlnode_get_attrib( x, "xmlns" ) )
+		    else if( (x = xmlnode_get_tag(packet->x, "si")) )
+			    if( (p = xmlnode_get_attrib( x, "xmlns" )) )
 			    {		    
 				    if(!strcmp(p, NS_SI)) {
-					    if( p = xmlnode_get_attrib( x, "profile" ) )
+					    if( (p = xmlnode_get_attrib( x, "profile" )) )
 					    {
 						    if(!strcmp(p, NS_SIFILE)) {
 							    {
@@ -2375,18 +2388,18 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 			c->setstatus(ust);
 		    }
 
-		    if(x = xmlnode_get_tag(packet->x, "status"))
-		    if(p = xmlnode_get_data(x))
+		    if((x = xmlnode_get_tag(packet->x, "status")))
+		    if((p = xmlnode_get_data(x)))
 			jhook.awaymsgs[ic.nickname] = p;
 
 		     
 /*This code checking if user in your contacl list send update avatar request(presence message with another hash)*/
 		    xmlnode y; 
-		    if(x = xmlnode_get_tag(packet->x, "x"))
-			    if(p = xmlnode_get_attrib(x, "xmlns"))
+		    if((x = xmlnode_get_tag(packet->x, "x")))
+			    if((p = xmlnode_get_attrib(x, "xmlns")))
 				    if(!strcmp(p,  NS_VCARDUP))
-					    if( y = xmlnode_get_tag(x, "photo")) //quering avatar hash
-							    if(p = xmlnode_get_data(y))
+					    if( (y = xmlnode_get_tag(x, "photo"))) //quering avatar hash
+							    if((p = xmlnode_get_data(y)))
 							    {
 								    icqcontact::basicinfo bi = c->getbasicinfo();
 								    string temp_av = bi.avatar;
@@ -2395,19 +2408,13 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 								    string contact_dir = temp_av;
 								    if( !contact_dir.empty() )
 								    {
-									    int ava_file = open( contact_dir.c_str(), O_RDONLY );
-									    if( ava_file >= 0 )
+									    string filedata;
+									    if( readfile( contact_dir, filedata ) )
 									    {
-										    struct stat buf;
-										    fstat( ava_file, &buf );
-										    long int file_size = buf.st_size;
-										    char *hash = (char*)calloc( 1, file_size+1 );
-										    read( ava_file, hash, file_size );
-										    close( ava_file );
 										    unsigned char hashval[20];
 										    char *pos;
 										    char final[41];
-										    shaBlock((unsigned char *)hash, file_size, hashval);
+										    shaBlock((unsigned char *)filedata.data(), filedata.size(), hashval);
 										    pos = final;
 										    int k;
 										    for(k=0;k<20;k++)
@@ -2417,7 +2424,6 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 										    }
 										    if( strcmp( p, final ) != 0 )
 											    jhook.requestinfo(c);
-										    free(hash);
 									    }
 									    else
 										    jhook.requestinfo(c);
@@ -2426,10 +2432,10 @@ void jabberhook::packethandler(jconn conn, jpacket packet) {
 		     
 
 #ifdef HAVE_GPGME
-		    if(x = xmlnode_get_tag(packet->x, "x"))
-		    if(p = xmlnode_get_attrib(x, "xmlns"))
+		    if((x = xmlnode_get_tag(packet->x, "x")))
+		    if((p = xmlnode_get_attrib(x, "xmlns")))
 		    if((string) p == "jabber:x:signed")
-		    if(p = xmlnode_get_data(x))
+		    if((p = xmlnode_get_data(x)))
 			c->setpgpkey(pgp.verify(p, jhook.awaymsgs[ic.nickname]));
 #endif
 		}
@@ -2511,19 +2517,12 @@ bool jabberhook::get_base64_avatar(string &type, string &ava) {
 		if( (pos = image_type.rfind( ".")) != -1 )
 		{
 			type += (string)"image/" + image_type.substr(pos+1);
-			int avatar_file = open( contact_dir.c_str(), O_RDONLY );
-			if( avatar_file >= 0 )
+			string filedata;
+			if( readfile( contact_dir, filedata ) )
 			{
-				struct stat buf;
-				fstat( avatar_file, &buf );
-				long int file_size = buf.st_size;
-				char *avatar_stream = (char*)calloc( 1, file_size+1 );
-				read( avatar_file, avatar_stream, file_size );
-				close( avatar_file );
-				char *temp = base64_encode(avatar_stream, file_size);
+				char *temp = base64_encode(filedata.data(), filedata.size());
 				ava = temp;
 				free(temp);
-				free(avatar_stream);
 				return true;
 
 			}
@@ -2544,20 +2543,14 @@ bool jabberhook::get_my_avatar_hash(string &my_hash)
 			contact_dir += bi.avatar;
 		else
 			contact_dir = bi.avatar;
-		int ava_file = open( contact_dir.c_str(), O_RDONLY );
+		string filedata;
 
-		if( ava_file >= 0 )
+		if( readfile( contact_dir, filedata ) )
 		{
-			struct stat buf;
-			fstat( ava_file, &buf );
-			long int file_size = buf.st_size;
-			char *hash = (char*)calloc( 1, file_size+1 );
-			read( ava_file, hash, file_size );
-			close( ava_file );
 			unsigned char hashval[20];
 			char *pos;
 			char final[41];
-			shaBlock((unsigned char *)hash, file_size, hashval);
+			shaBlock((unsigned char *)filedata.data(), filedata.size(), hashval);
 			pos = final;
 			int k;
 			for(k=0;k<20;k++)
@@ -2566,7 +2559,6 @@ bool jabberhook::get_my_avatar_hash(string &my_hash)
 				pos += 2;
 			}
 			my_hash = final;
-			free(hash);
 			return true;
 		}
 	}
@@ -2957,7 +2949,7 @@ void jabberhook::getfile_byte(const imcontact &ic, xmlnode i) {
      
     xmlnode x, z;
      
-    x = xmlnode_get_tag(i, "query"), z;
+    x = xmlnode_get_tag(i, "query");
     p = xmlnode_get_attrib(x, "sid"); 
     if(p) 
 	    sid = p;

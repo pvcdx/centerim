@@ -86,7 +86,7 @@ bool imcontact::operator != (protocolname apname) const {
 }
 
 bool imcontact::operator < (protocolname apname) const {
-    return (*this < apname);
+    return pname < apname;
 }
 
 bool imcontact::empty() const {

@@ -178,15 +178,16 @@ void kwriteatf(int x, int y, int c, const char *fmt, ...) {
     
     va_start(ap, fmt);    
     attrset(c);
-    vsprintf(buf, fmt, ap);
-    mvprintw(y, x, "");
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    wmove(stdscr, y, x);
     printstring(buf);
     refresh();
 }
 
 void kwriteat(int x, int y, const char *msg, int c) {
     attrset(c);
-    mvprintw(y, x, "");
+    wmove(stdscr, y, x);
     printstring(msg);
     refresh();
 }
@@ -280,9 +281,9 @@ string makebidi(const string &buf, int lpad) {
 
     r = outstring;
 
-    delete us;
-    delete out_us;
-    delete outstring;
+    delete[] us;
+    delete[] out_us;
+    delete[] outstring;
     free (cbuf); /* allocated by c-routine */
 
     if(lpad) {

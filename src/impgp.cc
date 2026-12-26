@@ -90,10 +90,9 @@ const char *info, int prevbad, int fd) {
 	return GPG_ERR_CANCELED;
     }
 
-    write(fd, passphrase[opname].c_str(), passphrase[opname].size());
-    write(fd, "\n", 1);
+    string line = passphrase[opname] + "\n";
 
-    return 0;
+    return writeall(fd, line.data(), line.size()) ? 0 : gpgme_error_from_errno(errno);
 }
 
 string impgp::sign(const string &text, const string &keyid, protocolname pname) {
@@ -151,7 +150,7 @@ string impgp::verify(string sign, const string &orig) {
 	if(!gpgme_data_new_from_mem(&dsign, sign.c_str(), sign.size(), 0)) {
 	    if(!gpgme_data_new_from_mem(&dorig, orig.c_str(), orig.size(), 0)) {
 		if(!gpgme_op_verify(ctx, dsign, dorig, 0)) {
-		    if(vr = gpgme_op_verify_result(ctx)) {
+		    if((vr = gpgme_op_verify_result(ctx))) {
 			if(vr->signatures) {
 			    r = vr->signatures->fpr;
 
@@ -185,7 +184,7 @@ string impgp::decrypt(string text, protocolname pname) {
 	if(!gpgme_data_new_from_mem(&in, text.c_str(), text.size(), 0)) {
 	    if(!gpgme_data_new(&out)) {
 		if(!gpgme_op_decrypt(ctx, in, out)) {
-		    if(dr = gpgme_op_decrypt_result(ctx)) {
+		    if((dr = gpgme_op_decrypt_result(ctx))) {
 		    }
 
 		    r = takedata(out);
@@ -254,7 +253,7 @@ bool impgp::enabled(const imcontact &ic) const {
     bool r = false;
     icqcontact *c;
 
-    if(c = clist.get(ic))
+    if((c = clist.get(ic)))
 	r = enabled(ic.pname)
 	    && c->getusepgpkey()
 	    && !c->getpgpkey().empty()

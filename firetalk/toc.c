@@ -211,7 +211,7 @@ static char *aim_interpolate_variables(const char *const input, const char *cons
 	static char output[16384]; /* 2048 / 2 * 16 + 1 (max size with a string full of %n's, a 16-char nick and a null at the end) */
 	int o = 0,gotpercent = 0;
 	size_t nl,dl,tl,l,i;
-	char date[15],tim[15];
+	char date[40],tim[40];
 	{ /* build the date and time */
 		int hour;
 		int am = 1;
@@ -228,8 +228,8 @@ static char *aim_interpolate_variables(const char *const input, const char *cons
 			hour -= 12;
 		if (hour == 0)
 			hour = 12;
-		sprintf(tim,"%d:%02d:%02d %s",hour,t->tm_min,t->tm_sec,am == 1 ? "AM" : "PM");
-		snprintf(date,15,"%d/%d/%d",t->tm_mon + 1,t->tm_mday,t->tm_year + 1900);
+		snprintf(tim,sizeof(tim),"%d:%02d:%02d %s",hour,t->tm_min,t->tm_sec,am == 1 ? "AM" : "PM");
+		snprintf(date,sizeof(date),"%d/%d/%d",t->tm_mon + 1,t->tm_mday,t->tm_year + 1900);
 	}
 	nl = strlen(nickname);
 	dl = strlen(date);
@@ -939,7 +939,7 @@ static fte_t toc_im_upload_denies(client_t c) {
 
 static fte_t toc_internal_send_message(client_t c, const char *const dest, const unsigned char *const message, const int isauto, firetalk_queue_t *queue) {
 	char	buf[TOC_CLIENTSEND_MAXLEN];
-	int	i, j, len = strlen(message);
+	int	i, j, len = strlen((const char *)message);
 
 	assert(c != NULL);
 	assert(dest != NULL);
@@ -985,7 +985,7 @@ static fte_t toc_im_send_reply(client_t c, const char *const dest, const char *c
 		return(toc_send_printf(c, "%S", message));
 
 	fchandle = firetalk_find_handle(c);
-	return(toc_internal_send_message(c, dest, aim_interpolate_variables(message, dest), 1, &(fchandle->subcode_replies)));
+	return(toc_internal_send_message(c, dest, (const unsigned char *)aim_interpolate_variables(message, dest), 1, &(fchandle->subcode_replies)));
 }
 
 static fte_t toc_im_send_message(client_t c, const char *const dest, const char *const message, const int auto_flag) {
@@ -1001,7 +1001,7 @@ static fte_t toc_im_send_message(client_t c, const char *const dest, const char 
 		return(toc_im_send_reply(c, dest, message));
 
 	fchandle = firetalk_find_handle(c);
-	return(toc_internal_send_message(c, dest, message, 0, &(fchandle->subcode_requests)));
+	return(toc_internal_send_message(c, dest, (const unsigned char *)message, 0, &(fchandle->subcode_requests)));
 }
 
 static fte_t toc_im_send_action(client_t c, const char *const dest, const char *const message, const int auto_flag) {
@@ -1016,7 +1016,7 @@ static fte_t toc_im_send_action(client_t c, const char *const dest, const char *
 
 	fchandle = firetalk_find_handle(c);
 	snprintf(tempbuf, sizeof(tempbuf), "/me %s", message);
-	return(toc_internal_send_message(c, dest, tempbuf, 0, &(fchandle->subcode_requests)));
+	return(toc_internal_send_message(c, dest, (const unsigned char *)tempbuf, 0, &(fchandle->subcode_requests)));
 }
 
 static fte_t toc_preselect(client_t c, fd_set *read, fd_set *write, fd_set *except, int *n) {
@@ -1055,6 +1055,7 @@ static fte_t toc_set_info(client_t c, const char *const info) {
 	char	profile[1024],	/* profiles can only be a maximum of 1023 characters long, so this is good */
 		*versionctcp = NULL,
 		*awayctcp = NULL;
+	const char	*version;
 	size_t	infolen = strlen(info),
 		extralen = 0;
 
@@ -1062,16 +1063,16 @@ static fte_t toc_set_info(client_t c, const char *const info) {
 		firetalk_callback_error(c, FE_MESSAGETRUNCATED, NULL, "Profile too long");
 		return(FE_MESSAGETRUNCATED);
 	}
-	if ((versionctcp = firetalk_subcode_get_request_reply(c, "VERSION")) == NULL)
-		versionctcp = PACKAGE_NAME ":" PACKAGE_VERSION ":unknown";
-	if ((versionctcp = toc_ctcp_encode(c, "VERSION", versionctcp)) != NULL)
+	if ((version = firetalk_subcode_get_request_reply(c, "VERSION")) == NULL)
+		version = PACKAGE_NAME ":" PACKAGE_VERSION ":unknown";
+	if ((versionctcp = toc_ctcp_encode(c, "VERSION", version)) != NULL)
 		extralen += strlen(versionctcp);
 
 	if (infolen+extralen >= 1024) {
 		firetalk_callback_error(c, FE_MESSAGETRUNCATED, NULL, "Profile+away message too long, truncating");
 		infolen = 1024-extralen-1;
 	}
-	snprintf(profile, sizeof(profile), "%.*s%s%s", infolen, info, versionctcp?versionctcp:"", awayctcp?awayctcp:"");
+	snprintf(profile, sizeof(profile), "%.*s%s%s", (int)infolen, info, versionctcp?versionctcp:"", awayctcp?awayctcp:"");
 	free(versionctcp);
 	free(awayctcp);
 	return(toc_send_printf(c, "toc_set_info %s", profile));
@@ -2366,8 +2367,8 @@ got_data_connecting_start:
 			{
 				char	*name, *version;
 
-				name = strdup(toc_make_fake_cap(PACKAGE_NAME, strlen(PACKAGE_NAME)));
-				version = strdup(toc_make_fake_cap(PACKAGE_VERSION, strlen(PACKAGE_VERSION)));
+				name = strdup(toc_make_fake_cap((const unsigned char *)PACKAGE_NAME, strlen(PACKAGE_NAME)));
+				version = strdup(toc_make_fake_cap((const unsigned char *)PACKAGE_VERSION, strlen(PACKAGE_VERSION)));
 				r = toc_send_printf(c, "toc_set_caps %S %S %S",
 					"094613494C7F11D18222444553540000", name, version);
 				free(name);
@@ -2580,49 +2581,49 @@ static fte_t toc_subcode_send_reply(client_t c, const char *const to, const char
 */
 
 const firetalk_protocol_t firetalk_protocol_toc2 = {
-	strprotocol:		"TOC2",
-	default_server:		"toc.n.ml.org",
-	default_port:		9898,
-	default_buffersize:	1024*8,
-	periodic:		toc_periodic,
-	preselect:		toc_preselect,
-	postselect:		toc_postselect,
-	got_data:		toc_got_data,
-	got_data_connecting:	toc_got_data_connecting,
-	comparenicks:		toc_compare_nicks,
-	isprintable:		toc_isprint,
-	disconnect:		toc_disconnect,
-	signon:			toc_signon,
-	get_info:		toc_get_info,
-	set_info:		toc_set_info,
-	set_away:		toc_set_away,
-	set_nickname:		toc_set_nickname,
-	set_password:		toc_set_password,
-	set_privacy:		toc_set_privacy,
-	im_add_buddy:		toc_im_add_buddy,
-	im_remove_buddy:	toc_im_remove_buddy,
-	im_add_deny:		toc_im_add_deny,
-	im_remove_deny:		toc_im_remove_deny,
-	im_upload_buddies:	toc_im_upload_buddies,
-	im_upload_denies:	toc_im_upload_denies,
-	im_send_message:	toc_im_send_message,
-	im_send_action:		toc_im_send_action,
-	im_evil:		toc_im_evil,
-	chat_join:		toc_chat_join,
-	chat_part:		toc_chat_part,
-	chat_invite:		toc_chat_invite,
-	chat_set_topic:		toc_chat_set_topic,
-	chat_op:		toc_chat_op,
-	chat_deop:		toc_chat_deop,
-	chat_kick:		toc_chat_kick,
-	chat_send_message:	toc_chat_send_message,
-	chat_send_action:	toc_chat_send_action,
+	.strprotocol = 		"TOC2",
+	.default_server = 		"toc.n.ml.org",
+	.default_port = 		9898,
+	.default_buffersize = 	1024*8,
+	.periodic = 		toc_periodic,
+	.preselect = 		toc_preselect,
+	.postselect = 		toc_postselect,
+	.got_data = 		toc_got_data,
+	.got_data_connecting = 	toc_got_data_connecting,
+	.comparenicks = 		toc_compare_nicks,
+	.isprintable = 		toc_isprint,
+	.disconnect = 		toc_disconnect,
+	.signon = 			toc_signon,
+	.get_info = 		toc_get_info,
+	.set_info = 		toc_set_info,
+	.set_away = 		toc_set_away,
+	.set_nickname = 		toc_set_nickname,
+	.set_password = 		toc_set_password,
+	.set_privacy = 		toc_set_privacy,
+	.im_add_buddy = 		toc_im_add_buddy,
+	.im_remove_buddy = 	toc_im_remove_buddy,
+	.im_add_deny = 		toc_im_add_deny,
+	.im_remove_deny = 		toc_im_remove_deny,
+	.im_upload_buddies = 	toc_im_upload_buddies,
+	.im_upload_denies = 	toc_im_upload_denies,
+	.im_send_message = 	toc_im_send_message,
+	.im_send_action = 		toc_im_send_action,
+	.im_evil = 		toc_im_evil,
+	.chat_join = 		toc_chat_join,
+	.chat_part = 		toc_chat_part,
+	.chat_invite = 		toc_chat_invite,
+	.chat_set_topic = 		toc_chat_set_topic,
+	.chat_op = 		toc_chat_op,
+	.chat_deop = 		toc_chat_deop,
+	.chat_kick = 		toc_chat_kick,
+	.chat_send_message = 	toc_chat_send_message,
+	.chat_send_action = 	toc_chat_send_action,
 //	subcode_send_request:	toc_subcode_send_request,
 //	subcode_send_reply:	toc_subcode_send_reply,
-	subcode_encode:		toc_ctcp_encode,
-	room_normalize:		aim_normalize_room_name,
-	create_handle:		toc_create_handle,
-	destroy_handle:		toc_destroy_handle,
+	.subcode_encode = 		toc_ctcp_encode,
+	.room_normalize = 		aim_normalize_room_name,
+	.create_handle = 		toc_create_handle,
+	.destroy_handle = 		toc_destroy_handle,
 #ifdef ENABLE_NEWGROUPS
 	im_remove_group:	toc_im_remove_group,
 #endif

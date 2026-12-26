@@ -30,7 +30,7 @@
 #include "time_extra.h"
 
 using std::string;
-using std::auto_ptr;
+using std::unique_ptr;
 using std::istringstream;
 
 namespace ICQ2000 {
@@ -652,7 +652,7 @@ namespace ICQ2000 {
     b >> xmlstr;
 
     string::iterator s = xmlstr.begin();
-    auto_ptr<XmlNode> top(XmlNode::parse(s, xmlstr.end()));
+    unique_ptr<XmlNode> top(XmlNode::parse(s, xmlstr.end()));
     
     if (top.get() == NULL) throw ParseException("Couldn't parse xml data in Server Response SNAC");
 

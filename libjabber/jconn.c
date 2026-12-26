@@ -17,6 +17,7 @@
  *  Copyright (C) 1998-1999 The Jabber Team http://jabber.org/
  */
 
+#include <errno.h>
 #include "jabber.h"
 
 #ifdef HAVE_THREAD
@@ -477,13 +478,29 @@ void jabber_send_file(jconn j, const char *filename, long int size, struct send_
 }
 
 
+#ifdef HAVE_THREAD
+static int write_all(int fd, const char *data, size_t len)
+{
+	while( len > 0 )
+	{
+		ssize_t n = write( fd, data, len );
+		if( n < 0 && errno == EINTR )
+			continue;
+		if( n <= 0 )
+			return -1;
+		data += n;
+		len -= n;
+	}
+	return 0;
+}
+#endif
+
 void *jabber_send_file_fd(void *arg)
 {
 #ifdef HAVE_THREAD
 	struct pargs_r *argument;
 	int sock;
 	int fd_file;
-	struct sockaddr_in *addr;
 	long int size;
 	argument = (struct pargs_r*)arg;
 
@@ -496,21 +513,17 @@ void *jabber_send_file_fd(void *arg)
 
 	int client;
 	char buff[SEND_BUF+1];
-	 
-	char sbuf[SEND_BUF+1];
 
 	int n;
-	int addr_size = sizeof( addr );
-	client = accept(sock, (struct sockaddr *) &addr, &addr_size);
-	int counter = 0;
-	if( client > 0 )
+	client = accept(sock, NULL, NULL);
+	long int counter = 0;
+	if( client >= 0 )
 	{
 		n = recv(client, buff, SEND_BUF, 0);
+		buff[n > 0 ? n : 0] = 0;
 		if( strstr( buff, "GET /" ) )
 		{
-			snprintf( sbuf, SEND_BUF, "%d\r\n\r\n", size );
-			strncpy( buff, "HTTP/1.0 200 OK\r\nContent-Type: application/data\r\nContent-Length: ", SEND_BUF );
-			strncat( buff, sbuf, SEND_BUF );
+			snprintf( buff, sizeof( buff ), "HTTP/1.0 200 OK\r\nContent-Type: application/data\r\nContent-Length: %ld\r\n\r\n", size );
 			int str_len = strlen( buff );
 			send( client, buff, str_len, 0);
 			while( ( n = read( fd_file, buff, SEND_BUF )) > 0 ) 
@@ -696,7 +709,7 @@ void *jabber_recieve_file_fd(void *arg)
 
 
 	int bytes = 0;
-	int counter = 0;
+	long int counter = 0;
 	while(1)
 	{
 		bytes = recv( sock, buff, SEND_BUF, 0 );
@@ -704,7 +717,8 @@ void *jabber_recieve_file_fd(void *arg)
 			break;
 		else
 		{
-			write(fd_file, buff, bytes);
+			if( write_all(fd_file, buff, bytes) != 0 )
+				break;
 			counter += bytes;
 			argument->callback(argument->rfile, counter, size, 0, 0);
 		}
@@ -741,54 +755,55 @@ void *jabber_recieve_file_fd_http(void *arg)
 	pthread_cleanup_push(cleanup_thread, argument);
 	pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
 	
-	char buff[SEND_BUF];
-	 
-	snprintf( buff, SEND_BUF, "GET %s HTTP/1.0\r\n\r\n", url );
+	char buff[SEND_BUF+1];
+	char *body = NULL, *length;
+	int bytes, have = 0, failed = 0;
+	long int counter = 0;
+
+	snprintf( buff, sizeof( buff ), "GET %s HTTP/1.0\r\n\r\n", url );
 	send( sock, buff, strlen(buff), 0 );
-	 
 
-	int but = recv( sock, buff, SEND_BUF, 0 );
-	if( strstr(buff, "200 OK" ) )
+	/* the header may arrive in several pieces */
+	buff[0] = 0;
+	while( have < SEND_BUF && ( bytes = recv( sock, buff+have, SEND_BUF-have, 0 ) ) > 0 )
 	{
-		char *length = strstr( buff, "Content-Length:" );
-		sscanf( length, "Content-Length: %d", &size );
-
-		int i = 0;
-		while(i < but-4)
-		{
-			if(buff[i] == '\r' && buff[i+1] == '\n' && buff[i+2] == '\r' && buff[i+3] == '\n' )
-			{
-				break;
-			}
-			i++;
-		}
-		i = i + 4;
-		int bytes = 0;
-		int counter = 0;
-
-		bytes = but-i;
-		write(fd_file, (buff+i), bytes);
-		counter += bytes;
-
-		while(1)
-		{
-			bytes = recv( sock, buff, SEND_BUF, 0 );
-			if( bytes < 1 )
-				break;
-			else
-			{
-				write(fd_file, buff, bytes);
-				counter += bytes;
-				argument->callback(argument->rfile, counter, size, 0, 0);
-			}
-
-		}
-		if( counter == size )
-			argument->callback(argument->rfile, counter, size, 1, 0);
-		else
-			argument->callback(argument->rfile, counter, size, 2, 0);
+		have += bytes;
+		buff[have] = 0;
+		if( ( body = strstr( buff, "\r\n\r\n" ) ) )
+			break;
 	}
-	 
+
+	if( body )
+	{
+		*body = 0;
+		body += 4;
+	}
+
+	if( body && strstr( buff, "200 OK" ) )
+	{
+		if( ( length = strstr( buff, "Content-Length:" ) ) )
+			sscanf( length, "Content-Length: %ld", &size );
+
+		bytes = have - ( body - buff );
+		if( bytes > 0 )
+		{
+			failed = write_all( fd_file, body, bytes );
+			counter += bytes;
+		}
+
+		while( !failed && ( bytes = recv( sock, buff, SEND_BUF, 0 ) ) > 0 )
+		{
+			if( ( failed = write_all( fd_file, buff, bytes ) ) )
+				break;
+			counter += bytes;
+			argument->callback( argument->rfile, counter, size, 0, 0 );
+		}
+
+		argument->callback( argument->rfile, counter, size, !failed && counter == size ? 1 : 2, 0 );
+	}
+	else
+		argument->callback( argument->rfile, 0, size, 2, 0 );
+
 	pthread_cleanup_pop(1);
  
 	pthread_exit(0);

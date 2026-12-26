@@ -64,17 +64,17 @@ class verticalmenu: public abstractuicontrol {
 	//   \008 == LRCORNER [ _| ]
 	//   \009 == URCORNER [ ^| ]
 
-	void additemf(const char *fmt, ...);
+	void additemf(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 	void additem(const string &text);
 
 	void additem(int color, void *ref, const string &text);
-	void additemf(int color, void *ref, const char *fmt, ...);
+	void additemf(int color, void *ref, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
 
 	void additem(int color, int ref, const string &text);
-	void additemf(int color, int ref, const char *fmt, ...);
+	void additemf(int color, int ref, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
 
 	void addline();
-	void addline(int color, const char *fmt = 0, ...);
+	void addline(int color, const char *fmt = 0, ...) __attribute__((format(printf, 3, 4)));
 
 	void clear();
 	void redraw();
@@ -134,8 +134,8 @@ class horizontalmenu: public abstractuicontrol {
 	horizontalmenu();
 	virtual ~horizontalmenu();
 
-	void additemf(int color, const char *fmt, ...);
-	void additemf(const char *fmt, ...);
+	void additemf(int color, const char *fmt, ...) __attribute__((format(printf, 3, 4)));
+	void additemf(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
 	void additem(int color, const string &text);
 	void additem(const string &text);

@@ -137,7 +137,8 @@ void msnhook::disconnect() {
     fonline = false;
     if(conn.connectionState() != MSN::NotificationServerConnection::NS_DISCONNECTED)
 	conn.disconnect();
-	clist.setoffline(mhook.proto);
+
+    clist.setoffline(mhook.proto);
     log(logDisconnected);
 }
 
@@ -301,7 +302,7 @@ int msnhook::findgroup(const imcontact &ic, string &gname) const {
     int gid = -1;
     icqcontact *c;
 
-    if(c = clist.get(ic)) {
+    if((c = clist.get(ic))) {
 	vector<icqgroup>::const_iterator ig = find(groups.begin(), groups.end(), c->getgroupid());
 	if(ig != groups.end()) {
 	    gname = ig->getname();
@@ -323,7 +324,7 @@ void msnhook::sendnewuser(const imcontact &ic) {
 	imcontact icc(nicktodisp(ic.nickname), msn);
 
 	if(icc.nickname != ic.nickname)
-	if(c = clist.get(ic)) {
+	if((c = clist.get(ic))) {
 	    c->setdesc(icc);
 	    c->setnick(icc.nickname);
 	    c->setdispnick(icc.nickname);
@@ -428,7 +429,7 @@ void msnhook::lookup(const imsearchparams &params, verticalmenu &dest) {
 	face.findready();
 
 	face.log(_("+ [msn] reverse users listing finished, %d found"),
-	    slst["RL"].size());
+	    (int) slst["RL"].size());
 
 	dest.redraw();
     }
@@ -568,7 +569,7 @@ void msnhook::statusupdate(string buddy, string friendlyname, imstatus status) {
     icqcontact *c = clist.get(ic);
     bool forcefetch;
 
-    if(forcefetch = !c)
+    if((forcefetch = !c))
 	c = clist.addnew(ic, false);
 
     if(!friendlyname.empty())
@@ -861,7 +862,7 @@ void msncallbacks::closingConnection(MSN::Connection * conn) {
 
     MSN::SwitchboardServerConnection *swc;
 
-    if(swc = dynamic_cast<MSN::SwitchboardServerConnection *>(conn)) {
+    if((swc = dynamic_cast<MSN::SwitchboardServerConnection *>(conn))) {
 	map<string, MSN::SwitchboardServerConnection *>::const_iterator ic = mhook.lconn.begin();
 	while(ic != mhook.lconn.end()) {
 	    if(swc == ic->second) {

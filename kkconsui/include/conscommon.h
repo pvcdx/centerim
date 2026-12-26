@@ -115,7 +115,7 @@ int emacsbind(int k);
 int getkey();
 int getctrlkeys();
 
-void kwriteatf(int x, int y, int c, const char *fmt, ...);
+void kwriteatf(int x, int y, int c, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
 void kwriteat(int x, int y, const char *msg, int c);
 void kgotoxy(int x, int y);
 void hidecursor();

@@ -115,7 +115,6 @@ icqcontact *icqcontacts::addnew(const imcontact &cinfo, bool notinlist, int agro
     c->save();
     add(c);
 
-    if(c)
     if(notinlist) {
 	c->excludefromlist();
 	abstracthook &h = gethook(cinfo.pname);
@@ -143,8 +142,8 @@ void icqcontacts::load() {
 
 //    empty();
 
-    if(d = opendir(conf->getdirname().c_str())) {
-	while(ent = readdir(d)) {
+    if((d = opendir(conf->getdirname().c_str()))) {
+	while((ent = readdir(d))) {
 	    dname = ent->d_name;
 	    tuname = conf->getdirname() + dname;
 

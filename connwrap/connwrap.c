@@ -87,7 +87,7 @@ static sslsock *addsock(int fd) {
 	gnutls_server_name_set(p->session, GNUTLS_NAME_DNS, servername, strlen(servername));
     gnutls_credentials_set (p->session, GNUTLS_CRD_CERTIFICATE, xcred);
     p->fd = fd;
-    gnutls_transport_set_ptr(p->session,(gnutls_transport_ptr_t)fd);
+    gnutls_transport_set_int(p->session, fd);
 #endif
 
     return p;
@@ -128,10 +128,24 @@ static char *bindaddr = 0, *proxyhost = 0, *proxyuser = 0, *proxypass = 0;
 static int proxyport = 3128;
 static int proxy_ssl = 0;
 
-#define SOCKOUT(s) write(sockfd, s, strlen(s))
+static int sockout(int fd, const char *s) {
+    size_t len = strlen(s);
+
+    while(len) {
+	ssize_t n = write(fd, s, len);
+	if(n < 0 && errno == EINTR) continue;
+	if(n <= 0) return -1;
+	s += n;
+	len -= n;
+    }
+
+    return 0;
+}
+
+#define SOCKOUT(s) do { if(!err) err = sockout(sockfd, s); } while(0)
 
 int cw_http_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen) {
-    int err, pos, fl;
+    int err, pos, nl, fl = 0;
     struct hostent *server;
     struct sockaddr_in paddr;
     char buf[512];
@@ -166,7 +180,7 @@ int cw_http_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen) {
 	char *ip = inet_ntoa(sin->sin_addr), c;
 	struct timeval tv;
 
-	sprintf(buf, "%d", ntohs(sin->sin_port));
+	snprintf(buf, sizeof(buf), "%d", ntohs(sin->sin_port));
 	SOCKOUT("CONNECT ");
 	SOCKOUT(ip);
 	SOCKOUT(":");
@@ -177,7 +191,7 @@ int cw_http_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen) {
 	    char *b;
 	    SOCKOUT("Proxy-Authorization: Basic ");
 
-	    sprintf(buf, "%s:%s", proxyuser, proxypass);
+	    snprintf(buf, sizeof(buf), "%s:%s", proxyuser, proxypass ? proxypass : "");
 	    b = cw_base64_encode(buf);
 	    SOCKOUT(b);
 	    free(b);
@@ -188,6 +202,7 @@ int cw_http_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen) {
 	SOCKOUT("\r\n");
 
 	buf[0] = 0;
+	pos = nl = 0;
 
 	while(err != -1) {
 	    FD_ZERO(&rfds);
@@ -205,13 +220,18 @@ int cw_http_connect(int sockfd, const struct sockaddr *serv_addr, int addrlen) {
 		if(!err) err = -1;
 
 		if(err != -1) {
-		    pos = strlen(buf);
-		    buf[pos] = c;
-		    buf[pos+1] = 0;
+		    /* only the status line matters; the rest of a long
+		       header is read, but not kept */
+		    if(pos < (int) sizeof(buf)-1) {
+			buf[pos++] = c;
+			buf[pos] = 0;
+		    }
 
-		    if(strlen(buf) > 4)
-		    if(!strcmp(buf+strlen(buf)-4, "\r\n\r\n"))
-			break;
+		    if(c == '\n') {
+			if(++nl == 2) break;
+		    } else if(c != '\r') {
+			nl = 0;
+		    }
 		}
 	    }
 	}
@@ -449,7 +469,7 @@ int cw_write(int fd, const void *buf, int count, int ssl) {
            return ret;
      }
 #elif defined(HAVE_OPENSSL)
-     if(p = getsock(fd))
+     if((p = getsock(fd)))
 	return SSL_write(p->ssl, buf, count);
 #endif
     return write(fd, buf, count);
@@ -470,7 +490,7 @@ int cw_read(int fd, void *buf, int count, int ssl) {
        return ret;
        }
 #elif defined(HAVE_OPENSSL)
-     if(p = getsock(fd))
+     if((p = getsock(fd)))
 	return SSL_read(p->ssl, buf, count);
 #endif
     return read(fd, buf, count);
@@ -511,37 +531,28 @@ void cw_setproxy(const char *aproxyhost, int aproxyport, const char *aproxyuser,
     proxyport = aproxyport;
 }
 
+/* RFC 4648 */
 char *cw_base64_encode(const char *in) {
-    static char base64digits[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._";
+    static const char digits[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-    int j = 0;
-    int inlen = strlen(in);
-    char *out = (char *) malloc(inlen*4+1), c;
+    const unsigned char *p = (const unsigned char *) in;
+    size_t len = strlen(in);
+    char *out = (char *) malloc((len+2)/3*4+1), *o = out;
 
-    for(out[0] = 0; inlen >= 3; inlen -= 3) {
-	strncat(out, &base64digits[ in[j] >> 2 ], 1);
-	strncat(out, &base64digits[ ((in[j] << 4) & 0x30) | (in[j+1] >> 4) ], 1);
-	strncat(out, &base64digits[ ((in[j+1] << 2) & 0x3c) | (in[j+2] >> 6) ], 1);
-	strncat(out, &base64digits[ in[j+2] & 0x3f ], 1);
-	j += 3;
+    for(; len >= 3; len -= 3, p += 3) {
+	*o++ = digits[p[0] >> 2];
+	*o++ = digits[((p[0] << 4) & 0x30) | (p[1] >> 4)];
+	*o++ = digits[((p[1] << 2) & 0x3c) | (p[2] >> 6)];
+	*o++ = digits[p[2] & 0x3f];
     }
 
-    if(inlen > 0) {
-	unsigned char fragment;
-
-	strncat(out, &base64digits[in[j] >> 2], 1);
-	fragment = (in[j] << 4) & 0x30;
-
-	if(inlen > 1)
-	    fragment |= in[j+1] >> 4;
-
-	strncat(out, &base64digits[fragment], 1);
-
-	c = (inlen < 2) ? '-' : base64digits[ (in[j+1] << 2) & 0x3c ];
-	strncat(out, &c, 1);
-	c = '-';
-	strncat(out, &c, 1);
+    if(len) {
+	*o++ = digits[p[0] >> 2];
+	*o++ = digits[((p[0] << 4) & 0x30) | (len > 1 ? p[1] >> 4 : 0)];
+	*o++ = len > 1 ? digits[(p[1] << 2) & 0x3c] : '=';
+	*o++ = '=';
     }
-    
+
+    *o = 0;
     return out;
 }

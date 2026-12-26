@@ -109,7 +109,7 @@ class yahoohook: public abstracthook {
 	static void got_buzz(int id, const char *me, const char *who, long tm);
 	static void got_ft_data(int id, const unsigned char *in, int len, void *data);
 	
-	static int ylog(const char *fmt, ...);
+	static int ylog(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 
 	static int add_handler(int id, void *fd, yahoo_input_condition cond, void *data);
 	static void remove_handler(int id, int tag);

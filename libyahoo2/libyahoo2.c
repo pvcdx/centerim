@@ -971,7 +971,6 @@ static void yahoo_process_conference(struct yahoo_input_data *yid,
 		if (pair->key == 14)	/* decline/conf message */
 			msg = pair->value;
 
-		if (pair->key == 13) ;
 		if (pair->key == 16)	/* error */
 			msg = pair->value;
 
@@ -1605,8 +1604,8 @@ static void yahoo_process_picture_checksum(struct yahoo_input_data *yid,
 	struct yahoo_packet *pkt)
 {
 	struct yahoo_data *yd = yid->yd;
-	char *from;
-	char *to;
+	char *from = NULL;
+	char *to = NULL;
 	int checksum = 0;
 	YList *l;
 
@@ -1636,9 +1635,9 @@ static void yahoo_process_picture(struct yahoo_input_data *yid,
 	struct yahoo_packet *pkt)
 {
 	struct yahoo_data *yd = yid->yd;
-	char *url;
-	char *from;
-	char *to;
+	char *url = NULL;
+	char *from = NULL;
+	char *to = NULL;
 	int status = 0;
 	int checksum = 0;
 	YList *l;
@@ -1683,7 +1682,7 @@ static void yahoo_process_picture_upload(struct yahoo_input_data *yid,
 {
 	struct yahoo_data *yd = yid->yd;
 	YList *l;
-	char *url;
+	char *url = NULL;
 
 	if (pkt->status != 1)
 		return;		/* something went wrong */
@@ -3696,7 +3695,8 @@ void yahoo_send_im(int id, const char *from, const char *who, const char *what,
 
 	yd = yid->yd;
 
-	pkt = yahoo_packet_new(YAHOO_SERVICE_MESSAGE, YAHOO_STATUS_OFFLINE,
+	pkt = yahoo_packet_new(YAHOO_SERVICE_MESSAGE,
+		(enum ypacket_status)YAHOO_STATUS_OFFLINE,
 		yd->session_id);
 
 	snprintf(pic_str, sizeof(pic_str), "%d", picture);
@@ -3768,7 +3768,7 @@ void yahoo_set_away(int id, enum yahoo_status state, const char *msg, int away)
 	/* Thank you libpurple :) */
 	if (yd->current_status == YAHOO_STATUS_INVISIBLE) {
 		pkt = yahoo_packet_new(YAHOO_SERVICE_Y6_VISIBLE_TOGGLE,
-			YAHOO_STATUS_AVAILABLE, 0);
+			(enum ypacket_status)YAHOO_STATUS_AVAILABLE, 0);
 		yahoo_packet_hash(pkt, 13, "2");
 		yahoo_send_packet(yid, pkt, 0);
 		yahoo_packet_free(pkt);
@@ -3777,7 +3777,7 @@ void yahoo_set_away(int id, enum yahoo_status state, const char *msg, int away)
 	}
 
 	pkt = yahoo_packet_new(YAHOO_SERVICE_Y6_STATUS_UPDATE,
-		yd->current_status, yd->session_id);
+		(enum ypacket_status)yd->current_status, yd->session_id);
 	snprintf(s, sizeof(s), "%d", yd->current_status);
 	yahoo_packet_hash(pkt, 10, s);
 
@@ -3794,7 +3794,7 @@ void yahoo_set_away(int id, enum yahoo_status state, const char *msg, int away)
 
 	if (old_status == YAHOO_STATUS_INVISIBLE) {
 		pkt = yahoo_packet_new(YAHOO_SERVICE_Y6_VISIBLE_TOGGLE,
-			YAHOO_STATUS_AVAILABLE, 0);
+			(enum ypacket_status)YAHOO_STATUS_AVAILABLE, 0);
 		yahoo_packet_hash(pkt, 13, "1");
 		yahoo_send_packet(yid, pkt, 0);
 		yahoo_packet_free(pkt);
@@ -4753,6 +4753,7 @@ static void yahoo_search_internal(int id, int t, const char *text, int g,
 	struct yahoo_input_data *yid;
 	char url[1024];
 	char buff[1024];
+	char page[64];
 	char *ctext, *p;
 
 	if (!yd)
@@ -4767,7 +4768,7 @@ static void yahoo_search_internal(int id, int t, const char *text, int g,
 	   .ar=1 - 13-18, 2 - 18-25, 3 - 25-35, 4 - 35-50, 5 - 50-70, 6 - 70+
 	 */
 
-	snprintf(buff, sizeof(buff), "&.sq=%%20&.tt=%d&.ss=%d", total,
+	snprintf(page, sizeof(page), "&.sq=%%20&.tt=%d&.ss=%d", total,
 		startpos);
 
 	ctext = strdup(text);
@@ -4777,7 +4778,7 @@ static void yahoo_search_internal(int id, int t, const char *text, int g,
 	snprintf(url, 1024,
 		"http://members.yahoo.com/interests?.oc=m&.kw=%s&.sb=%d&.g=%d&.ar=0%s%s%s",
 		ctext, t, g, photo ? "&.p=y" : "", yahoo_only ? "&.pg=y" : "",
-		startpos ? buff : "");
+		startpos ? page : "");
 
 	FREE(ctext);
 

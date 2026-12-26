@@ -39,7 +39,7 @@ int noptions, int tcolor, const char *tfmt, ...) {
     if(tfmt) {
 	va_list ap;
 	va_start(ap, tfmt);
-	vsprintf(buf, tfmt, ap);
+	vsnprintf(buf, sizeof(buf), tfmt, ap);
 	va_end(ap);
 	set_title(tcolor, buf);
     }
@@ -84,7 +84,7 @@ void textwindow::set_titlef(int color, const char *fmt, ...) {
     char buf[10240];
 
     va_start(ap, fmt);
-    vsprintf(buf, fmt, ap);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
 
     set_title(color, buf);
@@ -106,7 +106,7 @@ void textwindow::writef(int x, int y, const char *fmt, ...) {
     va_list ap;
 
     va_start(ap, fmt);
-    vsprintf(buf, fmt, ap);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
 
     write(x, y, wc, buf);
@@ -117,7 +117,7 @@ void textwindow::writef(int x, int y, int c, const char *fmt, ...) {
     va_list ap;
 
     va_start(ap, fmt);
-    vsprintf(buf, fmt, ap);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
 
     write(x, y, c, buf);

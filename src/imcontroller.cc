@@ -69,7 +69,7 @@ bool imcontroller::regdialog(protocolname pname) {
 	clr(cp_dialog_highlight), clr(cp_dialog_text)));
 
     db.setbar(new horizontalbar(clr(cp_dialog_text), clr(cp_dialog_selected),
-	_("Change"), _("Go ahead"), 0));
+	_("Change"), _("Go ahead"), (char *) 0));
 
     db.addautokeys();
     treeview &t = *db.gettree();
@@ -132,7 +132,7 @@ bool imcontroller::uinreg(icqconf::imaccount &account) {
     bool fin, success;
     abstracthook &hook = gethook(account.pname);
 
-    if(success = regdialog(account.pname)) {
+    if((success = regdialog(account.pname))) {
 	unlink((conf->getdirname() + conf->getprotocolname(account.pname) + "-infoset").c_str());
 	face.progress.show(_(" Registration progress "));
 
@@ -147,8 +147,8 @@ bool imcontroller::uinreg(icqconf::imaccount &account) {
 			fin = hook.regattempt(ruin, rpasswd, remail);
 
 			if(!fin) {
-			    if(fin = (face.ask(_("Timed out waiting for a new uin. Retry?"),
-			    ASK_YES | ASK_NO, ASK_YES) == ASK_NO)) {
+			    if((fin = (face.ask(_("Timed out waiting for a new uin. Retry?"),
+			    ASK_YES | ASK_NO, ASK_YES) == ASK_NO))) {
 				success = false;
 			    } else {
 				face.progress.log(_("Retrying.."));
@@ -157,7 +157,7 @@ bool imcontroller::uinreg(icqconf::imaccount &account) {
 		    }
 
 		    if(success) {
-			face.progress.log(_("New UIN received, %lu"), ruin);
+			face.progress.log(_("New UIN received, %lu"), (unsigned long) ruin);
 			account.uin = ruin;
 			account.password = rpasswd;
 
@@ -193,14 +193,14 @@ bool imcontroller::jabberregistration(icqconf::imaccount &account) {
     string err;
     int pos;
 
-    if(success = regdialog(account.pname)) {
+    if((success = regdialog(account.pname))) {
 	unlink((conf->getdirname() + "jabber-infoset").c_str());
 	face.progress.show(_(" Registration progress "));
 
 	face.progress.log(_("Trying to register %s at %s ..."),
 	    rnick.c_str(), rserver.c_str());
 
-	if(success = jhook.regnick(rnick, rpasswd, rserver, err)) {
+	if((success = jhook.regnick(rnick, rpasswd, rserver, err))) {
 	    account.nickname = rnick;
 	    account.password = rpasswd;
 	    account.server = rserver;
@@ -345,6 +345,8 @@ void imcontroller::updateinfo(icqconf::imaccount &account) {
 	case msn: msnupdateprofile(); break;
 	case jabber: jabberupdateprofile(); break;
 	case gadu: gaduupdateprofile(); break;
+	default:
+	    break;
     }
 }
 
@@ -442,7 +444,7 @@ bool imsearchparams::load(const string &prname) {
 	while(!f.eof()) {
 	    getstring(f, buf);
 
-	    if(r = (getword(buf, "\t") == prname)) {
+	    if((r = (getword(buf, "\t") == prname))) {
 		pname = (protocolname) strtoul(getfield(buf).c_str(), 0, 0);
 		onlineonly = getfield(buf) == "1";
 		uin = strtoul(getfield(buf).c_str(), 0, 0);

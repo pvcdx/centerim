@@ -1,3 +1,28 @@
+2026-12-26  4.24.1
+
+	No compiler warnings any more with GCC 13/14 and Clang 18, ICQ, AIM,
+	Yahoo! and MSN included. The functions that take a printf format are
+	marked, so that the compiler checks their arguments
+
+	Fixed: Matrix, Mastodon, Telegram and Signal were missing in the list
+	of networks when changing the status
+
+	Fixed: a '%' in a contact's name was taken as a format in the list of
+	OTR keys, and in Yahoo! mail notifications
+
+	Fixed: a long answer from an HTTP proxy overran a buffer, and the
+	proxy password was sent in a wrong encoding
+
+	Fixed: receiving a file by HTTP over Jabber crashed on an incomplete
+	answer; sizes were read wrongly on 64-bit systems. An avatar that
+	can't be read isn't sent as an empty one
+
+	Fixed: inserting a line longer than 1024 characters, or deleting an
+	empty block, wrote outside of memory in the editor
+
+	Fixed: the Gadu-Gadu registration token could hang the program, raw IRC
+	commands corrupted memory, a pipe to external actions was closed twice
+
 2026-12-26  4.24.0
 
 	Jabber: new connection and login code. STARTTLS, direct TLS, checking

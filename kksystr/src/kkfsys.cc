@@ -30,8 +30,7 @@ unsigned long kfilesize(char *fname) {
 }
 
 void freads(FILE *f, char *s, int maxlen) {
-    s[0] = 0;
-    fgets(s, maxlen, f);
+    if(!fgets(s, maxlen, f)) s[0] = 0;
 
     for(int i = strlen(s)-1; ; i--)
     if(i >= 0 && strchr("\r\n", s[i])) s[i] = 0; else break;
@@ -42,8 +41,8 @@ int fcopy(const char *source, const char *dest) {
     int ret = -1, bc;
     char buf[8192];
 
-    if(inpf = fopen(source, "r")) {
-	if(outf = fopen(dest, "w")) {
+    if((inpf = fopen(source, "r"))) {
+	if((outf = fopen(dest, "w"))) {
 	    ret = bc = 0;
 	    
 	    while((bc = fread(buf, 1, 8192, inpf))) {
@@ -109,7 +108,7 @@ int stubnftw(const char *dir, int (*fn)(const char *file, const struct stat *sb,
 
     if(!flags) {
 	stepftw(dir, &stopwalk, fn);
-    } else if(dr = opendir(dir)) {
+    } else if((dr = opendir(dir))) {
 	while((ent = readdir(dr)) && !stopwalk) {
 	    if( !strcmp(ent->d_name, ".") ||
 		!strcmp(ent->d_name, "..")) continue;
@@ -178,7 +177,7 @@ bool samefile(const string &fname1, const string &fname2) {
     bool r;
     struct stat st1, st2;
 
-    if(r = !stat(fname1.c_str(), &st1) && !stat(fname2.c_str(), &st2)) {
+    if((r = !stat(fname1.c_str(), &st1) && !stat(fname2.c_str(), &st2))) {
 	r = st1.st_ino == st2.st_ino;
     } else {
 	r = fname1 == fname2;
@@ -204,8 +203,8 @@ vector<string> filefind(const string &mask, const string &aroot, int mode) {
     if(root.substr(root.size()-1) != "/") root += "/";
 
     if(!regcomp(&r, mask.c_str(), REG_EXTENDED)) {
-	if(d = opendir(root.c_str())) {
-	    while(de = readdir(d)) {
+	if((d = opendir(root.c_str()))) {
+	    while((de = readdir(d))) {
 		fname = de->d_name;
 		if((fname != ".") && (fname != "..")) {
 		    fname = root + fname;
@@ -233,4 +232,39 @@ vector<string> filefind(const string &mask, const string &aroot, int mode) {
     }
 
     return lst;
+}
+
+bool writeall(int fd, const void *data, size_t len) {
+    const char *p = (const char *) data;
+
+    while(len) {
+	ssize_t n = write(fd, p, len);
+
+	if(n < 0 && errno == EINTR) continue;
+	if(n <= 0) return false;
+
+	p += n;
+	len -= n;
+    }
+
+    return true;
+}
+
+bool readfile(const string &fname, string &data) {
+    struct stat st;
+    char buf[4096];
+    size_t n;
+
+    data = "";
+
+    if(stat(fname.c_str(), &st) || !S_ISREG(st.st_mode)) return false;
+
+    FILE *f = fopen(fname.c_str(), "r");
+    if(!f) return false;
+
+    while((n = fread(buf, 1, sizeof(buf), f)) > 0) data.append(buf, n);
+
+    bool ok = !ferror(f);
+    fclose(f);
+    return ok;
 }

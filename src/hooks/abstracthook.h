@@ -88,7 +88,7 @@ class abstracthook {
 	string ruscrlfconv(const string &tdir, const string &text);
 
 	void requestfromfound(const imcontact &ic);
-	void log(logevent ev, ...);
+	void log(int ev, ...);	// a logevent; va_start needs an int
 
 	struct Country_struct {
 	    char *name;

@@ -306,6 +306,7 @@ namespace sigslot {
 	class _connection_base0
 	{
 	public:
+		virtual ~_connection_base0() {}
 		virtual has_slots<mt_policy>* getdest() const = 0;
 		virtual void emit() = 0;
 		virtual _connection_base0<mt_policy>* clone() = 0;
@@ -316,6 +317,7 @@ namespace sigslot {
 	class _connection_base1
 	{
 	public:
+		virtual ~_connection_base1() {}
 		virtual has_slots<mt_policy>* getdest() const = 0;
 		virtual void emit(arg1_type) = 0;
 		virtual _connection_base1<arg1_type, mt_policy>* clone() = 0;
@@ -326,6 +328,7 @@ namespace sigslot {
 	class _connection_base2
 	{
 	public:
+		virtual ~_connection_base2() {}
 		virtual has_slots<mt_policy>* getdest() const = 0;
 		virtual void emit(arg1_type, arg2_type) = 0;
 		virtual _connection_base2<arg1_type, arg2_type, mt_policy>* clone() = 0;

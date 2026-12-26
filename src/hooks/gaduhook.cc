@@ -461,7 +461,7 @@ void gaduhook::lookup(const imsearchparams &params, verticalmenu &dest) {
 void gaduhook::sendupdateuserinfo(const icqcontact &c) {
     gg_pubdir50_t req;
 
-    if(req = gg_pubdir50_new(GG_PUBDIR50_WRITE)) {
+    if((req = gg_pubdir50_new(GG_PUBDIR50_WRITE))) {
 	icqcontact::basicinfo bi = c.getbasicinfo();
 	icqcontact::moreinfo mi = c.getmoreinfo();
 
@@ -476,6 +476,8 @@ void gaduhook::sendupdateuserinfo(const icqcontact &c) {
 		break;
 	    case genderFemale:
 		gg_pubdir50_add(req, GG_PUBDIR50_GENDER, GG_PUBDIR50_GENDER_SET_FEMALE);
+		break;
+	    default:
 		break;
 	}
 
@@ -891,7 +893,6 @@ static char *token_ocr(const char *ocr, int width, int height, int length) {
 string gaduhook::handletoken(struct gg_http *h) {
     struct gg_token *t;
     string fname, r;
-    char *tmpfilep = NULL;
 
     if(!h)
 	return "";
@@ -905,27 +906,16 @@ string gaduhook::handletoken(struct gg_http *h) {
     if(!(t = (struct gg_token *) h->data) || !h->body)
 	return "";
 
-    do {
-	while (tmpfilep == NULL) {
-	    char tmpnam[PATH_MAX];
-	    int tmpfiledes;
-	    char * tmpdir = getenv("TMPDIR");
+    const char *tmpdir = getenv("TMPDIR");
+    string tmpl = (string) (tmpdir && *tmpdir ? tmpdir : "/tmp") + "/gg.token.XXXXXX";
+    vector<char> tmpnam(tmpl.c_str(), tmpl.c_str()+tmpl.size()+1);
+    int tmpfiledes = mkstemp(&tmpnam[0]);
 
-	    if (!tmpdir)
-		tmpdir = "/tmp";
+    if(tmpfiledes == -1)
+	return "";
 
-		strncat(tmpnam, "/gg.token.XXXXXX", sizeof(tmpnam)-strlen(tmpnam)-1);
-
-	    if ((tmpfiledes = mkstemp (tmpnam)) == -1) {
-		tmpfilep = NULL;
-	    } else {
-		tmpfilep = tmpnam;
-		close (tmpfiledes);
-	    }
-	    fname = tmpnam;
-	}
-
-    } while(!access(fname.c_str(), F_OK));
+    close(tmpfiledes);
+    fname = &tmpnam[0];
 
     ofstream bf(fname.c_str());
 

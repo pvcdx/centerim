@@ -153,7 +153,7 @@ void xmlnode_put_expat_attribs(xmlnode owner, const char** atts)
 {
     int i = 0;
     if (atts == NULL) return;
-    while (atts[i] != '\0')
+    while (atts[i] != NULL)
     {
         xmlnode_put_attrib(owner, atts[i], atts[i+1]);
         i += 2;

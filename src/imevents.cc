@@ -297,6 +297,8 @@ imauthorization::imauthorization(const imcontact &acont, imdirection adirection,
     switch(adirection) {
 	case outgoing: text = conf->getDefaultAuthMessage(); break;
 	case incoming: text = _("Empty authorization request message"); break;
+	default:
+	    break;
     }
 
 }

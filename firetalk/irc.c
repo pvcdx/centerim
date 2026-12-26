@@ -197,7 +197,7 @@ static fte_t
 	return(irc_isnickfirst(c) || isdigit(c) || (c == '-'));
 }
 
-static char *irc_html_to_irc(const char *const string) {
+static const char *irc_html_to_irc(const char *const string) {
 	return string;
 /*
 	static char *output = NULL;
@@ -331,7 +331,7 @@ static const char *irc_mIRC_to_html(const char *const string, size_t *pos) {
 		return("#000000");
 }
 
-static char *irc_irc_to_html(const char *const string) {
+static const char *irc_irc_to_html(const char *const string) {
 	return string;
 /*
 	static char *output = NULL;
@@ -1285,7 +1285,7 @@ static fte_t irc_got_data_parse(irc_conn_t *c, char **args) {
 			goto unhandled;
 
 		if (numeric == 311) { /* RPL_WHOISUSER */
-			char	*gecos = irc_irc_to_html(args[7]);
+			const char	*gecos = irc_irc_to_html(args[7]);
 			int	i;
 
 			for (i = 0; gecos[i] != 0; i++)
@@ -1623,47 +1623,47 @@ static char *irc_ctcp_encode(irc_conn_t *c, const char *const command, const cha
 }
 
 const firetalk_protocol_t firetalk_protocol_irc = {
-	strprotocol:		"IRC",
-	default_server:		"irc.n.ml.org",
-	default_port:		6667,
-	default_buffersize:	1024/2,
-	periodic:		irc_periodic,
-	preselect:		irc_preselect,
-	postselect:		irc_postselect,
-	got_data:		irc_got_data,
-	got_data_connecting:	irc_got_data_connecting,
-	comparenicks:		irc_compare_nicks,
-	isprintable:		irc_isprint,
-	disconnect:		irc_disconnect,
-	signon:			irc_signon,
-	get_info:		irc_get_info,
-	set_info:		irc_set_info,
-	set_away:		irc_set_away,
-	set_nickname:		irc_set_nickname,
-	set_password:		irc_set_password,
-	im_add_buddy:		irc_im_add_buddy,
-	im_remove_buddy:	irc_im_remove_buddy,
-	im_add_deny:		irc_im_add_deny,
-	im_remove_deny:		irc_im_remove_deny,
-	im_upload_buddies:	irc_im_upload_buddies,
-	im_upload_denies:	irc_im_upload_denies,
-	im_send_message:	irc_im_send_message,
-	im_send_action:		irc_im_send_action,
-	im_evil:		irc_im_evil,
-	chat_join:		irc_chat_join,
-	chat_part:		irc_chat_part,
-	chat_invite:		irc_chat_invite,
-	chat_set_topic:		irc_chat_set_topic,
-	chat_op:		irc_chat_op,
-	chat_deop:		irc_chat_deop,
-	chat_kick:		irc_chat_kick,
-	chat_send_message:	irc_chat_send_message,
-	chat_send_action:	irc_chat_send_action,
+	.strprotocol = 		"IRC",
+	.default_server = 		"irc.n.ml.org",
+	.default_port = 		6667,
+	.default_buffersize = 	1024/2,
+	.periodic = 		irc_periodic,
+	.preselect = 		irc_preselect,
+	.postselect = 		irc_postselect,
+	.got_data = 		irc_got_data,
+	.got_data_connecting = 	irc_got_data_connecting,
+	.comparenicks = 		irc_compare_nicks,
+	.isprintable = 		irc_isprint,
+	.disconnect = 		irc_disconnect,
+	.signon = 			irc_signon,
+	.get_info = 		irc_get_info,
+	.set_info = 		irc_set_info,
+	.set_away = 		irc_set_away,
+	.set_nickname = 		irc_set_nickname,
+	.set_password = 		irc_set_password,
+	.im_add_buddy = 		irc_im_add_buddy,
+	.im_remove_buddy = 	irc_im_remove_buddy,
+	.im_add_deny = 		irc_im_add_deny,
+	.im_remove_deny = 		irc_im_remove_deny,
+	.im_upload_buddies = 	irc_im_upload_buddies,
+	.im_upload_denies = 	irc_im_upload_denies,
+	.im_send_message = 	irc_im_send_message,
+	.im_send_action = 		irc_im_send_action,
+	.im_evil = 		irc_im_evil,
+	.chat_join = 		irc_chat_join,
+	.chat_part = 		irc_chat_part,
+	.chat_invite = 		irc_chat_invite,
+	.chat_set_topic = 		irc_chat_set_topic,
+	.chat_op = 		irc_chat_op,
+	.chat_deop = 		irc_chat_deop,
+	.chat_kick = 		irc_chat_kick,
+	.chat_send_message = 	irc_chat_send_message,
+	.chat_send_action = 	irc_chat_send_action,
 //	subcode_send_request:	irc_subcode_send_request,
 //	subcode_send_reply:	irc_subcode_send_reply,
-	subcode_encode:		irc_ctcp_encode,
-	set_privacy:		irc_set_privacy,
-	room_normalize:		irc_normalize_room_name,
-	create_handle:		irc_create_handle,
-	destroy_handle:		irc_destroy_handle,
+	.subcode_encode = 		irc_ctcp_encode,
+	.set_privacy = 		irc_set_privacy,
+	.room_normalize = 		irc_normalize_room_name,
+	.create_handle = 		irc_create_handle,
+	.destroy_handle = 		irc_destroy_handle,
 };

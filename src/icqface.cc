@@ -51,6 +51,8 @@ const char *strgender(imgender g) {
     switch(g) {
 	case genderMale: return _("Male");
 	case genderFemale: return _("Female");
+	default:
+	    break;
     }
 
     return _("Not specified");
@@ -68,6 +70,8 @@ const char *geteventviewresult(icqface::eventviewresult r) {
 	case icqface::info: return _("User info");
 	case icqface::add: return _("Add");
 	case icqface::prev: return _("Prev");
+	default:
+	    break;
     }
 
     return "";
@@ -78,6 +82,8 @@ const char *strregsound(icqconf::regsound s) {
 	case icqconf::rscard: return _("sound card");
 	case icqconf::rsspeaker: return _("speaker");
 	case icqconf::rsdisable: return _("disable");
+	default:
+	    break;
     }
 
     return _("don't change");
@@ -87,6 +93,8 @@ const char *strregcolor(icqconf::regcolor c) {
     switch(c) {
 	case icqconf::rcdark: return _("dark");
 	case icqconf::rcblue: return _("blue");
+	default:
+	    break;
     }
 
     return _("don't change");
@@ -105,7 +113,7 @@ const char *strint(unsigned int i) {
     static char buf[64];
 
     if(i) {
-	snprintf(buf, sizeof(buf), "%lu", i);
+	snprintf(buf, sizeof(buf), "%u", i);
     } else {
 	buf[0] = 0;
     }
@@ -117,6 +125,8 @@ const char *strgroupmode(icqconf::groupmode gmode) {
     switch(gmode) {
 	case icqconf::group1: return _("mode 1");
 	case icqconf::group2: return _("mode 2");
+	default:
+	    break;
     }
 
     return _("no");
@@ -246,7 +256,7 @@ void icqface::showtopbar() {
 
     attrset(conf->getcolor(cp_status));
     mvhline(0, 0, ' ', COLS);
-    mvprintw(0, 0, _(" CENTERIM %s  UNSENT: %lu"), centerim::version, em.getunsentcount());
+    mvprintw(0, 0, _(" CENTERIM %s  UNSENT: %lu"), centerim::version, (unsigned long) em.getunsentcount());
     mvprintw(0, COLS-buf.size()-1, "%s", buf.c_str());
 }
 
@@ -557,6 +567,8 @@ icqcontact *icqface::mainloop(int &action) {
 		    switch(c->getdesc().pname) {
 			case infocard: action = ACT_SMS; break;
 			case livejournal: action = ACT_LJ; break;
+			default:
+			    break;
 		    }
 		}
 
@@ -642,7 +654,7 @@ icqcontact *icqface::mainloop(int &action) {
 }
 
 void icqface::fillcontactlist() {
-    int i, nnode, ngroup, prevgid, n, nonline;
+    int i, nnode, ngroup, prevgid, n, nonline = 0;
     string dnick;
     icqcontact *c;
     icqcontact::basicinfo bi;
@@ -965,7 +977,7 @@ bool icqface::findresults(const imsearchparams &sp, bool fauto) {
 		case 1:
 		    if(r) {
 			bool existed;
-			if(c = (icqcontact *) db.getmenu()->getref(r-1)) {
+			if((c = (icqcontact *) db.getmenu()->getref(r-1))) {
 			    imcontact cont = c->getdesc();
 			    existed = (c = clist.get(cont));
 			    if(!existed) c = clist.addnew(cont);
@@ -1398,7 +1410,7 @@ void icqface::inforss(dialogbox &db, icqcontact *c) {
     char buf[512];
 
     if(mi.checkfreq) {
-	snprintf(buf, sizeof(buf), _("%lu minutes"), mi.checkfreq);
+	snprintf(buf, sizeof(buf), _("%lu minutes"), (unsigned long) mi.checkfreq);
 	freq = buf;
 	if(mi.checklast) next = strdateandtime(mi.checklast+mi.checkfreq*60);
 	    else next = _("Now");
@@ -1579,7 +1591,11 @@ void icqface::makeprotocolmenu(verticalmenu &m) {
 	"",
 	_(" [lj] LiveJournal"),
 	_(" [gg] Gadu-Gadu"),
-	""
+	"",
+	" [matrix] Matrix",
+	" [mastodon] Mastodon",
+	" [telegram] Telegram",
+	" [signal] Signal"
     };
 
     for(ipname = icq; ipname != protocolname_size; ipname++) {
@@ -1598,7 +1614,7 @@ bool icqface::changestatus(vector<protocolname> &pnames, imstatus &st) {
 
     vector<imstatus> mst;
     vector<imstatus>::iterator im;
-    protocolname pname, onechoice;
+    protocolname pname, onechoice = infocard;
 
     m.setwindow(textwindow(sizeWArea.x1, sizeWArea.y1, sizeWArea.x1+27,
 	sizeWArea.y1+9, conf->getcolor(cp_main_text)));
@@ -1631,7 +1647,7 @@ bool icqface::changestatus(vector<protocolname> &pnames, imstatus &st) {
 	m.close();
     }
 
-    if(r = i) {
+    if((r = i)) {
 	switch(choice) {
 	    case -1:
 		for(pname = icq; pname != protocolname_size; pname++)
@@ -1681,7 +1697,7 @@ bool icqface::changestatus(vector<protocolname> &pnames, imstatus &st) {
 	i = m.open();
 	m.close();
 
-	if(r = i) {
+	if((r = i)) {
 	    st = (imstatus) ((intptr_t) m.getref(i-1));
 	}
     }
@@ -1974,11 +1990,11 @@ void icqface::modelist(contactstatus cs) {
 		muins.clear();
 
 		if(multicontacts(_("Select contacts to add to the list"), ps, cs)) {
-		    bool removecl;
+		    bool removecl = false;
 
 		    if(cs == csignore) {
 			char buf[512];
-			snprintf(buf, sizeof(buf), _("Remove the %d contacts from the contact list as well?"), muins.size());
+			snprintf(buf, sizeof(buf), _("Remove the %d contacts from the contact list as well?"), (int) muins.size());
 			removecl = face.ask(buf, ASK_YES | ASK_NO, ASK_NO) == ASK_YES;
 		    }
 
@@ -1999,7 +2015,7 @@ void icqface::modelist(contactstatus cs) {
 		db.getmenu()->redraw();
 		break;
 	    case 3:
-		if(c = cicq.addcontact(it.getdesc())) {
+		if((c = cicq.addcontact(it.getdesc()))) {
 		    c->setdispnick(it.getnick());
 		    lst.del(it.getdesc(), cs);
 		    lst.fillmenu(db.getmenu(), cs);
@@ -2389,7 +2405,7 @@ void icqface::showextractedurls() {
 	for(i = extractedurls.begin(); i != extractedurls.end(); ++i)
 	    m.additem(" " + *i);
 
-	if(n = m.open())
+	if((n = m.open()))
 	    conf->execaction("openurl", extractedurls[n-1]);
 
 	restoreworkarea();
@@ -2492,7 +2508,7 @@ bool icqface::eventedit(imevent &ev) {
 	char *p = editor.save("\r\n");
 	*m = immessage(ev.getcontact(), imevent::outgoing, p);
 
-	if(c = clist.get(ev.getcontact()))
+	if((c = clist.get(ev.getcontact())))
 	    c->setpostponed(r ? "" : p);
 	free (p);
 
@@ -2517,7 +2533,7 @@ bool icqface::eventedit(imevent &ev) {
 		  continue;
 		}
 
-	    if(c = clist.get(ev.getcontact()))
+	    if((c = clist.get(ev.getcontact())))
 		c->setpostponed(r ? "" : p);
 
 	    free(p);
@@ -2563,7 +2579,7 @@ bool icqface::eventedit(imevent &ev) {
 	cstring_ptr p(editor.save("\r\n"));
 	*m = imsms(ev.getcontact(), imevent::outgoing, p.get(), m->getphone());
 
-	if(c = clist.get(ev.getcontact()))
+	if((c = clist.get(ev.getcontact())))
 	    c->setpostponed(r ? "" : p.get());
 
     } else if(ev.gettype() == imevent::authorization) {
@@ -2830,6 +2846,8 @@ void icqface::renderchathistory() {
 	    case imevent::outgoing:
 		attrset(conf->getcolor(cp_main_history_outgoing));
 		break;
+	    default:
+		break;
 	}
 
 	for(il = ir->second.rbegin(); il != ir->second.rend() && count < chatlines; ++il) {
@@ -2859,7 +2877,7 @@ void icqface::peerinfo(int line, const imcontact &ic) {
     }
 
 #ifdef HAVE_GPGME
-    if(pgpon = pgp.enabled(passinfo))
+    if((pgpon = pgp.enabled(passinfo)))
 	text += string(4, ' ');
 #endif
 
@@ -3135,6 +3153,8 @@ vector<eventviewresult> abuttons, bool nobuttons) {
 	    title_event = _("Incoming %s from %s");
 	    title_timestamp = _("Received on %s");
 	    break;
+	default:
+	    break;
     }
 
     clearworkarea();
@@ -3143,7 +3163,7 @@ vector<eventviewresult> abuttons, bool nobuttons) {
 	sizeWArea.y2, conf->getcolor(cp_main_text), TW_NOBORDER));
 
     db.setbar(bar = new horizontalbar(conf->getcolor(cp_main_highlight),
-	conf->getcolor(cp_main_selected), 0));
+	conf->getcolor(cp_main_selected), (char *) 0));
 
     bar->item = actions.size()-1;
 
@@ -3209,6 +3229,8 @@ vector<eventviewresult> abuttons, bool nobuttons) {
 	case info:
 	    extk = elem;
 	    break;
+	default:
+	    break;
     }
 
     passevent = 0;
@@ -3228,6 +3250,8 @@ void icqface::fullscreenize(const imevent *ev) {
     switch(ev->getdirection()) {
 	case imevent::incoming: fmt = _("%s from %s, received on %s"); break;
 	case imevent::outgoing: fmt = _("%s to %s, sent on %s"); break;
+	default:
+	    break;
     }
 
     snprintf(buf, sizeof(buf), fmt, streventname(ev->gettype()),
@@ -3857,7 +3881,7 @@ void icqface::editchatidle(texteditor &e) {
 
     cicq.idle(HIDL_SOCKEXIT);
 
-    if(c = clist.get(face.passinfo))
+    if((c = clist.get(face.passinfo)))
     if(c->hasevents()) {
 	face.renderchathistory();
     }

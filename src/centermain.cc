@@ -53,7 +53,7 @@ icqgroups groups;
 int main(int argc, char **argv) {
     char savedir[1024];
 
-    getcwd(savedir, 1024);
+    if(!getcwd(savedir, sizeof(savedir))) savedir[0] = 0;
 
     try {
         srand((unsigned int) time(NULL));
@@ -75,5 +75,5 @@ int main(int argc, char **argv) {
         cerr << "Caught exception: " << e.what() << endl;
     }
 
-    chdir(savedir);
+    if(savedir[0] && chdir(savedir)) perror(savedir);
 }

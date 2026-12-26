@@ -22,6 +22,7 @@
 *
 */
 
+#include <stdint.h>
 #include "treeview.h"
 
 treeview::treeview(int nx1, int ny1, int nx2, int ny2, int nbgcolor, int nselectcolor, int nnodecolor, int nleafcolor) {
@@ -84,13 +85,13 @@ int treeview::addleaff(const char *fmt, ...) {
 int treeview::addnodef(int parent, int color, int ref, const char *fmt, ...) {
     string buf;
     VGETSTRING(buf, fmt);
-    return addnode(parent, color, (void *) ref, buf);
+    return addnode(parent, color, (void *) (intptr_t) ref, buf);
 }
 
 int treeview::addleaff(int parent, int color, int ref, const char *fmt, ...) {
     string buf;
     VGETSTRING(buf, fmt);
-    return addleaf(parent, color, (void *) ref, buf);
+    return addleaf(parent, color, (void *) (intptr_t) ref, buf);
 }
 
 int treeview::addnode(const string &text) {
@@ -131,18 +132,18 @@ int treeview::addleaf(int parent, int color, void *ref, const string &text) {
 }
 
 int treeview::addnode(int parent, int color, int ref, const string &text) {
-    return addnode(parent, color, (void *) ref, text);
+    return addnode(parent, color, (void *) (intptr_t) ref, text);
 }
 
 int treeview::addleaf(int parent, int color, int ref, const string &text) {
-    return addleaf(parent, color, (void *) ref, text);
+    return addleaf(parent, color, (void *) (intptr_t) ref, text);
 }
 
 int treeview::getid(void *ref) {
     int id = -1;
     vector<treeviewnode>::iterator i;
 
-    if((i = find(items.begin(), items.end(), (void *) ref)) != items.end())
+    if((i = find(items.begin(), items.end(), (void *) (intptr_t) ref)) != items.end())
 	id = i->id;
 
     return id;
@@ -191,7 +192,7 @@ void treeview::clear() {
 }
 
 bool treeview::islast(int id) {
-    int lastid, nid;
+    int lastid = -1, nid;
     vector<treeviewnode>::iterator i;
 
     if((i = find(items.begin(), items.end(), id)) != items.end())
@@ -259,7 +260,7 @@ void *treeview::open(int *n) {
     screenbuffer.save(x1, y1, x2, y2);
     redraw();
 
-    if(k = menu.open()) {
+    if((k = menu.open())) {
 	p = getref(getid(k-1));
     }
 

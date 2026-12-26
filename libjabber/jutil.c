@@ -215,7 +215,7 @@ void jutil_error(xmlnode x, terror E)
 
     snprintf(code,4,"%d",E.code);
     xmlnode_put_attrib(err,"code",code);
-    if(E.msg != NULL)
+    if(E.msg[0] != '\0')
 	xmlnode_insert_cdata(err,E.msg,strlen(E.msg));
 
     jutil_tofrom(x);

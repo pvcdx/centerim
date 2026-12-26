@@ -48,11 +48,11 @@
 using namespace std;
 
 void detach(char *logfile) {
-    if(logfile) freopen(logfile, "w", stdout);
+    if(logfile && !freopen(logfile, "w", stdout)) perror(logfile);
 
     if(!fork()) {
 	setsid();
-	chdir("/");
+	if(chdir("/")) perror("/");
     } else {
 	_exit(0);
     }
@@ -78,7 +78,7 @@ time_t lastkeypress() {
                 switch(u->ut_type) {
                     case USER_PROCESS:
                     case LOGIN_PROCESS:
-                        if(strlen(u->ut_line) > 3)
+                        // ut_line and ut_user need not be 0-terminated
                             if(!strncmp(u->ut_line, "tty", 3))
                                 if(isdigit(u->ut_line[3])) {
                                     stringstream ss;
@@ -86,7 +86,7 @@ time_t lastkeypress() {
 
                                     if(*u->ut_user && !access(ss.str().c_str(), F_OK)) {
                                         stringstream ss;
-                                        ss << "/dev/" << u->ut_line;
+                                        ss << "/dev/" << string(u->ut_line, strnlen(u->ut_line, sizeof(u->ut_line)));
                                         if(!stat(ss.str().c_str(), &s))
                                             if(s.st_atime > t)
                                                 t = s.st_atime;
@@ -134,7 +134,7 @@ int dataready(int fd, int dowait) {
     FD_SET(fd, &fds);
 
     if(select(fd+1, &fds, 0, 0, dowait ? 0 : &tv) != -1) {
-	if(rc = FD_ISSET(fd, &fds)) {
+	if((rc = FD_ISSET(fd, &fds))) {
 	    ioctl(fd, FIONREAD, &rc);
 	}
     } else {
@@ -151,9 +151,10 @@ char *getprocentry(char *fname) {
 
     if(f) {
 	p = (char *) realloc(p, fsize+1);
-	fread(p, fsize, 1, f);
+	p[fread(p, 1, fsize, f)] = 0;
 	fclose(f);
     } else {
+	free(p);
 	p = 0;
     }
 

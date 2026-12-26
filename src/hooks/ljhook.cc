@@ -257,7 +257,7 @@ void ljhook::sendnewuser(const imcontact &ic) {
 
     if(logged())
     if(ic.pname == rss)
-    if(c = clist.get(ic))
+    if((c = clist.get(ic)))
     if((npos = c->getnick().find("@lj")) != -1) {
 	httpparams p = callparams("editfriends");
 
@@ -273,7 +273,7 @@ void ljhook::removeuser(const imcontact &ic) {
 
     if(logged())
     if(conf->getourid(proto).additional["importfriends"] == "1")
-    if(c = clist.get(ic))
+    if((c = clist.get(ic)))
     if((npos = c->getnick().find("@lj")) != -1) {
 	string nick = c->getnick().substr(0, npos);
 
@@ -497,7 +497,7 @@ void ljhook::answered(RequestType type, const httpresponse &resp) {
 		}
 
 		if(!found)
-		if(c = clist.addnew(imcontact(0, rss), false)) {
+		if((c = clist.addnew(imcontact(0, rss), false))) {
 		    icqcontact::workinfo wi = c->getworkinfo();
 		    wi.homepage = getfeedurl(username);
 		    c->setworkinfo(wi);
@@ -575,7 +575,7 @@ void ljhook::answered(RequestType type, const httpresponse &resp) {
 		}
 	    }
 
-	    if(c = clist.get(self)) {
+	    if((c = clist.get(self))) {
 		icqcontact::basicinfo bi = c->getbasicinfo();
 		vector<string>::const_iterator ifo = friendof.begin();
 		bi.zip = "";

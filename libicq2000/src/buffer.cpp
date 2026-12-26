@@ -283,45 +283,26 @@ namespace ICQ2000
   Buffer& Buffer::operator>>(unsigned short& l)
   {
     if (m_out_pos + 2 > m_data.size())
-    {
       l = 0;
-      m_out_pos += 2;
-    } else {
-      if (m_endn == BIG) {
-	l = ((unsigned short)m_data[m_out_pos++] << 8)
-	+ ((unsigned short)m_data[m_out_pos++]);
-      } else {
-	l = ((unsigned short)m_data[m_out_pos++])
-	+ ((unsigned short)m_data[m_out_pos++] << 8);
-      }
-    }
+    else if (m_endn == BIG)
+      l = ((unsigned short)m_data[m_out_pos+0] << 8) | ((unsigned short)m_data[m_out_pos+1]);
+    else
+      l = ((unsigned short)m_data[m_out_pos+0]) | ((unsigned short)m_data[m_out_pos+1] << 8);
+
+    m_out_pos += 2;
     return (*this);
   }
 
   Buffer& Buffer::operator>>(unsigned int& l)
   {
     if (m_out_pos + 4 > m_data.size())
-    {
       l = 0;
-      m_out_pos += 4;
-    }
+    else if (m_endn == BIG)
+      l = ((unsigned int)m_data[m_out_pos+0] << 24) | ((unsigned int)m_data[m_out_pos+1] << 16) | ((unsigned int)m_data[m_out_pos+2] << 8) | ((unsigned int)m_data[m_out_pos+3]);
     else
-    {
-      if (m_endn == BIG)
-      {
-	l = ((unsigned int)m_data[m_out_pos++] << 24)
-	+ ((unsigned int)m_data[m_out_pos++] << 16)
-	+ ((unsigned int)m_data[m_out_pos++] << 8)
-	+ ((unsigned int)m_data[m_out_pos++]);
-      }
-      else
-      {
-	l = ((unsigned int)m_data[m_out_pos++])
-	+ ((unsigned int)m_data[m_out_pos++] << 8)
-	+ ((unsigned int)m_data[m_out_pos++] << 16)
-	+ ((unsigned int)m_data[m_out_pos++] << 24);
-      }
-    }
+      l = ((unsigned int)m_data[m_out_pos+0]) | ((unsigned int)m_data[m_out_pos+1] << 8) | ((unsigned int)m_data[m_out_pos+2] << 16) | ((unsigned int)m_data[m_out_pos+3] << 24);
+
+    m_out_pos += 4;
     return (*this);
   }
 

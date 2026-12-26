@@ -52,17 +52,17 @@ class treeview : public abstractuicontrol {
 	int addnode(int parent, int color, int ref, const string &text);
 	int addnode(const string &text);
 
-	int addnodef(int parent, int color, void *ref, const char *fmt, ...);
-	int addnodef(int parent, int color, int ref, const char *fmt, ...);
-	int addnodef(const char *fmt, ...);
+	int addnodef(int parent, int color, void *ref, const char *fmt, ...) __attribute__((format(printf, 5, 6)));
+	int addnodef(int parent, int color, int ref, const char *fmt, ...) __attribute__((format(printf, 5, 6)));
+	int addnodef(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
 	int addleaf(int parent, int color, void *ref, const string &text);
 	int addleaf(int parent, int color, int ref, const string &text);
 	int addleaf(const string &text);
 
-	int addleaff(int parent, int color, void *ref, const char *fmt, ...);
-	int addleaff(int parent, int color, int ref, const char *fmt, ...);
-	int addleaff(const char *fmt, ...);
+	int addleaff(int parent, int color, void *ref, const char *fmt, ...) __attribute__((format(printf, 5, 6)));
+	int addleaff(int parent, int color, int ref, const char *fmt, ...) __attribute__((format(printf, 5, 6)));
+	int addleaff(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
 	void opennode(int mpos);
 	void closenode(int mpos);
